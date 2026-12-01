@@ -10,17 +10,44 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy via SSH to Hostinger VPS
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_PORT || 22 }}
-          script_stop: true
-          script: |
+      - name: Configure SSH Key
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          set -e
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          if [ -z "$VPS_SSH_KEY" ]; then
+            echo "ERROR: GitHub secret VPS_SSH_KEY is empty or not found (check exact secret name)."
+            exit 1
+          fi
+
+          if printf '%s' "$VPS_SSH_KEY" | grep -q "^ssh-"; then
+            echo "ERROR: VPS_SSH_KEY contains a PUBLIC key (starts with ssh-...). Paste the PRIVATE key from: base64 -w 0 ~/.ssh/github_flowstacklab"
+            exit 1
+          fi
+
+          if printf '%s' "$VPS_SSH_KEY" | grep -q "BEGIN "; then
+            printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/id_deploy
+          else
+            printf '%s' "$VPS_SSH_KEY" | tr -d '[:space:]' | base64 -d > ~/.ssh/id_deploy
+          fi
+
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keygen -y -f ~/.ssh/id_deploy > /dev/null
+          ssh-keyscan -p "$VPS_PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy FlowStackLab to Hostinger VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$VPS_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes "${VPS_USER}@${VPS_HOST}" 'bash -s' << 'ENDSSH'
             set -e
-            export PATH="$HOME/.nvm/versions/node/$(ls $HOME/.nvm/versions/node 2>/dev/null | tail -n 1)/bin:$PATH"
             cd /var/www/flowstacklab
             git fetch origin main
             git reset --hard origin/main
@@ -29,3 +56,4 @@ jobs:
             npm run db:init
             pm2 restart flowstacklab --update-env || pm2 start npm --name "flowstacklab" -- start -- -p 3005
             pm2 save
+          ENDSSH
