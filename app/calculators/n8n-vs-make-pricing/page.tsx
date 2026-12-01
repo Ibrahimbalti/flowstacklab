@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { AutomationCostCalculator } from '@/components/AutomationCostCalculator';
+import { JsonLd } from '@/components/JsonLd';
+import { getSiteUrl, SITE_NAME } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'n8n vs Make.com Pricing Calculator (Cloud vs Self-Hosted VPS)',
@@ -15,9 +17,60 @@ export const metadata: Metadata = {
 
 const SOURCE_PAGE = '/calculators/n8n-vs-make-pricing';
 
+const CALCULATOR_FAQS = [
+  {
+    question: 'Why does Make.com get more expensive than n8n on multi-step workflows?',
+    answer:
+      'Make.com bills per individual module operation, so a 10-step workflow running 10,000 times uses 100,000 operations. n8n Cloud bills per workflow execution (10,000 runs regardless of step count), and self-hosted n8n on a VPS has no execution surcharge at all.',
+  },
+  {
+    question: 'What VPS specs do I need to self-host n8n reliably?',
+    answer:
+      'A 4 GB RAM NVMe VPS such as Hostinger KVM 1 ($4.99/mo) handles up to ~25,000 monthly webhook and AI API executions comfortably. Above 25,000–150,000 runs, upgrade to 8 GB RAM (KVM 2) or enable Redis queue mode.',
+  },
+  {
+    question: 'Are these calculator estimates updated for current vendor tiers?',
+    answer:
+      'Yes, the model reflects published Make.com Core/Pro/Teams operation brackets, n8n Cloud Starter/Pro execution tiers, and Hostinger KVM 1/2/4 VPS tiers.',
+  },
+];
+
 export default function N8nVsMakeCalculatorPage() {
+  const pageUrl = `${getSiteUrl()}${SOURCE_PAGE}`;
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'n8n vs Make.com Pricing Calculator',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      url: pageUrl,
+      publisher: { '@type': 'Organization', name: SITE_NAME },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      description:
+        'Interactive monthly cost calculator comparing Make.com operations, n8n Cloud executions, and self-hosted n8n on Hostinger KVM VPS.',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: CALCULATOR_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ];
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <JsonLd data={jsonLd} />
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
@@ -99,6 +152,21 @@ export default function N8nVsMakeCalculatorPage() {
               <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-700" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="mt-12 border-t border-slate-200 pt-10">
+        <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div className="mt-5 space-y-4">
+          {CALCULATOR_FAQS.map((faq) => (
+            <div
+              key={faq.question}
+              className="rounded-xl border border-slate-200 bg-slate-50/70 p-5"
+            >
+              <h3 className="text-sm font-bold text-slate-900 sm:text-base">{faq.question}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

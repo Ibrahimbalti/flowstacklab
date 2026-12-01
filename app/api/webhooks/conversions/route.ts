@@ -4,6 +4,9 @@ import { db } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function isValidSecret(provided: string | null, expected: string | undefined): boolean {
   if (!provided || !expected) return false;
   const a = Buffer.from(provided);
@@ -35,7 +38,8 @@ export async function POST(req: NextRequest) {
 
   const id = crypto.randomUUID();
   const clickIdRaw = body.subid ?? body.sub_id ?? null;
-  const clickId = typeof clickIdRaw === 'string' && clickIdRaw.trim() ? clickIdRaw.trim().slice(0, 36) : null;
+  const trimmedClickId = typeof clickIdRaw === 'string' ? clickIdRaw.trim() : '';
+  const clickId = UUID_REGEX.test(trimmedClickId) ? trimmedClickId : null;
   const toolSlug = String(body.tool_slug ?? 'unknown').slice(0, 100);
   const transactionId = String(rawTransactionId).slice(0, 150);
   const parsedCommission = Number(body.commission_usd ?? body.payout ?? 0);
@@ -43,14 +47,14 @@ export async function POST(req: NextRequest) {
   const status = String(body.status ?? 'pending').slice(0, 40);
 
   try {
-    await db.execute(
+    await db.query(
       `INSERT INTO affiliate_conversions
          (id, click_id, tool_slug, external_transaction_id, commission_usd, status, raw_payload)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE
-         commission_usd = VALUES(commission_usd),
-         status = VALUES(status),
-         raw_payload = VALUES(raw_payload)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)
+       ON CONFLICT (external_transaction_id) DO UPDATE SET
+         commission_usd = EXCLUDED.commission_usd,
+         status = EXCLUDED.status,
+         raw_payload = EXCLUDED.raw_payload`,
       [id, clickId, toolSlug, transactionId, commissionUsd, status, JSON.stringify(body)]
     );
 

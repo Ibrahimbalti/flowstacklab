@@ -5,7 +5,9 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { ComparisonTable } from '@/components/ComparisonTable';
+import { JsonLd } from '@/components/JsonLd';
 import { comparisons, getComparisonBySlug } from '@/data/comparisons';
+import { getSiteUrl } from '@/lib/site';
 
 interface ComparePageProps {
   params: Promise<{ slug: string }>;
@@ -40,9 +42,43 @@ export default async function ComparePage({ params }: ComparePageProps) {
   }
 
   const sourcePage = `/compare/${entry.slug}`;
+  const pageUrl = `${getSiteUrl()}${sourcePage}`;
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: entry.toolA.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      description: entry.toolA.tagline,
+      url: pageUrl,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: entry.toolB.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      description: entry.toolB.tagline,
+      url: pageUrl,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: entry.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ];
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+      <JsonLd data={jsonLd} />
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">

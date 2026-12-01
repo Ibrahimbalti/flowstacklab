@@ -6,6 +6,7 @@ const navLinks = [
   { href: '/calculators/n8n-vs-make-pricing', label: 'Calculators' },
   { href: '/compare/n8n-vs-make', label: 'Comparisons' },
   { href: '/best/vps-to-self-host-n8n', label: 'Best Stacks' },
+  { href: '/templates/whatsapp-appointment-reminder-n8n', label: 'Free Templates' },
   { href: '/affiliate-disclosure', label: 'Disclosure' },
 ];
 
@@ -39,7 +40,7 @@ export function SiteHeader() {
           href="/calculators/n8n-vs-make-pricing"
           className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-800 sm:text-sm"
         >
-          Pricing Calculator
+          Cost Calculators
         </Link>
       </div>
 

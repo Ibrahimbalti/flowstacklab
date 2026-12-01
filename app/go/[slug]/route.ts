@@ -1,11 +1,10 @@
 import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import type { RowDataPacket } from 'mysql2';
 import { db } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
-interface ToolRow extends RowDataPacket {
+interface ToolRow {
   slug: string;
   affiliate_url: string;
   subid_param: string | null;
@@ -23,11 +22,11 @@ export async function GET(
   let tool: ToolRow | undefined;
 
   try {
-    const [rows] = await db.execute<ToolRow[]>(
-      'SELECT slug, affiliate_url, subid_param FROM tools WHERE slug = ? AND is_active = 1 LIMIT 1',
+    const result = await db.query<ToolRow>(
+      'SELECT slug, affiliate_url, subid_param FROM tools WHERE slug = $1 AND is_active = TRUE LIMIT 1',
       [slug]
     );
-    tool = rows[0];
+    tool = result.rows[0];
   } catch (error) {
     console.error('[affiliate-redirect] Failed to query tool:', error);
     const fallback = NextResponse.redirect(new URL('/', req.url), { status: 302 });
@@ -52,9 +51,9 @@ export async function GET(
   const userAgent = req.headers.get('user-agent')?.slice(0, 255) || null;
 
   try {
-    await db.execute(
+    await db.query(
       `INSERT INTO affiliate_clicks (id, tool_slug, source_page, cta_placement, referrer, country, user_agent)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
       [clickId, tool.slug, sourcePage, ctaPlacement, referrer, country, userAgent]
     );
   } catch (error) {

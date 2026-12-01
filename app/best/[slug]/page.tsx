@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import { CheckCircle2, MinusCircle, Terminal } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
+import { JsonLd } from '@/components/JsonLd';
 import { getGuideBySlug, guides } from '@/data/guides';
+import { getSiteUrl } from '@/lib/site';
 
 interface GuidePageProps {
   params: Promise<{ slug: string }>;
@@ -38,9 +40,37 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
   }
 
   const sourcePage = `/best/${guide.slug}`;
+  const pageUrl = `${getSiteUrl()}${sourcePage}`;
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: guide.title,
+      url: pageUrl,
+      itemListElement: guide.picks.map((pick) => ({
+        '@type': 'ListItem',
+        position: pick.rank,
+        name: pick.name,
+        description: pick.bestFor,
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: guide.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ];
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+      <JsonLd data={jsonLd} />
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
