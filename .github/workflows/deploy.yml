@@ -1,0 +1,31 @@
+name: Deploy FlowStackLab to Hostinger VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH to Hostinger VPS
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script_stop: true
+          script: |
+            set -e
+            export PATH="$HOME/.nvm/versions/node/$(ls $HOME/.nvm/versions/node 2>/dev/null | tail -n 1)/bin:$PATH"
+            cd /var/www/flowstacklab
+            git fetch origin main
+            git reset --hard origin/main
+            npm ci
+            npm run build
+            npm run db:init
+            pm2 restart flowstacklab --update-env || pm2 start npm --name "flowstacklab" -- start -- -p 3005
+            pm2 save

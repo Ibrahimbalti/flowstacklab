@@ -4,4 +4,4 @@ Disallow: /go/
 Disallow: /api/
 Disallow: /admin/
 
-Sitemap: https://flowstacklab.tech/sitemap.xml
+Sitemap: https://flowstacklab.cloud/sitemap.xml
