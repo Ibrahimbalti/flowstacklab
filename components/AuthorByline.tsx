@@ -4,9 +4,14 @@ import { SITE_AUTHOR } from '@/lib/site';
 interface AuthorBylineProps {
   updatedAt: string;
   category?: string;
+  readTimeMinutes?: number;
 }
 
-export function AuthorByline({ updatedAt, category }: AuthorBylineProps) {
+export function AuthorByline({
+  updatedAt,
+  category,
+  readTimeMinutes,
+}: AuthorBylineProps) {
   return (
     <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#6F6663]">
       <span>
@@ -21,6 +26,12 @@ export function AuthorByline({ updatedAt, category }: AuthorBylineProps) {
       </span>
       <span className="text-[#C7BEB7]">&middot;</span>
       <span>Updated {updatedAt}</span>
+      {readTimeMinutes ? (
+        <>
+          <span className="text-[#C7BEB7]">&middot;</span>
+          <span className="font-mono text-[11px] text-[#201515]">{readTimeMinutes} min read</span>
+        </>
+      ) : null}
       {category ? (
         <>
           <span className="text-[#C7BEB7]">&middot;</span>

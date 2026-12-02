@@ -3,9 +3,13 @@ import { notFound } from 'next/navigation';
 import { Check, Minus } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
+import { ArticleShareBar } from '@/components/ArticleShareBar';
+import { AuthorBioCard } from '@/components/AuthorBioCard';
 import { AuthorByline } from '@/components/AuthorByline';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { HowWeTestBox } from '@/components/HowWeTestBox';
 import { JsonLd } from '@/components/JsonLd';
+import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
 import { SourceCitations } from '@/components/SourceCitations';
 import {
@@ -121,10 +125,11 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
 
   return (
     <article className="container-xl py-12 lg:py-16">
+      <ReadingProgressBar />
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         items={[
-          { label: 'Stack Guides', href: '/best/vps-to-self-host-n8n' },
+          { label: 'Stack Guides', href: '/best' },
           { label: shortTitle, href: sourcePage },
         ]}
       />
@@ -140,7 +145,12 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
         <p className="mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
           {guide.intro}
         </p>
-        <AuthorByline updatedAt={guide.updatedAt} category="Ranked Stack Guide" />
+        <AuthorByline
+          updatedAt={guide.updatedAt}
+          category="Ranked Stack Guide"
+          readTimeMinutes={7}
+        />
+        <ArticleShareBar title={guide.title} url={pageUrl} />
       </header>
 
       <hr className="mt-8 border-t border-[#201515]" />
@@ -154,6 +164,70 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
         </p>
       </section>
 
+      {/* Inline Use-Case Jump List (Zapier Blog Pattern) */}
+      <section className="mt-8 rounded-[4px] border border-[#E4DFD9] bg-white p-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
+          Quick Jump
+        </p>
+        <h2 className="mt-1 text-[18px] font-semibold text-[#201515]">
+          Top picks by use case
+        </h2>
+        <ul className="mt-3.5 space-y-2 text-[14px]">
+          {guide.picks.map((pick) => (
+            <li key={pick.name} className="flex flex-wrap items-baseline gap-2">
+              <span className="font-mono text-[11px] text-[#6F6663]">0{pick.rank}</span>
+              <a
+                href={`#pick-${pick.rank}`}
+                className="font-semibold text-[#FF4F00] underline decoration-[#FFD2BD] underline-offset-4 hover:text-[#E04500]"
+              >
+                {pick.name}
+              </a>
+              <span className="text-[#36302E]">— {pick.bestFor}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 4-Column At-a-Glance Summary Matrix (Zapier Blog Pattern) */}
+      <section className="mt-10">
+        <h2 className="mb-3 text-[22px] font-medium tracking-[-0.02em] text-[#201515]">
+          At a glance: comparison matrix
+        </h2>
+        <div className="overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
+              <caption className="sr-only">At a glance summary of top picks</caption>
+              <thead>
+                <tr className="border-b border-[#E4DFD9] bg-[#F7F5F2] font-mono text-[11px] uppercase tracking-[0.05em] text-[#6F6663]">
+                  <th scope="col" className="px-4 py-3.5">Tool</th>
+                  <th scope="col" className="px-4 py-3.5">Best For</th>
+                  <th scope="col" className="px-4 py-3.5">Standout Specs</th>
+                  <th scope="col" className="px-4 py-3.5">Pricing</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E4DFD9]">
+                {guide.picks.map((pick) => (
+                  <tr key={pick.name} className="hover:bg-[#FFFDF9]">
+                    <th scope="row" className="px-4 py-3.5 align-top font-semibold text-[#201515]">
+                      <a href={`#pick-${pick.rank}`} className="hover:text-[#FF4F00]">
+                        {pick.name}
+                      </a>
+                    </th>
+                    <td className="px-4 py-3.5 align-top text-[#36302E]">{pick.bestFor}</td>
+                    <td className="px-4 py-3.5 align-top text-[#6F6663]">{pick.specs}</td>
+                    <td className="px-4 py-3.5 align-top font-mono text-[12px] font-medium text-[#201515] tabular-nums">
+                      {pick.priceLabel}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <HowWeTestBox focusArea="infrastructure & AI stacks" />
+
       {/* Ranked Picks */}
       <section className="mt-12 space-y-5">
         <h2 className="text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
@@ -163,7 +237,8 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
         {guide.picks.map((pick) => (
           <div
             key={pick.name}
-            className={`rounded-[4px] border p-6 ${
+            id={`pick-${pick.rank}`}
+            className={`scroll-mt-24 rounded-[4px] border p-6 ${
               pick.rank === 1
                 ? 'border-[#201515] bg-white'
                 : 'border-[#E4DFD9] bg-white'
@@ -287,6 +362,10 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
           ))}
         </div>
       </section>
+
+      <AuthorBioCard
+        mentionedTools={guide.picks.map((p) => ({ name: p.name, slug: p.toolSlug }))}
+      />
 
       <RelatedClusterLinks links={clusterLinks} />
     </article>

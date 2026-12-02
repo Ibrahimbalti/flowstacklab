@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/site';
 const navLinks = [
   { href: '/calculators/n8n-vs-make-pricing', label: 'Calculators' },
   { href: '/compare', label: 'Comparisons' },
-  { href: '/best/vps-to-self-host-n8n', label: 'Stack Guides' },
+  { href: '/best', label: 'Stack Guides' },
   { href: '/templates/whatsapp-appointment-reminder-n8n', label: 'Templates' },
 ];
 

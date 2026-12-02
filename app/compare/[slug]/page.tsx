@@ -4,10 +4,14 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
+import { ArticleShareBar } from '@/components/ArticleShareBar';
+import { AuthorBioCard } from '@/components/AuthorBioCard';
 import { AuthorByline } from '@/components/AuthorByline';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ComparisonTable } from '@/components/ComparisonTable';
+import { HowWeTestBox } from '@/components/HowWeTestBox';
 import { JsonLd } from '@/components/JsonLd';
+import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
 import { SourceCitations } from '@/components/SourceCitations';
 import { getClusterLinksForRoute, getRouteLastModified } from '@/data/clusters';
@@ -114,6 +118,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
 
   return (
     <article className="container-xl py-12 lg:py-16">
+      <ReadingProgressBar />
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         items={[
@@ -133,7 +138,12 @@ export default async function ComparePage({ params }: ComparePageProps) {
         <p className="mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
           {entry.summary}
         </p>
-        <AuthorByline updatedAt={entry.updatedAt} category="Head-to-Head Benchmark" />
+        <AuthorByline
+          updatedAt={entry.updatedAt}
+          category="Head-to-Head Benchmark"
+          readTimeMinutes={6}
+        />
+        <ArticleShareBar title={entry.title} url={pageUrl} />
       </header>
 
       <hr className="mt-8 border-t border-[#201515]" />
@@ -163,6 +173,8 @@ export default async function ComparePage({ params }: ComparePageProps) {
           </div>
         </div>
       </section>
+
+      <HowWeTestBox focusArea="head-to-head platform comparisons" />
 
       {/* Side-by-Side Comparison Table */}
       <section className="mt-12">
@@ -298,6 +310,13 @@ export default async function ComparePage({ params }: ComparePageProps) {
           ))}
         </div>
       </section>
+
+      <AuthorBioCard
+        mentionedTools={[
+          { name: entry.toolA.name, slug: entry.toolA.slug },
+          { name: entry.toolB.name, slug: entry.toolB.slug },
+        ]}
+      />
 
       <RelatedClusterLinks links={clusterLinks} />
     </article>

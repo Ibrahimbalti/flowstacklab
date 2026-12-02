@@ -31,6 +31,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [ogImageUrl],
     },
     {
+      url: `${baseUrl}/best`,
+      lastModified: new Date(getRouteLastModified('/best')),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      images: [ogImageUrl],
+    },
+    {
       url: `${baseUrl}/about`,
       lastModified: new Date(getRouteLastModified('/about')),
       changeFrequency: 'monthly',

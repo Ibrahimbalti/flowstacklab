@@ -3,10 +3,13 @@ import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
+import { ArticleShareBar } from '@/components/ArticleShareBar';
+import { AuthorBioCard } from '@/components/AuthorBioCard';
 import { AuthorByline } from '@/components/AuthorByline';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { JsonTemplateDownload } from '@/components/JsonTemplateDownload';
+import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
 import { SourceCitations } from '@/components/SourceCitations';
 import {
@@ -111,6 +114,7 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
 
   return (
     <article className="container-xl py-12 lg:py-16">
+      <ReadingProgressBar />
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         items={[
@@ -130,7 +134,12 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
         <p className="aeo-direct-answer mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
           {template.summary}
         </p>
-        <AuthorByline updatedAt={template.updatedAt} category={`${template.platform} JSON Template`} />
+        <AuthorByline
+          updatedAt={template.updatedAt}
+          category={`${template.platform} JSON Template`}
+          readTimeMinutes={4}
+        />
+        <ArticleShareBar title={template.title} url={pageUrl} />
       </header>
 
       <hr className="mt-8 border-t border-[#201515]" />
@@ -230,6 +239,10 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
           ))}
         </div>
       </section>
+
+      <AuthorBioCard
+        mentionedTools={template.requiredTools.map((t) => ({ name: t.name, slug: t.toolSlug }))}
+      />
 
       <RelatedClusterLinks links={clusterLinks} />
     </article>
