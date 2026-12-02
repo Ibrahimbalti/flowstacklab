@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Award, CheckCircle2, Mail, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 
 interface ColdEmailEstimate {
@@ -32,9 +32,9 @@ function estimateSmartleadPlan(emailsPerMonth: number): { cost: number; tier: st
 }
 
 const PRESETS = [
-  { label: 'Founder Outbound', emails: 10_000, inboxes: 6 },
-  { label: 'B2B Growth Team', emails: 50_000, inboxes: 20 },
-  { label: 'Lead-Gen Agency', emails: 150_000, inboxes: 45 },
+  { label: 'Founder (10k)', emails: 10_000, inboxes: 6 },
+  { label: 'Growth (50k)', emails: 50_000, inboxes: 20 },
+  { label: 'Agency (150k)', emails: 150_000, inboxes: 45 },
 ];
 
 export function ColdEmailCostCalculator({
@@ -45,7 +45,6 @@ export function ColdEmailCostCalculator({
   const [monthlyEmails, setMonthlyEmails] = useState<number>(50_000);
   const [inboxes, setInboxes] = useState<number>(20);
 
-  // Typical Google Workspace / Microsoft 365 reseller inbox cost (~$3.50/inbox) + secondary domains (~$1/mo amortized per 3 inboxes)
   const domainsNeeded = Math.max(1, Math.ceil(inboxes / 3));
   const inboxInfraCost = Math.round(inboxes * 3.5 + domainsNeeded * 1);
 
@@ -101,27 +100,24 @@ export function ColdEmailCostCalculator({
     [estimates]
   );
   const winner = sorted[0];
+  const maxCost = Math.max(sorted[sorted.length - 1].totalMonthlyCost, 1);
   const recommendedInboxes = Math.max(3, Math.ceil(monthlyEmails / 900));
+  const dailyPerInbox = Math.round(monthlyEmails / Math.max(1, inboxes) / 22);
 
   return (
     <section aria-label="Interactive Cold Email Stack Cost Calculator" className="space-y-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
-              <Mail className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">
-                Configure Monthly Outbound Volume &amp; Inboxes
-              </h2>
-              <p className="text-xs text-slate-500">
-                Includes sequencer subscription plus secondary domains &amp; mailbox hosting.
-              </p>
-            </div>
+      <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 bg-[#FAF9F6] px-6 py-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
+              Outbound Parameters
+            </p>
+            <h2 className="mt-0.5 text-base font-semibold text-neutral-950">
+              Model monthly volume, sending inboxes &amp; domains
+            </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((preset) => {
               const active = monthlyEmails === preset.emails && inboxes === preset.inboxes;
               return (
@@ -132,10 +128,10 @@ export function ColdEmailCostCalculator({
                     setMonthlyEmails(preset.emails);
                     setInboxes(preset.inboxes);
                   }}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                  className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                     active
-                      ? 'border-blue-700 bg-blue-700 text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
+                      ? 'border-neutral-950 bg-neutral-950 text-white'
+                      : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-900'
                   }`}
                 >
                   {preset.label}
@@ -145,149 +141,199 @@ export function ColdEmailCostCalculator({
           </div>
         </div>
 
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <label htmlFor="monthly-emails" className="text-sm font-semibold text-slate-800">
-                Monthly Emails Sent
-              </label>
-              <span className="rounded-md bg-white px-2.5 py-1 text-base font-bold text-blue-700 ring-1 ring-slate-200">
-                {monthlyEmails.toLocaleString()} / mo
-              </span>
-            </div>
-            <input
-              id="monthly-emails"
-              type="range"
-              min={5_000}
-              max={200_000}
-              step={5_000}
-              value={monthlyEmails}
-              onChange={(e) => setMonthlyEmails(Number(e.target.value))}
-              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-blue-700"
-            />
-            <div className="mt-2 flex justify-between text-[11px] font-medium text-slate-500">
-              <span>5,000</span>
-              <span>50,000</span>
-              <span>100,000</span>
-              <span>200,000</span>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <label htmlFor="sending-inboxes" className="text-sm font-semibold text-slate-800">
-                Sending Inboxes Connected
-              </label>
-              <span className="rounded-md bg-white px-2.5 py-1 text-base font-bold text-blue-700 ring-1 ring-slate-200">
-                {inboxes} inboxes ({domainsNeeded} domains)
-              </span>
-            </div>
-            <input
-              id="sending-inboxes"
-              type="range"
-              min={3}
-              max={60}
-              step={1}
-              value={inboxes}
-              onChange={(e) => setInboxes(Number(e.target.value))}
-              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-blue-700"
-            />
-            <div className="mt-2 flex justify-between text-[11px] font-medium text-slate-500">
-              <span>3 inboxes</span>
-              <span>Safe target: ~{recommendedInboxes} inboxes</span>
-              <span>60 inboxes</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Deliverability & Winner Banner */}
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <Award className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
+        <div className="grid divide-y divide-neutral-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          <div className="space-y-7 p-6 lg:col-span-6">
             <div>
-              <p className="text-sm font-bold text-emerald-950">
-                Lowest Cost Per 10k Emails: {winner.name} — ${winner.costPer10k.toFixed(2)} / 10k
-                emails (${winner.totalMonthlyCost}/mo total)
-              </p>
-              <p className="text-xs text-emerald-800">
-                At {monthlyEmails.toLocaleString()} emails/mo across {inboxes} inboxes, each inbox
-                sends ~{Math.round(monthlyEmails / Math.max(1, inboxes) / 22)} emails/business day
-                (recommended deliverability cap: 30–40/day).
-              </p>
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="monthly-emails" className="text-sm font-medium text-neutral-900">
+                  Monthly Emails Sent
+                </label>
+                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
+                  {monthlyEmails.toLocaleString()}
+                </span>
+              </div>
+              <input
+                id="monthly-emails"
+                type="range"
+                min={5_000}
+                max={200_000}
+                step={5_000}
+                value={monthlyEmails}
+                onChange={(e) => setMonthlyEmails(Number(e.target.value))}
+                className="editorial-slider mt-3.5"
+              />
+              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
+                <span>5,000</span>
+                <span>50,000</span>
+                <span>100,000</span>
+                <span>200,000</span>
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="sending-inboxes" className="text-sm font-medium text-neutral-900">
+                  Connected Sending Inboxes
+                </label>
+                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
+                  {inboxes} ({domainsNeeded} domains)
+                </span>
+              </div>
+              <input
+                id="sending-inboxes"
+                type="range"
+                min={3}
+                max={60}
+                step={1}
+                value={inboxes}
+                onChange={(e) => setInboxes(Number(e.target.value))}
+                className="editorial-slider mt-3.5"
+              />
+              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
+                <span>3</span>
+                <span>Safe target: ~{recommendedInboxes}</span>
+                <span>60</span>
+              </div>
+            </div>
+
+            <div className="border-t border-neutral-200 pt-4 font-mono text-xs text-neutral-600 tabular-nums">
+              Load per inbox:{' '}
+              <strong
+                className={dailyPerInbox > 45 ? 'text-amber-700' : 'text-neutral-950'}
+              >
+                ~{dailyPerInbox} emails/business day
+              </strong>{' '}
+              (recommended cap: 30–40)
             </div>
           </div>
-          <div className="shrink-0">
-            <AffiliateButton
-              toolSlug="instantly"
-              label="Try Instantly.ai Free"
-              sourcePage={sourcePage}
-              placement="cold_email_calc_winner_cta"
-              variant="emerald"
-              size="sm"
-            />
+
+          <div className="flex flex-col justify-between p-6 lg:col-span-6">
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                  Live All-In Monthly Cost
+                </p>
+                <span className="font-mono text-xs font-semibold text-emerald-700 tabular-nums">
+                  ${winner.costPer10k.toFixed(2)} / 10k emails
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-5">
+                {estimates.map((opt) => {
+                  const isWinner = opt.id === winner.id;
+                  const pct = Math.max(8, Math.round((opt.totalMonthlyCost / maxCost) * 100));
+                  return (
+                    <div key={opt.id}>
+                      <div className="flex items-baseline justify-between gap-2 text-xs">
+                        <span
+                          className={`font-medium ${
+                            isWinner ? 'text-neutral-950' : 'text-neutral-700'
+                          }`}
+                        >
+                          {opt.name}
+                        </span>
+                        <span
+                          className={`font-mono text-sm font-semibold tabular-nums ${
+                            isWinner ? 'text-emerald-700' : 'text-neutral-900'
+                          }`}
+                        >
+                          ${opt.totalMonthlyCost}
+                          <span className="text-[11px] font-normal text-neutral-400">/mo</span>
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-3 w-full overflow-hidden rounded-xs bg-neutral-100">
+                        <div
+                          style={{ width: `${pct}%` }}
+                          className={`h-full rounded-xs transition-all duration-300 ease-out ${
+                            isWinner ? 'bg-emerald-600' : 'bg-neutral-800'
+                          }`}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-4">
+              <div className="text-xs text-neutral-600">
+                Lowest cost/10k: <strong className="text-neutral-950">{winner.name}</strong>
+              </div>
+              <AffiliateButton
+                toolSlug="instantly"
+                label="Try Instantly.ai"
+                sourcePage={sourcePage}
+                placement="cold_email_calc_winner_cta"
+                variant="emerald"
+                size="sm"
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Side-by-Side Comparison Cards */}
-      <div className="grid gap-6 md:grid-cols-2">
+      {/* 2-Column Stack Breakdown */}
+      <div className="grid divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white md:grid-cols-2 md:divide-x md:divide-y-0">
         {estimates.map((opt) => {
           const isWinner = opt.id === winner.id;
           return (
             <div
               key={opt.id}
-              className={`flex flex-col justify-between rounded-2xl border p-6 ${
-                isWinner
-                  ? 'border-emerald-300 bg-emerald-50/20 shadow-sm ring-1 ring-emerald-200'
-                  : 'border-slate-200 bg-white shadow-xs'
+              className={`flex flex-col justify-between p-6 ${
+                isWinner ? 'bg-emerald-50/20' : 'bg-white'
               }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900">{opt.name}</h3>
-                    <p className="mt-0.5 text-xs text-slate-500">{opt.subtitle}</p>
+                    <h3 className="text-base font-semibold tracking-tight text-neutral-950">
+                      {opt.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-neutral-500">{opt.subtitle}</p>
                   </div>
                   {isWinner ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-                      <Sparkles className="h-3 w-3" aria-hidden="true" />
-                      Best Value
+                    <span className="shrink-0 rounded-xs border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                      Lowest Cost
                     </span>
                   ) : null}
                 </div>
 
-                <div className="mt-5 border-y border-slate-200/80 py-4">
+                <div className="mt-5 border-y border-neutral-200 py-4">
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-3xl font-extrabold tracking-tight text-slate-900">
+                      <span className="font-mono text-3xl font-semibold tracking-tight text-neutral-950 tabular-nums">
                         ${opt.totalMonthlyCost}
                       </span>
-                      <span className="text-xs font-medium text-slate-500">/ month total</span>
+                      <span className="text-xs text-neutral-500">/ month total</span>
                     </div>
-                    <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">
-                      ${opt.costPer10k.toFixed(2)} / 10k emails
+                    <span className="font-mono text-xs font-semibold text-neutral-700 tabular-nums">
+                      ${opt.costPer10k.toFixed(2)} / 10k
                     </span>
                   </div>
 
                   <dl className="mt-3 space-y-1 text-xs">
-                    <div className="flex justify-between text-slate-600">
+                    <div className="flex justify-between text-neutral-600">
                       <dt>Sequencer ({opt.platformTier})</dt>
-                      <dd className="font-semibold text-slate-900">${opt.platformCost}/mo</dd>
+                      <dd className="font-mono font-medium text-neutral-950 tabular-nums">
+                        ${opt.platformCost}/mo
+                      </dd>
                     </div>
-                    <div className="flex justify-between text-slate-600">
+                    <div className="flex justify-between text-neutral-600">
                       <dt>
                         Inbox &amp; Domain Infra ({inboxes} mailboxes, {domainsNeeded} domains)
                       </dt>
-                      <dd className="font-semibold text-slate-900">${opt.inboxInfraCost}/mo</dd>
+                      <dd className="font-mono font-medium text-neutral-950 tabular-nums">
+                        ${opt.inboxInfraCost}/mo
+                      </dd>
                     </div>
                   </dl>
                 </div>
 
-                <ul className="mt-5 space-y-2.5 text-xs text-slate-600">
+                <ul className="mt-5 space-y-2.5 text-xs text-neutral-600">
                   {opt.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                      <Check
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700"
                         aria-hidden="true"
                       />
                       <span>{item}</span>

@@ -62,16 +62,17 @@ export default function ColdEmailCostCalculatorPage() {
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
-        <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-          Outbound Economics Tool · Updated December 2026
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+          Outbound Economics Model &middot; Updated December 2026
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
           Cold Email Stack Cost Calculator
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600">
-          Compare all-in monthly spend and cost per 10,000 outreach emails across{' '}
-          <strong>Instantly.ai</strong> vs <strong>Smartlead</strong>, including realistic secondary
-          domain and mailbox infrastructure costs.
+        <p className="mt-3 text-base leading-relaxed text-neutral-600">
+          Compare all-in monthly spend and cost per 10,000 B2B outreach emails across{' '}
+          <strong className="text-neutral-950">Instantly.ai</strong> vs{' '}
+          <strong className="text-neutral-950">Smartlead</strong> including secondary domains and
+          sending mailboxes.
         </p>
       </header>
 

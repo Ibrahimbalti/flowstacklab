@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Award, CheckCircle2, Mic, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 
 interface VoiceStackOption {
@@ -21,7 +21,6 @@ interface VoiceStackOption {
   highlights: string[];
 }
 
-// ElevenLabs approx character & minute cost model (~850 chars/min spoken by agent)
 function estimateElevenLabsCost(minutes: number): { cost: number; tier: string } {
   if (minutes <= 30) return { cost: 5, tier: 'Starter (~30 mins)' };
   if (minutes <= 100) return { cost: 22, tier: 'Creator (~100 mins)' };
@@ -29,11 +28,10 @@ function estimateElevenLabsCost(minutes: number): { cost: number; tier: string }
   if (minutes <= 2_000) return { cost: 330, tier: 'Scale (~2,000 mins)' };
   const extraMins = minutes - 2_000;
   const cost = Math.round(330 + extraMins * 0.14);
-  return { cost, tier: `Business / Volume (${minutes.toLocaleString()} mins)` };
+  return { cost, tier: `Volume (${minutes.toLocaleString()} mins)` };
 }
 
 function estimateMakeOpsCost(tasks: number): { cost: number; tier: string } {
-  // Each voice webhook cycle averages ~6 Make modules (webhook, LLM, TTS, CRM, Slack, logging)
   const ops = tasks * 6;
   if (ops <= 10_000) return { cost: 9, tier: `Make Core (${ops.toLocaleString()} ops)` };
   if (ops <= 40_000) return { cost: 34, tier: `Make Pro (${ops.toLocaleString()} ops)` };
@@ -66,9 +64,9 @@ function formatUsd(amount: number): string {
 }
 
 const PRESETS = [
-  { label: 'Local Clinic Bot', minutes: 400, tasks: 3_000 },
-  { label: 'Agency Receptionist', minutes: 1_500, tasks: 15_000 },
-  { label: 'High-Volume Call Center', minutes: 5_000, tasks: 60_000 },
+  { label: 'Clinic Bot', minutes: 400, tasks: 3_000 },
+  { label: 'Agency Desk', minutes: 1_500, tasks: 15_000 },
+  { label: 'Call Center', minutes: 5_000, tasks: 60_000 },
 ];
 
 export function VoiceAgentCostCalculator({
@@ -89,7 +87,7 @@ export function VoiceAgentCostCalculator({
       {
         id: 'elevenlabs_self_hosted',
         name: 'ElevenLabs + Self-Hosted n8n',
-        subtitle: 'Lowest per-minute orchestration cost on Hostinger VPS',
+        subtitle: 'Lowest orchestration overhead on Hostinger VPS',
         voiceCost: voice.cost,
         orchestrationCost: vps.cost,
         totalCost: Number((voice.cost + vps.cost).toFixed(2)),
@@ -102,8 +100,8 @@ export function VoiceAgentCostCalculator({
         placementPrefix: 'voice_calc_self_hosted',
         highlights: [
           'Flat VPS cost keeps webhook & CRM logging under $11/mo',
-          'Sub-300ms ElevenLabs Flash/Turbo voice synthesis',
-          'Direct binary audio streaming without Make operation spikes',
+          'Sub-250ms ElevenLabs Flash/Turbo voice synthesis',
+          'Direct binary audio streaming without Make op spikes',
         ],
       },
       {
@@ -143,7 +141,7 @@ export function VoiceAgentCostCalculator({
         highlights: [
           'Fastest drag-and-drop CRM + calendar setup for clients',
           'Official ElevenLabs & WhatsApp/Twilio modules available',
-          'Best suited when monthly voice automations stay under 5k runs',
+          'Best suited when monthly voice runs stay under 5k',
         ],
       },
     ];
@@ -155,28 +153,24 @@ export function VoiceAgentCostCalculator({
   );
   const winner = sorted[0];
   const mostExpensive = sorted[sorted.length - 1];
+  const maxCost = Math.max(mostExpensive.totalCost, 1);
   const costPerMinute = winner.totalCost / Math.max(1, monthlyMinutes);
   const annualSavings = Math.round((mostExpensive.totalCost - winner.totalCost) * 12);
 
   return (
     <section aria-label="Interactive AI Voice Agent Cost Calculator" className="space-y-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
-              <Mic className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">
-                Estimate Monthly Voice Bot &amp; Automation Spend
-              </h2>
-              <p className="text-xs text-slate-500">
-                Adjust monthly spoken AI minutes and back-office webhook tasks.
-              </p>
-            </div>
+      <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 bg-[#FAF9F6] px-6 py-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
+              Voice Workload Parameters
+            </p>
+            <h2 className="mt-0.5 text-base font-semibold text-neutral-950">
+              Estimate monthly voice minutes &amp; webhook volume
+            </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((preset) => {
               const active =
                 monthlyMinutes === preset.minutes && monthlyTasks === preset.tasks;
@@ -188,10 +182,10 @@ export function VoiceAgentCostCalculator({
                     setMonthlyMinutes(preset.minutes);
                     setMonthlyTasks(preset.tasks);
                   }}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                  className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                     active
-                      ? 'border-blue-700 bg-blue-700 text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
+                      ? 'border-neutral-950 bg-neutral-950 text-white'
+                      : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-900'
                   }`}
                 >
                   {preset.label}
@@ -201,143 +195,188 @@ export function VoiceAgentCostCalculator({
           </div>
         </div>
 
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <label htmlFor="voice-minutes" className="text-sm font-semibold text-slate-800">
-                Monthly AI Voice Minutes
-              </label>
-              <span className="rounded-md bg-white px-2.5 py-1 text-base font-bold text-blue-700 ring-1 ring-slate-200">
-                {monthlyMinutes.toLocaleString()} mins
-              </span>
-            </div>
-            <input
-              id="voice-minutes"
-              type="range"
-              min={100}
-              max={10_000}
-              step={100}
-              value={monthlyMinutes}
-              onChange={(e) => setMonthlyMinutes(Number(e.target.value))}
-              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-blue-700"
-            />
-            <div className="mt-2 flex justify-between text-[11px] font-medium text-slate-500">
-              <span>100 mins</span>
-              <span>2,500 mins</span>
-              <span>5,000 mins</span>
-              <span>10,000 mins</span>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <label htmlFor="voice-tasks" className="text-sm font-semibold text-slate-800">
-                Monthly Automation Tasks (Webhooks &amp; CRM Syncs)
-              </label>
-              <span className="rounded-md bg-white px-2.5 py-1 text-base font-bold text-blue-700 ring-1 ring-slate-200">
-                {monthlyTasks.toLocaleString()} tasks
-              </span>
-            </div>
-            <input
-              id="voice-tasks"
-              type="range"
-              min={1_000}
-              max={100_000}
-              step={1_000}
-              value={monthlyTasks}
-              onChange={(e) => setMonthlyTasks(Number(e.target.value))}
-              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-blue-700"
-            />
-            <div className="mt-2 flex justify-between text-[11px] font-medium text-slate-500">
-              <span>1,000</span>
-              <span>25,000</span>
-              <span>50,000</span>
-              <span>100,000</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Winner Summary */}
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <Award className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
+        <div className="grid divide-y divide-neutral-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          <div className="space-y-7 p-6 lg:col-span-6">
             <div>
-              <p className="text-sm font-bold text-emerald-950">
-                Lowest Cost Stack: {winner.name} — {formatUsd(winner.totalCost)}/mo (~$
-                {costPerMinute.toFixed(2)}/min)
-              </p>
-              <p className="text-xs text-emerald-800">
-                Saves roughly <strong>${annualSavings.toLocaleString()}/year</strong> on
-                orchestration compared to {mostExpensive.name}.
-              </p>
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="voice-minutes" className="text-sm font-medium text-neutral-900">
+                  Monthly AI Voice Minutes
+                </label>
+                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
+                  {monthlyMinutes.toLocaleString()} mins
+                </span>
+              </div>
+              <input
+                id="voice-minutes"
+                type="range"
+                min={100}
+                max={10_000}
+                step={100}
+                value={monthlyMinutes}
+                onChange={(e) => setMonthlyMinutes(Number(e.target.value))}
+                className="editorial-slider mt-3.5"
+              />
+              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
+                <span>100</span>
+                <span>2,500</span>
+                <span>5,000</span>
+                <span>10,000</span>
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="voice-tasks" className="text-sm font-medium text-neutral-900">
+                  Monthly Webhook &amp; CRM Tasks
+                </label>
+                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
+                  {monthlyTasks.toLocaleString()} tasks
+                </span>
+              </div>
+              <input
+                id="voice-tasks"
+                type="range"
+                min={1_000}
+                max={100_000}
+                step={1_000}
+                value={monthlyTasks}
+                onChange={(e) => setMonthlyTasks(Number(e.target.value))}
+                className="editorial-slider mt-3.5"
+              />
+              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
+                <span>1,000</span>
+                <span>25,000</span>
+                <span>50,000</span>
+                <span>100,000</span>
+              </div>
+            </div>
+
+            <div className="border-t border-neutral-200 pt-4 font-mono text-xs text-neutral-600 tabular-nums">
+              Effective blended rate:{' '}
+              <strong className="text-neutral-950">${costPerMinute.toFixed(2)}/min</strong> on{' '}
+              {winner.name}
             </div>
           </div>
-          <div className="shrink-0">
-            <AffiliateButton
-              toolSlug="elevenlabs"
-              label="Try ElevenLabs API"
-              sourcePage={sourcePage}
-              placement="voice_calc_winner_elevenlabs"
-              variant="emerald"
-              size="sm"
-            />
+
+          <div className="flex flex-col justify-between p-6 lg:col-span-6">
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                  Live Stack Cost Comparison
+                </p>
+                <span className="font-mono text-xs font-semibold text-emerald-700 tabular-nums">
+                  Save ${annualSavings.toLocaleString()}/yr
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                {options.map((opt) => {
+                  const isWinner = opt.id === winner.id;
+                  const pct = Math.max(4, Math.round((opt.totalCost / maxCost) * 100));
+                  return (
+                    <div key={opt.id}>
+                      <div className="flex items-baseline justify-between gap-2 text-xs">
+                        <span
+                          className={`font-medium ${
+                            isWinner ? 'text-neutral-950' : 'text-neutral-700'
+                          }`}
+                        >
+                          {opt.name}
+                        </span>
+                        <span
+                          className={`font-mono text-sm font-semibold tabular-nums ${
+                            isWinner ? 'text-emerald-700' : 'text-neutral-900'
+                          }`}
+                        >
+                          {formatUsd(opt.totalCost)}
+                          <span className="text-[11px] font-normal text-neutral-400">/mo</span>
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-3 w-full overflow-hidden rounded-xs bg-neutral-100">
+                        <div
+                          style={{ width: `${pct}%` }}
+                          className={`h-full rounded-xs transition-all duration-300 ease-out ${
+                            isWinner ? 'bg-emerald-600' : 'bg-neutral-800'
+                          }`}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-4">
+              <div className="text-xs text-neutral-600">
+                Best margin: <strong className="text-neutral-950">{winner.name}</strong>
+              </div>
+              <AffiliateButton
+                toolSlug="elevenlabs"
+                label="Try ElevenLabs API"
+                sourcePage={sourcePage}
+                placement="voice_calc_winner_elevenlabs"
+                variant="emerald"
+                size="sm"
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Stack Comparison Cards */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      {/* 3-Column Stack Breakdown */}
+      <div className="grid divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
         {options.map((opt) => {
           const isWinner = opt.id === winner.id;
           return (
             <div
               key={opt.id}
-              className={`flex flex-col justify-between rounded-2xl border p-6 ${
-                isWinner
-                  ? 'border-emerald-300 bg-emerald-50/20 shadow-sm ring-1 ring-emerald-200'
-                  : 'border-slate-200 bg-white shadow-xs'
+              className={`flex flex-col justify-between p-6 ${
+                isWinner ? 'bg-emerald-50/20' : 'bg-white'
               }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">{opt.name}</h3>
-                    <p className="mt-0.5 text-xs text-slate-500">{opt.subtitle}</p>
+                    <h3 className="text-base font-semibold tracking-tight text-neutral-950">
+                      {opt.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-neutral-500">{opt.subtitle}</p>
                   </div>
                   {isWinner ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-                      <Sparkles className="h-3 w-3" aria-hidden="true" />
+                    <span className="shrink-0 rounded-xs border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
                       Best Margin
                     </span>
                   ) : null}
                 </div>
 
-                <div className="mt-5 border-y border-slate-200/80 py-4">
+                <div className="mt-5 border-y border-neutral-200 py-4">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl font-extrabold tracking-tight text-slate-900">
+                    <span className="font-mono text-3xl font-semibold tracking-tight text-neutral-950 tabular-nums">
                       {formatUsd(opt.totalCost)}
                     </span>
-                    <span className="text-xs font-medium text-slate-500">/ month est.</span>
+                    <span className="text-xs text-neutral-500">/ month est.</span>
                   </div>
                   <dl className="mt-3 space-y-1 text-xs">
-                    <div className="flex justify-between text-slate-600">
+                    <div className="flex justify-between text-neutral-600">
                       <dt>Voice ({opt.voiceTier})</dt>
-                      <dd className="font-semibold text-slate-900">{formatUsd(opt.voiceCost)}</dd>
+                      <dd className="font-mono font-medium text-neutral-950 tabular-nums">
+                        {formatUsd(opt.voiceCost)}
+                      </dd>
                     </div>
-                    <div className="flex justify-between text-slate-600">
+                    <div className="flex justify-between text-neutral-600">
                       <dt>Automation ({opt.orchestrationTier})</dt>
-                      <dd className="font-semibold text-slate-900">
+                      <dd className="font-mono font-medium text-neutral-950 tabular-nums">
                         {formatUsd(opt.orchestrationCost)}
                       </dd>
                     </div>
                   </dl>
                 </div>
 
-                <ul className="mt-5 space-y-2.5 text-xs text-slate-600">
+                <ul className="mt-5 space-y-2.5 text-xs text-neutral-600">
                   {opt.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                      <Check
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -346,7 +385,7 @@ export function VoiceAgentCostCalculator({
                 </ul>
               </div>
 
-              <div className="mt-6 space-y-2.5 pt-2">
+              <div className="mt-6 space-y-2 pt-2">
                 <AffiliateButton
                   toolSlug={opt.primaryToolSlug}
                   label={opt.primaryCtaLabel}

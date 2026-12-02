@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Award, Calculator, CheckCircle2, Server, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 
 interface PlanEstimate {
@@ -56,10 +56,10 @@ function formatUsd(amount: number): string {
 }
 
 const PRESETS = [
-  { label: 'Solo Builder', executions: 5_000, steps: 6 },
-  { label: 'Growing Agency', executions: 25_000, steps: 10 },
-  { label: 'AI Voice / Lead Ops', executions: 100_000, steps: 12 },
-  { label: 'High-Volume Scale', executions: 300_000, steps: 15 },
+  { label: 'Solo (5k)', executions: 5_000, steps: 6 },
+  { label: 'Agency (25k)', executions: 25_000, steps: 10 },
+  { label: 'AI Ops (100k)', executions: 100_000, steps: 12 },
+  { label: 'Scale (300k)', executions: 300_000, steps: 15 },
 ];
 
 export function AutomationCostCalculator({
@@ -84,13 +84,13 @@ export function AutomationCostCalculator({
         subtitle: 'Docker Compose on dedicated NVMe VPS',
         monthlyCost: selfHosted.cost,
         tierName: selfHosted.tier,
-        usageSummary: `${executions.toLocaleString()} runs · Unlimited steps included`,
+        usageSummary: `${executions.toLocaleString()} runs · Unlimited steps`,
         toolSlug: 'hostinger',
         ctaLabel: 'Deploy on Hostinger VPS',
         placement: 'calculator_card_hostinger',
         highlights: [
           'Zero per-execution or per-operation surcharges',
-          'Full access to community nodes & local MySQL/Postgres',
+          'Full access to community nodes & local Postgres/MySQL',
           '15-minute Ubuntu + Docker setup',
         ],
       },
@@ -100,7 +100,7 @@ export function AutomationCostCalculator({
         subtitle: 'Hosted by n8n — billed per workflow run',
         monthlyCost: n8nCloud.cost,
         tierName: n8nCloud.tier,
-        usageSummary: `${executions.toLocaleString()} executions · ${stepsPerRun} steps/run free`,
+        usageSummary: `${executions.toLocaleString()} executions · ${stepsPerRun} steps/run included`,
         toolSlug: 'n8n',
         ctaLabel: 'Start n8n Cloud',
         placement: 'calculator_card_n8n',
@@ -123,7 +123,7 @@ export function AutomationCostCalculator({
         highlights: [
           '1,800+ turnkey SaaS modules for non-technical teams',
           'Fastest drag-and-drop visual scenario builder',
-          'Best value below 20k–40k total monthly operations',
+          'Best fit below 20k–40k total monthly operations',
         ],
       },
     ];
@@ -136,29 +136,25 @@ export function AutomationCostCalculator({
 
   const winner = sortedByPrice[0];
   const mostExpensive = sortedByPrice[sortedByPrice.length - 1];
+  const maxCost = Math.max(mostExpensive.monthlyCost, 1);
   const monthlySavings = Math.max(0, mostExpensive.monthlyCost - winner.monthlyCost);
   const annualSavings = Math.round(monthlySavings * 12);
 
   return (
     <section aria-label="Interactive n8n vs Make.com Pricing Calculator" className="space-y-8">
-      {/* Controls Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
-              <Calculator className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">
-                Configure Your Monthly Workflow Volume
-              </h2>
-              <p className="text-xs text-slate-500">
-                Slide to match your expected executions and average nodes per workflow.
-              </p>
-            </div>
+      {/* Unified Input + Live Visual Cost Chart Card */}
+      <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 bg-[#FAF9F6] px-6 py-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
+              Workload Parameters
+            </p>
+            <h2 className="mt-0.5 text-base font-semibold text-neutral-950">
+              Adjust executions and workflow complexity
+            </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((preset) => {
               const active =
                 executions === preset.executions && stepsPerRun === preset.steps;
@@ -170,10 +166,10 @@ export function AutomationCostCalculator({
                     setExecutions(preset.executions);
                     setStepsPerRun(preset.steps);
                   }}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                  className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                     active
-                      ? 'border-blue-700 bg-blue-700 text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
+                      ? 'border-neutral-950 bg-neutral-950 text-white'
+                      : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-900'
                   }`}
                 >
                   {preset.label}
@@ -183,145 +179,187 @@ export function AutomationCostCalculator({
           </div>
         </div>
 
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          {/* Executions Slider */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <label
-                htmlFor="monthly-executions"
-                className="text-sm font-semibold text-slate-800"
-              >
-                Monthly Workflow Executions
-              </label>
-              <span className="rounded-md bg-white px-2.5 py-1 text-base font-bold text-blue-700 ring-1 ring-slate-200">
-                {executions.toLocaleString()} / mo
-              </span>
-            </div>
-            <input
-              id="monthly-executions"
-              type="range"
-              min={1_000}
-              max={500_000}
-              step={1_000}
-              value={executions}
-              onChange={(e) => setExecutions(Number(e.target.value))}
-              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-blue-700"
-            />
-            <div className="mt-2 flex justify-between text-[11px] font-medium text-slate-500">
-              <span>1,000</span>
-              <span>100,000</span>
-              <span>250,000</span>
-              <span>500,000</span>
-            </div>
-          </div>
-
-          {/* Steps Per Run Slider */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <label
-                htmlFor="steps-per-run"
-                className="text-sm font-semibold text-slate-800"
-              >
-                Average Steps (Modules) per Run
-              </label>
-              <span className="rounded-md bg-white px-2.5 py-1 text-base font-bold text-blue-700 ring-1 ring-slate-200">
-                {stepsPerRun} steps
-              </span>
-            </div>
-            <input
-              id="steps-per-run"
-              type="range"
-              min={2}
-              max={30}
-              step={1}
-              value={stepsPerRun}
-              onChange={(e) => setStepsPerRun(Number(e.target.value))}
-              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-blue-700"
-            />
-            <div className="mt-2 flex justify-between text-[11px] font-medium text-slate-500">
-              <span>2 (Simple)</span>
-              <span>10 (Typical)</span>
-              <span>20 (AI Agent)</span>
-              <span>30 (Complex)</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Live Telemetry Bar */}
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <Award className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
+        <div className="grid divide-y divide-neutral-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          {/* Sliders */}
+          <div className="space-y-7 p-6 lg:col-span-6">
             <div>
-              <p className="text-sm font-bold text-emerald-950">
-                Lowest Cost Winner: {winner.name} at {formatUsd(winner.monthlyCost)}/mo
-              </p>
-              <p className="text-xs text-emerald-800">
-                Your workload equals{' '}
-                <strong>{totalMakeOps.toLocaleString()} Make operations/mo</strong> vs{' '}
-                <strong>{executions.toLocaleString()} n8n executions/mo</strong> — saving up to{' '}
-                <strong>${annualSavings.toLocaleString()}/year</strong> vs {mostExpensive.name}.
-              </p>
+              <div className="flex items-baseline justify-between gap-2">
+                <label
+                  htmlFor="monthly-executions"
+                  className="text-sm font-medium text-neutral-900"
+                >
+                  Monthly Workflow Executions
+                </label>
+                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
+                  {executions.toLocaleString()}
+                </span>
+              </div>
+              <input
+                id="monthly-executions"
+                type="range"
+                min={1_000}
+                max={500_000}
+                step={1_000}
+                value={executions}
+                onChange={(e) => setExecutions(Number(e.target.value))}
+                className="editorial-slider mt-3.5"
+              />
+              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
+                <span>1,000</span>
+                <span>100,000</span>
+                <span>250,000</span>
+                <span>500,000</span>
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="steps-per-run" className="text-sm font-medium text-neutral-900">
+                  Average Steps (Modules) per Run
+                </label>
+                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
+                  {stepsPerRun} steps
+                </span>
+              </div>
+              <input
+                id="steps-per-run"
+                type="range"
+                min={2}
+                max={30}
+                step={1}
+                value={stepsPerRun}
+                onChange={(e) => setStepsPerRun(Number(e.target.value))}
+                className="editorial-slider mt-3.5"
+              />
+              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
+                <span>2 simple</span>
+                <span>10 typical</span>
+                <span>20 AI agent</span>
+                <span>30 complex</span>
+              </div>
+            </div>
+
+            <div className="border-t border-neutral-200 pt-4 font-mono text-xs text-neutral-600 tabular-nums">
+              Equivalent meter:{' '}
+              <strong className="text-neutral-950">{totalMakeOps.toLocaleString()}</strong> Make
+              ops/mo vs <strong className="text-neutral-950">{executions.toLocaleString()}</strong>{' '}
+              n8n runs/mo
             </div>
           </div>
-          <div className="shrink-0">
-            <AffiliateButton
-              toolSlug={winner.toolSlug}
-              label={winner.ctaLabel}
-              sourcePage={sourcePage}
-              placement="calculator_winner_banner"
-              variant="emerald"
-              size="sm"
-            />
+
+          {/* Live Proportional Cost Bar Chart */}
+          <div className="flex flex-col justify-between p-6 lg:col-span-6">
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                  Live Monthly Cost Comparison
+                </p>
+                <span className="font-mono text-xs font-semibold text-emerald-700 tabular-nums">
+                  Save ${annualSavings.toLocaleString()}/yr
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                {plans.map((plan) => {
+                  const isWinner = plan.id === winner.id;
+                  const pct = Math.max(3, Math.round((plan.monthlyCost / maxCost) * 100));
+                  return (
+                    <div key={plan.id}>
+                      <div className="flex items-baseline justify-between gap-2 text-xs">
+                        <span
+                          className={`font-medium ${
+                            isWinner ? 'text-neutral-950' : 'text-neutral-700'
+                          }`}
+                        >
+                          {plan.name}
+                        </span>
+                        <span
+                          className={`font-mono text-sm font-semibold tabular-nums ${
+                            isWinner ? 'text-emerald-700' : 'text-neutral-900'
+                          }`}
+                        >
+                          {formatUsd(plan.monthlyCost)}
+                          <span className="text-[11px] font-normal text-neutral-400">/mo</span>
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-3 w-full overflow-hidden rounded-xs bg-neutral-100">
+                        <div
+                          style={{ width: `${pct}%` }}
+                          className={`h-full rounded-xs transition-all duration-300 ease-out ${
+                            isWinner ? 'bg-emerald-600' : 'bg-neutral-800'
+                          }`}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-4">
+              <div className="text-xs text-neutral-600">
+                Lowest cost:{' '}
+                <strong className="text-neutral-950">
+                  {winner.name} ({formatUsd(winner.monthlyCost)}/mo)
+                </strong>
+              </div>
+              <AffiliateButton
+                toolSlug={winner.toolSlug}
+                label={winner.ctaLabel}
+                sourcePage={sourcePage}
+                placement="calculator_winner_banner"
+                variant="emerald"
+                size="sm"
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* 3-Column Comparison Cards */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      {/* 3-Column Detailed Breakdown */}
+      <div className="grid divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
         {plans.map((plan) => {
           const isWinner = plan.id === winner.id;
           return (
             <div
               key={plan.id}
-              className={`flex flex-col justify-between rounded-2xl border p-6 transition ${
-                isWinner
-                  ? 'border-emerald-300 bg-emerald-50/20 shadow-sm ring-1 ring-emerald-200'
-                  : 'border-slate-200 bg-white shadow-xs'
+              className={`flex flex-col justify-between p-6 ${
+                isWinner ? 'bg-emerald-50/20' : 'bg-white'
               }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">{plan.name}</h3>
-                    <p className="mt-0.5 text-xs text-slate-500">{plan.subtitle}</p>
+                    <h3 className="text-base font-semibold tracking-tight text-neutral-950">
+                      {plan.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-neutral-500">{plan.subtitle}</p>
                   </div>
                   {isWinner ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-                      <Sparkles className="h-3 w-3" aria-hidden="true" />
-                      Best Value
+                    <span className="shrink-0 rounded-xs border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                      Lowest Cost
                     </span>
                   ) : null}
                 </div>
 
-                <div className="mt-5 border-y border-slate-200/80 py-4">
+                <div className="mt-5 border-y border-neutral-200 py-4">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl font-extrabold tracking-tight text-slate-900">
+                    <span className="font-mono text-3xl font-semibold tracking-tight text-neutral-950 tabular-nums">
                       {formatUsd(plan.monthlyCost)}
                     </span>
-                    <span className="text-xs font-medium text-slate-500">/ month est.</span>
+                    <span className="text-xs text-neutral-500">/ month est.</span>
                   </div>
-                  <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-700">
-                    <Server className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-                    {plan.tierName}
+                  <p className="mt-1.5 text-xs font-medium text-neutral-800">{plan.tierName}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-neutral-500">
+                    {plan.usageSummary}
                   </p>
-                  <p className="mt-1 text-xs text-slate-500">{plan.usageSummary}</p>
                 </div>
 
-                <ul className="mt-5 space-y-2.5 text-xs text-slate-600">
+                <ul className="mt-5 space-y-2.5 text-xs text-neutral-600">
                   {plan.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                      <Check
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700"
                         aria-hidden="true"
                       />
                       <span>{item}</span>

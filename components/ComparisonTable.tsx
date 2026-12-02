@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 
 export interface ComparisonRow {
@@ -33,63 +33,72 @@ export function ComparisonTable({
   caption,
 }: ComparisonTableProps) {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+    <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[620px] border-collapse text-left text-sm">
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50/80">
-              <th scope="col" className="w-[28%] px-5 py-4 font-semibold text-slate-700">
+            <tr className="border-b border-neutral-200 bg-[#FAF9F6]">
+              <th
+                scope="col"
+                className="w-[26%] px-5 py-4 font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-500"
+              >
                 Specification
               </th>
-              <th scope="col" className="w-[36%] px-5 py-4 align-top">
+              <th scope="col" className="w-[37%] px-5 py-4 align-top">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-base font-bold text-slate-900">{toolA.name}</span>
+                  <span className="text-base font-semibold tracking-tight text-neutral-950">
+                    {toolA.name}
+                  </span>
                   {toolA.badge ? (
-                    <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    <span className="rounded-xs border border-neutral-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-700">
                       {toolA.badge}
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-xs font-normal text-slate-500">{toolA.tagline}</p>
-                <p className="mt-2 text-xs font-semibold text-slate-800">
+                <p className="mt-1 text-xs font-normal text-neutral-500">{toolA.tagline}</p>
+                <p className="mt-2 font-mono text-xs font-medium text-neutral-900 tabular-nums">
                   From {toolA.startingPrice}
                 </p>
               </th>
-              <th scope="col" className="w-[36%] px-5 py-4 align-top">
+              <th scope="col" className="w-[37%] px-5 py-4 align-top">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-base font-bold text-slate-900">{toolB.name}</span>
+                  <span className="text-base font-semibold tracking-tight text-neutral-950">
+                    {toolB.name}
+                  </span>
                   {toolB.badge ? (
-                    <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    <span className="rounded-xs border border-neutral-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-700">
                       {toolB.badge}
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-xs font-normal text-slate-500">{toolB.tagline}</p>
-                <p className="mt-2 text-xs font-semibold text-slate-800">
+                <p className="mt-1 text-xs font-normal text-neutral-500">{toolB.tagline}</p>
+                <p className="mt-2 font-mono text-xs font-medium text-neutral-900 tabular-nums">
                   From {toolB.startingPrice}
                 </p>
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-neutral-200">
             {rows.map((row) => (
-              <tr key={row.feature} className="hover:bg-slate-50/60">
+              <tr key={row.feature} className="transition-colors hover:bg-neutral-50/70">
                 <th
                   scope="row"
-                  className="px-5 py-3.5 font-medium text-slate-800 align-top"
+                  className="px-5 py-3.5 align-top text-xs font-semibold text-neutral-900 sm:text-sm"
                 >
                   {row.feature}
                 </th>
                 <td
-                  className={`px-5 py-3.5 align-top ${
-                    row.winner === 'A' ? 'bg-emerald-50/35 text-slate-900' : 'text-slate-600'
+                  className={`px-5 py-3.5 align-top text-xs leading-relaxed sm:text-sm ${
+                    row.winner === 'A'
+                      ? 'bg-emerald-50/35 text-neutral-950'
+                      : 'text-neutral-600'
                   }`}
                 >
                   <div className="flex items-start gap-2">
                     {row.winner === 'A' ? (
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
                         aria-label="Category winner"
                       />
                     ) : null}
@@ -97,14 +106,16 @@ export function ComparisonTable({
                   </div>
                 </td>
                 <td
-                  className={`px-5 py-3.5 align-top ${
-                    row.winner === 'B' ? 'bg-emerald-50/35 text-slate-900' : 'text-slate-600'
+                  className={`px-5 py-3.5 align-top text-xs leading-relaxed sm:text-sm ${
+                    row.winner === 'B'
+                      ? 'bg-emerald-50/35 text-neutral-950'
+                      : 'text-neutral-600'
                   }`}
                 >
                   <div className="flex items-start gap-2">
                     {row.winner === 'B' ? (
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
                         aria-label="Category winner"
                       />
                     ) : null}
@@ -115,9 +126,9 @@ export function ComparisonTable({
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t border-slate-200 bg-slate-50/80">
-              <td className="px-5 py-4 text-xs font-medium text-slate-500">
-                Direct partner links
+            <tr className="border-t border-neutral-200 bg-[#FAF9F6]">
+              <td className="px-5 py-4 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                Partner Links
               </td>
               <td className="px-5 py-4">
                 <AffiliateButton

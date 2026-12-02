@@ -1,23 +1,20 @@
 import Link from 'next/link';
-import { Info } from 'lucide-react';
 
 export function AffiliateDisclosureBanner() {
   return (
-    <div className="mb-8 flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600">
-      <Info className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
-      <p>
-        <strong className="font-semibold text-slate-800">Affiliate Disclosure:</strong>{' '}
-        Some links on this page are partner links. If you sign up through them, we may earn a
-        commission at no extra cost to you. Our pricing models and recommendations remain
-        independent.{' '}
-        <Link
-          href="/affiliate-disclosure"
-          className="font-medium text-blue-700 underline decoration-blue-300 underline-offset-2 hover:text-blue-800"
-        >
-          Read full disclosure
-        </Link>
-        .
-      </p>
+    <div className="mb-8 border-b border-neutral-200 pb-3 text-xs leading-relaxed text-neutral-500">
+      <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+        Disclosure
+      </span>
+      <span className="mx-2 text-neutral-300">/</span>
+      Reader-supported benchmark. Outbound partner links may earn a referral fee at no added cost
+      to you; pricing formulas remain independent.{' '}
+      <Link
+        href="/affiliate-disclosure"
+        className="text-neutral-800 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-blue-700 hover:decoration-blue-700"
+      >
+        Full policy
+      </Link>
     </div>
   );
 }

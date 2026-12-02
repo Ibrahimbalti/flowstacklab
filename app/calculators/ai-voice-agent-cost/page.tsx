@@ -62,16 +62,18 @@ export default function VoiceAgentCostCalculatorPage() {
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
-        <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-          Voice AI Stack Estimator · Updated December 2026
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+          Voice AI Cost Model &middot; Updated December 2026
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
           AI Voice Agent Monthly Cost Calculator
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600">
-          Model the real monthly spend of running AI phone and WhatsApp voice bots by combining{' '}
-          <strong>ElevenLabs voice synthesis</strong> with either <strong>Self-Hosted n8n</strong>,{' '}
-          <strong>n8n Cloud</strong>, or <strong>Make.com</strong> orchestration.
+        <p className="mt-3 text-base leading-relaxed text-neutral-600">
+          Model the blended monthly cost of phone and WhatsApp voice bots combining{' '}
+          <strong className="text-neutral-950">ElevenLabs</strong> with{' '}
+          <strong className="text-neutral-950">Self-Hosted n8n</strong>,{' '}
+          <strong className="text-neutral-950">n8n Cloud</strong>, or{' '}
+          <strong className="text-neutral-950">Make.com</strong>.
         </p>
       </header>
 

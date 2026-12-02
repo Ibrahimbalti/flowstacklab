@@ -74,17 +74,18 @@ export default function N8nVsMakeCalculatorPage() {
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
-        <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-          Interactive Cost Model · Updated December 2026
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+          Interactive Cost Model &middot; Updated December 2026
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
           n8n vs Make.com Pricing Calculator
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600">
-          Compare monthly costs across <strong>Make.com</strong> (billed per module operation),{' '}
-          <strong>n8n Cloud</strong> (billed per workflow execution), and{' '}
-          <strong>Self-Hosted n8n on Hostinger KVM VPS</strong> (flat hardware pricing with
-          unlimited executions).
+        <p className="mt-3 text-base leading-relaxed text-neutral-600">
+          Compare monthly bills across <strong className="text-neutral-950">Make.com</strong>{' '}
+          (per module operation), <strong className="text-neutral-950">n8n Cloud</strong> (per
+          workflow run), and{' '}
+          <strong className="text-neutral-950">Self-Hosted n8n on Hostinger KVM VPS</strong>{' '}
+          (flat hardware cost).
         </p>
       </header>
 

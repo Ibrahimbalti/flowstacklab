@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CheckCircle2, Clock, Layers } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { JsonLd } from '@/components/JsonLd';
@@ -74,22 +74,14 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2.5 text-xs">
-          <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 font-semibold text-emerald-700">
-            {template.eyebrow}
-          </span>
-          <span className="inline-flex items-center gap-1 text-slate-500">
-            <Clock className="h-3.5 w-3.5" aria-hidden="true" />~{template.estimatedSetupMinutes} min
-            setup
-          </span>
-          <span className="text-slate-400">·</span>
-          <span className="text-slate-500">Updated {template.updatedAt}</span>
-        </div>
-
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+          {template.platform} Blueprint &middot; ~{template.estimatedSetupMinutes} min setup &middot;{' '}
+          {template.updatedAt}
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
           {template.title}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600">{template.summary}</p>
+        <p className="mt-3 text-base leading-relaxed text-neutral-600">{template.summary}</p>
       </header>
 
       {/* Downloadable JSON Card */}
@@ -101,31 +93,28 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
         />
       </section>
 
-      {/* Required Tools Stack with Affiliate CTAs */}
-      <section className="mt-10">
-        <div className="flex items-center gap-2 text-blue-700">
-          <Layers className="h-5 w-5" aria-hidden="true" />
-          <h2 className="text-xl font-bold text-slate-900">
-            Recommended Tools to Run This Workflow
-          </h2>
-        </div>
+      {/* Required Tools Stack */}
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold tracking-tight text-neutral-950">
+          Required Stack to Run This Workflow
+        </h2>
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {template.requiredTools.map((tool, index) => (
             <div
               key={tool.toolSlug}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              className="flex flex-col justify-between rounded-lg border border-neutral-200 bg-white p-5"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base font-bold text-slate-900">{tool.name}</h3>
+                  <h3 className="text-base font-semibold text-neutral-950">{tool.name}</h3>
                   {tool.badge ? (
-                    <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    <span className="rounded-xs border border-neutral-300 bg-[#FAF9F6] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-700">
                       {tool.badge}
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{tool.role}</p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{tool.role}</p>
               </div>
               <div className="mt-5">
                 <AffiliateButton
@@ -142,29 +131,29 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
         </div>
       </section>
 
-      {/* Architecture Breakdown */}
-      <section className="mt-12 grid gap-8 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-          <h2 className="text-lg font-bold text-slate-900">How the Workflow Runs</h2>
+      {/* Architecture Breakdown + Import Guide */}
+      <section className="mt-12 grid divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+        <div className="p-6">
+          <h2 className="text-base font-semibold text-neutral-950">Workflow Architecture</h2>
           <div className="mt-4 space-y-4">
             {template.workflowSteps.map((node) => (
               <div key={node.step} className="flex items-start gap-2.5">
-                <CheckCircle2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                <Check
+                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-sm font-bold text-slate-900">{node.step}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{node.detail}</p>
+                  <p className="text-sm font-semibold text-neutral-950">{node.step}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-neutral-600">{node.detail}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-bold text-slate-900">Step-by-Step Import Instructions</h2>
-          <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-slate-700">
+        <div className="p-6">
+          <h2 className="text-base font-semibold text-neutral-950">Import &amp; Setup Steps</h2>
+          <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-700">
             {template.setupInstructions.map((instruction) => (
               <li key={instruction}>{instruction}</li>
             ))}
@@ -173,16 +162,19 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
       </section>
 
       {/* FAQs */}
-      <section className="mt-12 border-t border-slate-200 pt-10">
-        <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
-        <div className="mt-5 space-y-4">
+      <section className="mt-14 border-t border-neutral-200 pt-10">
+        <h2 className="text-xl font-semibold tracking-tight text-neutral-950">
+          Frequently Asked Questions
+        </h2>
+        <div className="mt-4 divide-y divide-neutral-200">
           {template.faqs.map((faq) => (
-            <div
-              key={faq.question}
-              className="rounded-xl border border-slate-200 bg-slate-50/70 p-5"
-            >
-              <h3 className="text-sm font-bold text-slate-900 sm:text-base">{faq.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+            <div key={faq.question} className="py-5">
+              <h3 className="text-sm font-semibold text-neutral-950 sm:text-base">
+                {faq.question}
+              </h3>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-neutral-600">
+                {faq.answer}
+              </p>
             </div>
           ))}
         </div>
