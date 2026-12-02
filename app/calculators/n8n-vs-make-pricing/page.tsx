@@ -5,6 +5,10 @@ import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanne
 import { AuthorByline } from '@/components/AuthorByline';
 import { AutomationCostCalculator } from '@/components/AutomationCostCalculator';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import {
+  DEFAULT_EXPLAINER_YOUTUBE_EMBED,
+  DEFAULT_EXPLAINER_YOUTUBE_WATCH,
+} from '@/components/ExplainerVideoCard';
 import { JsonLd } from '@/components/JsonLd';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
 import { SourceCitations } from '@/components/SourceCitations';
@@ -237,6 +241,47 @@ export default function N8nVsMakeCalculatorPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Video Walkthrough Powered by Google NotebookLM */}
+      <section className="mt-14 rounded-[12px] border border-[#E4DFD9] bg-[#F7F5F2] p-6 sm:p-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FF4F00]">
+              VIDEO BRIEFING &middot; 8 MIN
+            </p>
+            <h2 className="mt-2 text-[24px] font-medium leading-[1.15] tracking-[-0.025em] text-[#201515]">
+              The Automation Cost Trap Explained
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-[#36302E]">
+              Watch our 8-minute Google NotebookLM briefing comparing Make.com per-operation
+              billing against n8n Cloud and self-hosted Hostinger KVM VPS infrastructure.
+            </p>
+            <a
+              href={DEFAULT_EXPLAINER_YOUTUBE_WATCH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex h-10 items-center rounded-[4px] border border-[#201515] bg-white px-4 text-[13px] font-medium text-[#201515] transition-colors hover:bg-[#FFFDF9]"
+            >
+              Open on YouTube
+            </a>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-[8px] border border-[#E4DFD9] bg-[#201515]">
+              <div className="relative aspect-video w-full">
+                <iframe
+                  src={DEFAULT_EXPLAINER_YOUTUBE_EMBED}
+                  title="The Automation Cost Trap — n8n vs Make.com & VPS Economics"
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

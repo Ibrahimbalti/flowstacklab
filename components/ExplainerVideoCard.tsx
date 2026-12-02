@@ -12,13 +12,18 @@ interface ExplainerVideoCardProps {
   durationLabel?: string;
 }
 
+export const DEFAULT_EXPLAINER_YOUTUBE_ID = '3claxbY5Ugg';
+export const DEFAULT_EXPLAINER_YOUTUBE_EMBED = `https://www.youtube-nocookie.com/embed/${DEFAULT_EXPLAINER_YOUTUBE_ID}?rel=0&modestbranding=1`;
+export const DEFAULT_EXPLAINER_YOUTUBE_WATCH = `https://youtu.be/${DEFAULT_EXPLAINER_YOUTUBE_ID}`;
+
 export function ExplainerVideoCard({
   videoSrc,
-  youtubeEmbedUrl = process.env.NEXT_PUBLIC_EXPLAINER_YOUTUBE_URL,
+  youtubeEmbedUrl = process.env.NEXT_PUBLIC_EXPLAINER_YOUTUBE_URL ||
+    DEFAULT_EXPLAINER_YOUTUBE_EMBED,
   posterImage = '/images/hero-automation-stack.jpg',
-  title = 'Watch: n8n vs Make.com & Self-Hosted VPS Economics Explained',
-  subtitle = 'A concise visual walkthrough powered by Google NotebookLM breaking down per-operation vs per-execution pricing, 4 GB VPS sizing, and how agencies save $2,500+/year.',
-  durationLabel = '3 min visual briefing',
+  title = 'Watch: The Automation Cost Trap — n8n vs Make.com & VPS Economics',
+  subtitle = 'An 8-minute visual walkthrough powered by Google NotebookLM breaking down per-operation vs per-execution pricing, 4 GB VPS sizing, and how agencies save $2,500+/year.',
+  durationLabel = '8 min visual briefing',
 }: ExplainerVideoCardProps) {
   return (
     <section
@@ -47,8 +52,16 @@ export function ExplainerVideoCard({
                 />
               </Link>
               <a
-                href="/llms-full.txt"
+                href={DEFAULT_EXPLAINER_YOUTUBE_WATCH}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-11 items-center rounded-[4px] border border-[#201515] bg-transparent px-4 text-[14px] font-medium text-[#201515] transition-colors hover:bg-white"
+              >
+                Watch on YouTube
+              </a>
+              <a
+                href="/llms-full.txt"
+                className="inline-flex h-11 items-center px-2 text-[14px] font-medium text-[#6F6663] underline decoration-[#C7BEB7] underline-offset-4 transition-colors hover:text-[#201515]"
               >
                 Read source brief
               </a>
@@ -63,8 +76,10 @@ export function ExplainerVideoCard({
                     <iframe
                       src={youtubeEmbedUrl}
                       title={title}
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
                       className="h-full w-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                     />
                   </div>

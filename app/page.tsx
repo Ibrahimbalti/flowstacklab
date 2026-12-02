@@ -148,6 +148,29 @@ export default function HomePage() {
       description: SITE_DESCRIPTION,
       publisher: { '@type': 'Organization', name: SITE_NAME },
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: 'The Automation Cost Trap: n8n vs Make.com & Self-Hosted VPS Economics (2026)',
+      description:
+        'An 8-minute Google NotebookLM visual walkthrough comparing n8n Cloud, Make.com per-operation pricing, and self-hosted n8n on a 4 GB Hostinger KVM VPS from 10,000 to 500,000 monthly operations.',
+      thumbnailUrl: [
+        `${siteUrl}/images/hero-automation-stack.jpg`,
+        'https://i.ytimg.com/vi/3claxbY5Ugg/hqdefault.jpg',
+      ],
+      uploadDate: '2026-12-03T00:00:00Z',
+      duration: 'PT8M19S',
+      embedUrl: 'https://www.youtube-nocookie.com/embed/3claxbY5Ugg',
+      contentUrl: 'https://youtu.be/3claxbY5Ugg',
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_NAME,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/opengraph-image`,
+        },
+      },
+    },
   ];
 
   return (
