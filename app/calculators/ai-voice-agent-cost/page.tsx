@@ -61,7 +61,7 @@ export default function VoiceAgentCostCalculatorPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="container-xl py-12 lg:py-16">
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         items={[
@@ -72,18 +72,18 @@ export default function VoiceAgentCostCalculatorPage() {
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-          Voice AI Cost Model
+        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
+          VOICE AI COST MODEL
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
+        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
           AI Voice Agent Monthly Cost Calculator
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-neutral-600">
+        <p className="mt-4 text-[18px] leading-[28px] text-[#36302E]">
           Model the blended monthly cost of phone and WhatsApp voice bots combining{' '}
-          <strong className="text-neutral-950">ElevenLabs</strong> with{' '}
-          <strong className="text-neutral-950">Self-Hosted n8n</strong>,{' '}
-          <strong className="text-neutral-950">n8n Cloud</strong>, or{' '}
-          <strong className="text-neutral-950">Make.com</strong>.
+          <strong className="font-semibold text-[#201515]">ElevenLabs</strong> with{' '}
+          <strong className="font-semibold text-[#201515]">Self-Hosted n8n</strong>,{' '}
+          <strong className="font-semibold text-[#201515]">n8n Cloud</strong>, or{' '}
+          <strong className="font-semibold text-[#201515]">Make.com</strong>.
         </p>
         <AuthorByline updatedAt="December 2026" category="Voice AI Cost Calculator" />
       </header>

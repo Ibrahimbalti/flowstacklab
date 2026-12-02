@@ -2,16 +2,16 @@ import Link from 'next/link';
 
 export function AffiliateDisclosureBanner() {
   return (
-    <div className="mb-8 border-b border-neutral-200 pb-3 text-xs leading-relaxed text-neutral-500">
-      <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+    <div className="mb-8 border-b border-[#E4DFD9] pb-3 text-[12px] leading-relaxed text-[#6F6663]">
+      <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#201515]">
         Disclosure
       </span>
-      <span className="mx-2 text-neutral-300">/</span>
-      Reader-supported benchmark. Outbound partner links may earn a referral fee at no added cost
-      to you; pricing formulas remain independent.{' '}
+      <span className="mx-2 text-[#C7BEB7]">/</span>
+      Reader-supported benchmark. Outbound partner links may earn a referral commission at no
+      extra cost to you; pricing models remain independent.{' '}
       <Link
         href="/affiliate-disclosure"
-        className="text-neutral-800 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-blue-700 hover:decoration-blue-700"
+        className="text-[#201515] underline decoration-[#C7BEB7] underline-offset-4 transition-colors hover:text-[#FF4F00] hover:decoration-[#FF4F00]"
       >
         Full policy
       </Link>

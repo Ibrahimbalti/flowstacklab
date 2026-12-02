@@ -105,7 +105,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
   ];
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <article className="container-xl py-12 lg:py-16">
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         items={[
@@ -115,28 +115,32 @@ export default async function ComparePage({ params }: ComparePageProps) {
       />
       <AffiliateDisclosureBanner />
 
-      <header className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+      <header className="max-w-4xl">
+        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
           {entry.eyebrow}
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
+        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
           {entry.title}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-neutral-600">{entry.summary}</p>
+        <p className="mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
+          {entry.summary}
+        </p>
         <AuthorByline updatedAt={entry.updatedAt} category="Head-to-Head Benchmark" />
       </header>
 
+      <hr className="mt-8 border-t border-[#201515]" />
+
       {/* Editorial Verdict Callout */}
-      <section className="mt-8 rounded-lg border border-neutral-200 border-l-4 border-l-emerald-700 bg-white p-6">
+      <section className="mt-8 rounded-[4px] border border-[#E4DFD9] border-l-4 border-l-[#FF4F00] bg-white p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-700">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FF4F00]">
               Verdict
             </p>
-            <h2 className="mt-1 text-base font-semibold text-neutral-950">
+            <h2 className="mt-1 text-[18px] font-semibold text-[#201515]">
               {entry.verdictTitle}
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{entry.verdictBody}</p>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-[#36302E]">{entry.verdictBody}</p>
           </div>
           <div className="shrink-0">
             <AffiliateButton
@@ -144,7 +148,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
               label={entry.recommendedCtaLabel}
               sourcePage={sourcePage}
               placement="comparison_verdict_cta"
-              variant="emerald"
+              variant="primary"
             />
           </div>
         </div>
@@ -152,7 +156,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
 
       {/* Side-by-Side Comparison Table */}
       <section className="mt-12">
-        <h2 className="mb-4 text-xl font-semibold tracking-tight text-neutral-950">
+        <h2 className="mb-4 text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
           Side-by-Side Specifications &amp; Pricing
         </h2>
         <ComparisonTable
@@ -166,22 +170,22 @@ export default async function ComparePage({ params }: ComparePageProps) {
 
       {/* Related Calculator Callout */}
       {entry.relatedCalculator ? (
-        <section className="mt-10 rounded-lg border border-neutral-200 bg-white p-6">
+        <section className="mt-10 rounded-[4px] border border-[#E4DFD9] bg-[#F7F5F2] p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-blue-700">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#FF4F00]">
                 Interactive Cost Model
               </p>
-              <h2 className="mt-1 text-base font-semibold text-neutral-950">
+              <h2 className="mt-1 text-[18px] font-semibold text-[#201515]">
                 {entry.relatedCalculator.label}
               </h2>
-              <p className="mt-1 text-sm text-neutral-600">
+              <p className="mt-1 text-[14px] text-[#36302E]">
                 {entry.relatedCalculator.description}
               </p>
             </div>
             <Link
               href={entry.relatedCalculator.href}
-              className="group inline-flex shrink-0 items-center gap-1.5 rounded-md bg-neutral-950 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="group inline-flex h-11 shrink-0 items-center gap-1.5 rounded-[4px] bg-[#201515] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#FF4F00]"
             >
               <span>Open Calculator</span>
               <ArrowRight
@@ -194,17 +198,17 @@ export default async function ComparePage({ params }: ComparePageProps) {
       ) : null}
 
       {/* Decision Matrix */}
-      <section className="mt-12 grid divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white md:grid-cols-2 md:divide-x md:divide-y-0">
+      <section className="mt-12 grid divide-y divide-[#E4DFD9] overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white md:grid-cols-2 md:divide-x md:divide-y-0">
         <div className="flex flex-col justify-between p-6">
           <div>
-            <h2 className="text-base font-semibold text-neutral-950">
+            <h2 className="text-[18px] font-semibold text-[#201515]">
               Choose {entry.toolA.name} if...
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-neutral-600">
+            <ul className="mt-4 space-y-2.5 text-[14px] text-[#36302E]">
               {entry.chooseToolA.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
                   <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
                     aria-hidden="true"
                   />
                   <span>{point}</span>
@@ -225,13 +229,13 @@ export default async function ComparePage({ params }: ComparePageProps) {
 
         <div className="flex flex-col justify-between p-6">
           <div>
-            <h2 className="text-base font-semibold text-neutral-950">
+            <h2 className="text-[18px] font-semibold text-[#201515]">
               Choose {entry.toolB.name} if...
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-neutral-600">
+            <ul className="mt-4 space-y-2.5 text-[14px] text-[#36302E]">
               {entry.chooseToolB.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#201515]" aria-hidden="true" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -251,13 +255,13 @@ export default async function ComparePage({ params }: ComparePageProps) {
       </section>
 
       {/* Deep Dive Editorial Sections */}
-      <section className="mt-14 max-w-3xl space-y-8">
+      <section className="mt-14 max-w-3xl space-y-9">
         {entry.deepDiveSections.map((section) => (
           <div key={section.heading}>
-            <h2 className="text-xl font-semibold tracking-tight text-neutral-950">
+            <h2 className="text-[24px] font-medium tracking-[-0.025em] text-[#201515]">
               {section.heading}
             </h2>
-            <div className="mt-3 space-y-3.5 text-sm leading-relaxed text-neutral-700 sm:text-base">
+            <div className="mt-3 space-y-4 text-[16px] leading-[1.7] text-[#36302E]">
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -267,17 +271,15 @@ export default async function ComparePage({ params }: ComparePageProps) {
       </section>
 
       {/* FAQs */}
-      <section className="mt-14 border-t border-neutral-200 pt-10">
-        <h2 className="text-xl font-semibold tracking-tight text-neutral-950">
+      <section className="mt-14 border-t border-[#E4DFD9] pt-12">
+        <h2 className="text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
           Frequently Asked Questions
         </h2>
-        <div className="mt-4 divide-y divide-neutral-200">
+        <div className="mt-4 divide-y divide-[#E4DFD9]">
           {entry.faqs.map((faq) => (
             <div key={faq.question} className="py-5">
-              <h3 className="text-sm font-semibold text-neutral-950 sm:text-base">
-                {faq.question}
-              </h3>
-              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-neutral-600">
+              <h3 className="text-[16px] font-semibold text-[#201515]">{faq.question}</h3>
+              <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#36302E]">
                 {faq.answer}
               </p>
             </div>

@@ -142,224 +142,228 @@ export function AutomationCostCalculator({
 
   return (
     <section aria-label="Interactive n8n vs Make.com Pricing Calculator" className="space-y-8">
-      {/* Unified Input + Live Visual Cost Chart Card */}
-      <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 bg-[#FAF9F6] px-6 py-4">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-              Workload Parameters
-            </p>
-            <h2 className="mt-0.5 text-base font-semibold text-neutral-950">
-              Adjust executions and workflow complexity
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            {PRESETS.map((preset) => {
-              const active =
-                executions === preset.executions && stepsPerRun === preset.steps;
-              return (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => {
-                    setExecutions(preset.executions);
-                    setStepsPerRun(preset.steps);
-                  }}
-                  className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
-                    active
-                      ? 'border-neutral-950 bg-neutral-950 text-white'
-                      : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-900'
-                  }`}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="grid divide-y divide-neutral-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-          {/* Sliders */}
-          <div className="space-y-7 p-6 lg:col-span-6">
+      <div className="rounded-[16px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-3 sm:p-6">
+        <div className="overflow-hidden rounded-[12px] border border-[#E4DFD9] bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4DFD9] bg-[#F7F5F2] px-6 py-4">
             <div>
-              <div className="flex items-baseline justify-between gap-2">
-                <label
-                  htmlFor="monthly-executions"
-                  className="text-sm font-medium text-neutral-900"
-                >
-                  Monthly Workflow Executions
-                </label>
-                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
-                  {executions.toLocaleString()}
-                </span>
-              </div>
-              <input
-                id="monthly-executions"
-                type="range"
-                min={1_000}
-                max={500_000}
-                step={1_000}
-                value={executions}
-                onChange={(e) => setExecutions(Number(e.target.value))}
-                className="editorial-slider mt-3.5"
-              />
-              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
-                <span>1,000</span>
-                <span>100,000</span>
-                <span>250,000</span>
-                <span>500,000</span>
-              </div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
+                Workload Parameters
+              </p>
+              <h2 className="mt-0.5 text-[16px] font-semibold text-[#201515]">
+                Adjust executions and workflow complexity
+              </h2>
             </div>
 
-            <div>
-              <div className="flex items-baseline justify-between gap-2">
-                <label htmlFor="steps-per-run" className="text-sm font-medium text-neutral-900">
-                  Average Steps (Modules) per Run
-                </label>
-                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
-                  {stepsPerRun} steps
-                </span>
-              </div>
-              <input
-                id="steps-per-run"
-                type="range"
-                min={2}
-                max={30}
-                step={1}
-                value={stepsPerRun}
-                onChange={(e) => setStepsPerRun(Number(e.target.value))}
-                className="editorial-slider mt-3.5"
-              />
-              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
-                <span>2 simple</span>
-                <span>10 typical</span>
-                <span>20 AI agent</span>
-                <span>30 complex</span>
-              </div>
-            </div>
-
-            <div className="border-t border-neutral-200 pt-4 font-mono text-xs text-neutral-600 tabular-nums">
-              Equivalent meter:{' '}
-              <strong className="text-neutral-950">{totalMakeOps.toLocaleString()}</strong> Make
-              ops/mo vs <strong className="text-neutral-950">{executions.toLocaleString()}</strong>{' '}
-              n8n runs/mo
+            <div className="flex flex-wrap gap-1.5">
+              {PRESETS.map((preset) => {
+                const active =
+                  executions === preset.executions && stepsPerRun === preset.steps;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => {
+                      setExecutions(preset.executions);
+                      setStepsPerRun(preset.steps);
+                    }}
+                    className={`rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors ${
+                      active
+                        ? 'border-[#201515] bg-[#201515] text-white'
+                        : 'border-[#D5CEC6] bg-[#FFFDF9] text-[#201515] hover:border-[#201515]'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Live Proportional Cost Bar Chart */}
-          <div className="flex flex-col justify-between p-6 lg:col-span-6">
-            <div>
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-                  Live Monthly Cost Comparison
-                </p>
-                <span className="font-mono text-xs font-semibold text-emerald-700 tabular-nums">
-                  Save ${annualSavings.toLocaleString()}/yr
-                </span>
+          <div className="grid divide-y divide-[#E4DFD9] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div className="space-y-7 p-6 lg:col-span-6">
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <label
+                    htmlFor="monthly-executions"
+                    className="text-[14px] font-medium text-[#201515]"
+                  >
+                    Monthly Workflow Executions
+                  </label>
+                  <span className="font-mono text-[16px] font-semibold text-[#FF4F00] tabular-nums">
+                    {executions.toLocaleString()}
+                  </span>
+                </div>
+                <input
+                  id="monthly-executions"
+                  type="range"
+                  min={1_000}
+                  max={500_000}
+                  step={1_000}
+                  value={executions}
+                  onChange={(e) => setExecutions(Number(e.target.value))}
+                  className="editorial-slider mt-3.5"
+                />
+                <div className="mt-2 flex justify-between font-mono text-[10px] text-[#6F6663]">
+                  <span>1,000</span>
+                  <span>100,000</span>
+                  <span>250,000</span>
+                  <span>500,000</span>
+                </div>
               </div>
 
-              <div className="mt-5 space-y-4">
-                {plans.map((plan) => {
-                  const isWinner = plan.id === winner.id;
-                  const pct = Math.max(3, Math.round((plan.monthlyCost / maxCost) * 100));
-                  return (
-                    <div key={plan.id}>
-                      <div className="flex items-baseline justify-between gap-2 text-xs">
-                        <span
-                          className={`font-medium ${
-                            isWinner ? 'text-neutral-950' : 'text-neutral-700'
-                          }`}
-                        >
-                          {plan.name}
-                        </span>
-                        <span
-                          className={`font-mono text-sm font-semibold tabular-nums ${
-                            isWinner ? 'text-emerald-700' : 'text-neutral-900'
-                          }`}
-                        >
-                          {formatUsd(plan.monthlyCost)}
-                          <span className="text-[11px] font-normal text-neutral-400">/mo</span>
-                        </span>
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <label
+                    htmlFor="steps-per-run"
+                    className="text-[14px] font-medium text-[#201515]"
+                  >
+                    Average Steps (Modules) per Run
+                  </label>
+                  <span className="font-mono text-[16px] font-semibold text-[#FF4F00] tabular-nums">
+                    {stepsPerRun} steps
+                  </span>
+                </div>
+                <input
+                  id="steps-per-run"
+                  type="range"
+                  min={2}
+                  max={30}
+                  step={1}
+                  value={stepsPerRun}
+                  onChange={(e) => setStepsPerRun(Number(e.target.value))}
+                  className="editorial-slider mt-3.5"
+                />
+                <div className="mt-2 flex justify-between font-mono text-[10px] text-[#6F6663]">
+                  <span>2 simple</span>
+                  <span>10 typical</span>
+                  <span>20 AI agent</span>
+                  <span>30 complex</span>
+                </div>
+              </div>
+
+              <div className="border-t border-[#E4DFD9] pt-4 font-mono text-[12px] text-[#36302E] tabular-nums">
+                Equivalent meter:{' '}
+                <strong className="text-[#201515]">{totalMakeOps.toLocaleString()}</strong> Make
+                ops/mo vs <strong className="text-[#201515]">{executions.toLocaleString()}</strong>{' '}
+                n8n runs/mo
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between p-6 lg:col-span-6">
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
+                    Live Monthly Cost Comparison
+                  </p>
+                  <span className="rounded-[4px] bg-[#FFF3ED] px-2.5 py-0.5 font-mono text-[12px] font-semibold text-[#FF4F00] tabular-nums">
+                    Save ${annualSavings.toLocaleString()}/yr
+                  </span>
+                </div>
+
+                <div className="mt-5 space-y-4">
+                  {plans.map((plan) => {
+                    const isWinner = plan.id === winner.id;
+                    const pct = Math.max(3, Math.round((plan.monthlyCost / maxCost) * 100));
+                    return (
+                      <div key={plan.id}>
+                        <div className="flex items-baseline justify-between gap-2 text-[13px]">
+                          <span
+                            className={
+                              isWinner
+                                ? 'font-semibold text-[#201515]'
+                                : 'font-normal text-[#36302E]'
+                            }
+                          >
+                            {plan.name}
+                          </span>
+                          <span
+                            className={`font-mono text-[15px] font-semibold tabular-nums ${
+                              isWinner ? 'text-[#FF4F00]' : 'text-[#201515]'
+                            }`}
+                          >
+                            {formatUsd(plan.monthlyCost)}
+                            <span className="text-[11px] font-normal text-[#6F6663]">/mo</span>
+                          </span>
+                        </div>
+                        <div className="mt-1.5 h-3 w-full overflow-hidden rounded-[2px] bg-[#F7F5F2]">
+                          <div
+                            style={{ width: `${pct}%` }}
+                            className={`h-full rounded-[2px] transition-all duration-300 ease-out ${
+                              isWinner ? 'bg-[#FF4F00]' : 'bg-[#201515]'
+                            }`}
+                          />
+                        </div>
                       </div>
-                      <div className="mt-1.5 h-3 w-full overflow-hidden rounded-xs bg-neutral-100">
-                        <div
-                          style={{ width: `${pct}%` }}
-                          className={`h-full rounded-xs transition-all duration-300 ease-out ${
-                            isWinner ? 'bg-emerald-600' : 'bg-neutral-800'
-                          }`}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-4">
-              <div className="text-xs text-neutral-600">
-                Lowest cost:{' '}
-                <strong className="text-neutral-950">
-                  {winner.name} ({formatUsd(winner.monthlyCost)}/mo)
-                </strong>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DFD9] pt-4">
+                <div className="text-[13px] text-[#36302E]">
+                  Lowest cost:{' '}
+                  <strong className="text-[#201515]">
+                    {winner.name} ({formatUsd(winner.monthlyCost)}/mo)
+                  </strong>
+                </div>
+                <AffiliateButton
+                  toolSlug={winner.toolSlug}
+                  label={winner.ctaLabel}
+                  sourcePage={sourcePage}
+                  placement="calculator_winner_banner"
+                  variant="primary"
+                  size="sm"
+                />
               </div>
-              <AffiliateButton
-                toolSlug={winner.toolSlug}
-                label={winner.ctaLabel}
-                sourcePage={sourcePage}
-                placement="calculator_winner_banner"
-                variant="emerald"
-                size="sm"
-              />
             </div>
           </div>
         </div>
       </div>
 
       {/* 3-Column Detailed Breakdown */}
-      <div className="grid divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+      <div className="grid divide-y divide-[#E4DFD9] overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
         {plans.map((plan) => {
           const isWinner = plan.id === winner.id;
           return (
             <div
               key={plan.id}
               className={`flex flex-col justify-between p-6 ${
-                isWinner ? 'bg-emerald-50/20' : 'bg-white'
+                isWinner ? 'bg-[#FFFDF9]' : 'bg-white'
               }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-semibold tracking-tight text-neutral-950">
+                    <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-[#201515]">
                       {plan.name}
                     </h3>
-                    <p className="mt-0.5 text-xs text-neutral-500">{plan.subtitle}</p>
+                    <p className="mt-0.5 text-[13px] text-[#6F6663]">{plan.subtitle}</p>
                   </div>
                   {isWinner ? (
-                    <span className="shrink-0 rounded-xs border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                    <span className="shrink-0 rounded-[4px] bg-[#FFF3ED] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#FF4F00]">
                       Lowest Cost
                     </span>
                   ) : null}
                 </div>
 
-                <div className="mt-5 border-y border-neutral-200 py-4">
+                <div className="mt-5 border-y border-[#E4DFD9] py-4">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-mono text-3xl font-semibold tracking-tight text-neutral-950 tabular-nums">
+                    <span className="font-mono text-[32px] font-semibold tracking-tight text-[#201515] tabular-nums">
                       {formatUsd(plan.monthlyCost)}
                     </span>
-                    <span className="text-xs text-neutral-500">/ month est.</span>
+                    <span className="text-[13px] text-[#6F6663]">/ month est.</span>
                   </div>
-                  <p className="mt-1.5 text-xs font-medium text-neutral-800">{plan.tierName}</p>
-                  <p className="mt-0.5 font-mono text-[11px] text-neutral-500">
+                  <p className="mt-1.5 text-[13px] font-medium text-[#201515]">{plan.tierName}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-[#6F6663]">
                     {plan.usageSummary}
                   </p>
                 </div>
 
-                <ul className="mt-5 space-y-2.5 text-xs text-neutral-600">
+                <ul className="mt-5 space-y-2.5 text-[13px] text-[#36302E]">
                   {plan.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <Check
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>

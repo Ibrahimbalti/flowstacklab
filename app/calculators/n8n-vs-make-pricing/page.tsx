@@ -73,7 +73,7 @@ export default function N8nVsMakeCalculatorPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="container-xl py-12 lg:py-16">
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         items={[
@@ -84,17 +84,17 @@ export default function N8nVsMakeCalculatorPage() {
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-          Interactive Cost Model
+        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
+          INTERACTIVE COST MODEL
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
+        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
           n8n vs Make.com Pricing Calculator
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-neutral-600">
-          Compare monthly bills across <strong className="text-neutral-950">Make.com</strong>{' '}
-          (per module operation), <strong className="text-neutral-950">n8n Cloud</strong> (per
+        <p className="mt-4 text-[18px] leading-[28px] text-[#36302E]">
+          Compare monthly bills across <strong className="font-semibold text-[#201515]">Make.com</strong>{' '}
+          (per module operation), <strong className="font-semibold text-[#201515]">n8n Cloud</strong> (per
           workflow run), and{' '}
-          <strong className="text-neutral-950">Self-Hosted n8n on Hostinger KVM VPS</strong>{' '}
+          <strong className="font-semibold text-[#201515]">Self-Hosted n8n on Hostinger KVM VPS</strong>{' '}
           (flat hardware cost).
         </p>
         <AuthorByline updatedAt="December 2026" category="Workflow Cost Calculator" />

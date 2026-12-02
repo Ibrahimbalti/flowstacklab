@@ -159,224 +159,228 @@ export function VoiceAgentCostCalculator({
 
   return (
     <section aria-label="Interactive AI Voice Agent Cost Calculator" className="space-y-8">
-      <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 bg-[#FAF9F6] px-6 py-4">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-              Voice Workload Parameters
-            </p>
-            <h2 className="mt-0.5 text-base font-semibold text-neutral-950">
-              Estimate monthly voice minutes &amp; webhook volume
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            {PRESETS.map((preset) => {
-              const active =
-                monthlyMinutes === preset.minutes && monthlyTasks === preset.tasks;
-              return (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => {
-                    setMonthlyMinutes(preset.minutes);
-                    setMonthlyTasks(preset.tasks);
-                  }}
-                  className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
-                    active
-                      ? 'border-neutral-950 bg-neutral-950 text-white'
-                      : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-900'
-                  }`}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="grid divide-y divide-neutral-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-          <div className="space-y-7 p-6 lg:col-span-6">
+      <div className="rounded-[16px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-3 sm:p-6">
+        <div className="overflow-hidden rounded-[12px] border border-[#E4DFD9] bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4DFD9] bg-[#F7F5F2] px-6 py-4">
             <div>
-              <div className="flex items-baseline justify-between gap-2">
-                <label htmlFor="voice-minutes" className="text-sm font-medium text-neutral-900">
-                  Monthly AI Voice Minutes
-                </label>
-                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
-                  {monthlyMinutes.toLocaleString()} mins
-                </span>
-              </div>
-              <input
-                id="voice-minutes"
-                type="range"
-                min={100}
-                max={10_000}
-                step={100}
-                value={monthlyMinutes}
-                onChange={(e) => setMonthlyMinutes(Number(e.target.value))}
-                className="editorial-slider mt-3.5"
-              />
-              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
-                <span>100</span>
-                <span>2,500</span>
-                <span>5,000</span>
-                <span>10,000</span>
-              </div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
+                Voice Workload Parameters
+              </p>
+              <h2 className="mt-0.5 text-[16px] font-semibold text-[#201515]">
+                Estimate monthly voice minutes &amp; webhook volume
+              </h2>
             </div>
 
-            <div>
-              <div className="flex items-baseline justify-between gap-2">
-                <label htmlFor="voice-tasks" className="text-sm font-medium text-neutral-900">
-                  Monthly Webhook &amp; CRM Tasks
-                </label>
-                <span className="font-mono text-base font-semibold text-blue-700 tabular-nums">
-                  {monthlyTasks.toLocaleString()} tasks
-                </span>
-              </div>
-              <input
-                id="voice-tasks"
-                type="range"
-                min={1_000}
-                max={100_000}
-                step={1_000}
-                value={monthlyTasks}
-                onChange={(e) => setMonthlyTasks(Number(e.target.value))}
-                className="editorial-slider mt-3.5"
-              />
-              <div className="mt-2 flex justify-between font-mono text-[10px] text-neutral-400">
-                <span>1,000</span>
-                <span>25,000</span>
-                <span>50,000</span>
-                <span>100,000</span>
-              </div>
-            </div>
-
-            <div className="border-t border-neutral-200 pt-4 font-mono text-xs text-neutral-600 tabular-nums">
-              Effective blended rate:{' '}
-              <strong className="text-neutral-950">${costPerMinute.toFixed(2)}/min</strong> on{' '}
-              {winner.name}
+            <div className="flex flex-wrap gap-1.5">
+              {PRESETS.map((preset) => {
+                const active =
+                  monthlyMinutes === preset.minutes && monthlyTasks === preset.tasks;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => {
+                      setMonthlyMinutes(preset.minutes);
+                      setMonthlyTasks(preset.tasks);
+                    }}
+                    className={`rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors ${
+                      active
+                        ? 'border-[#201515] bg-[#201515] text-white'
+                        : 'border-[#D5CEC6] bg-[#FFFDF9] text-[#201515] hover:border-[#201515]'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="flex flex-col justify-between p-6 lg:col-span-6">
-            <div>
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-                  Live Stack Cost Comparison
-                </p>
-                <span className="font-mono text-xs font-semibold text-emerald-700 tabular-nums">
-                  Save ${annualSavings.toLocaleString()}/yr
-                </span>
+          <div className="grid divide-y divide-[#E4DFD9] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div className="space-y-7 p-6 lg:col-span-6">
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <label htmlFor="voice-minutes" className="text-[14px] font-medium text-[#201515]">
+                    Monthly AI Voice Minutes
+                  </label>
+                  <span className="font-mono text-[16px] font-semibold text-[#FF4F00] tabular-nums">
+                    {monthlyMinutes.toLocaleString()} mins
+                  </span>
+                </div>
+                <input
+                  id="voice-minutes"
+                  type="range"
+                  min={100}
+                  max={10_000}
+                  step={100}
+                  value={monthlyMinutes}
+                  onChange={(e) => setMonthlyMinutes(Number(e.target.value))}
+                  className="editorial-slider mt-3.5"
+                />
+                <div className="mt-2 flex justify-between font-mono text-[10px] text-[#6F6663]">
+                  <span>100</span>
+                  <span>2,500</span>
+                  <span>5,000</span>
+                  <span>10,000</span>
+                </div>
               </div>
 
-              <div className="mt-5 space-y-4">
-                {options.map((opt) => {
-                  const isWinner = opt.id === winner.id;
-                  const pct = Math.max(4, Math.round((opt.totalCost / maxCost) * 100));
-                  return (
-                    <div key={opt.id}>
-                      <div className="flex items-baseline justify-between gap-2 text-xs">
-                        <span
-                          className={`font-medium ${
-                            isWinner ? 'text-neutral-950' : 'text-neutral-700'
-                          }`}
-                        >
-                          {opt.name}
-                        </span>
-                        <span
-                          className={`font-mono text-sm font-semibold tabular-nums ${
-                            isWinner ? 'text-emerald-700' : 'text-neutral-900'
-                          }`}
-                        >
-                          {formatUsd(opt.totalCost)}
-                          <span className="text-[11px] font-normal text-neutral-400">/mo</span>
-                        </span>
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <label htmlFor="voice-tasks" className="text-[14px] font-medium text-[#201515]">
+                    Monthly Webhook &amp; CRM Tasks
+                  </label>
+                  <span className="font-mono text-[16px] font-semibold text-[#FF4F00] tabular-nums">
+                    {monthlyTasks.toLocaleString()} tasks
+                  </span>
+                </div>
+                <input
+                  id="voice-tasks"
+                  type="range"
+                  min={1_000}
+                  max={100_000}
+                  step={1_000}
+                  value={monthlyTasks}
+                  onChange={(e) => setMonthlyTasks(Number(e.target.value))}
+                  className="editorial-slider mt-3.5"
+                />
+                <div className="mt-2 flex justify-between font-mono text-[10px] text-[#6F6663]">
+                  <span>1,000</span>
+                  <span>25,000</span>
+                  <span>50,000</span>
+                  <span>100,000</span>
+                </div>
+              </div>
+
+              <div className="border-t border-[#E4DFD9] pt-4 font-mono text-[12px] text-[#36302E] tabular-nums">
+                Effective blended rate:{' '}
+                <strong className="text-[#201515]">${costPerMinute.toFixed(2)}/min</strong> on{' '}
+                {winner.name}
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between p-6 lg:col-span-6">
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
+                    Live Stack Cost Comparison
+                  </p>
+                  <span className="rounded-[4px] bg-[#FFF3ED] px-2.5 py-0.5 font-mono text-[12px] font-semibold text-[#FF4F00] tabular-nums">
+                    Save ${annualSavings.toLocaleString()}/yr
+                  </span>
+                </div>
+
+                <div className="mt-5 space-y-4">
+                  {options.map((opt) => {
+                    const isWinner = opt.id === winner.id;
+                    const pct = Math.max(4, Math.round((opt.totalCost / maxCost) * 100));
+                    return (
+                      <div key={opt.id}>
+                        <div className="flex items-baseline justify-between gap-2 text-[13px]">
+                          <span
+                            className={
+                              isWinner
+                                ? 'font-semibold text-[#201515]'
+                                : 'font-normal text-[#36302E]'
+                            }
+                          >
+                            {opt.name}
+                          </span>
+                          <span
+                            className={`font-mono text-[15px] font-semibold tabular-nums ${
+                              isWinner ? 'text-[#FF4F00]' : 'text-[#201515]'
+                            }`}
+                          >
+                            {formatUsd(opt.totalCost)}
+                            <span className="text-[11px] font-normal text-[#6F6663]">/mo</span>
+                          </span>
+                        </div>
+                        <div className="mt-1.5 h-3 w-full overflow-hidden rounded-[2px] bg-[#F7F5F2]">
+                          <div
+                            style={{ width: `${pct}%` }}
+                            className={`h-full rounded-[2px] transition-all duration-300 ease-out ${
+                              isWinner ? 'bg-[#FF4F00]' : 'bg-[#201515]'
+                            }`}
+                          />
+                        </div>
                       </div>
-                      <div className="mt-1.5 h-3 w-full overflow-hidden rounded-xs bg-neutral-100">
-                        <div
-                          style={{ width: `${pct}%` }}
-                          className={`h-full rounded-xs transition-all duration-300 ease-out ${
-                            isWinner ? 'bg-emerald-600' : 'bg-neutral-800'
-                          }`}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-4">
-              <div className="text-xs text-neutral-600">
-                Best margin: <strong className="text-neutral-950">{winner.name}</strong>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DFD9] pt-4">
+                <div className="text-[13px] text-[#36302E]">
+                  Best margin: <strong className="text-[#201515]">{winner.name}</strong>
+                </div>
+                <AffiliateButton
+                  toolSlug="elevenlabs"
+                  label="Try ElevenLabs API"
+                  sourcePage={sourcePage}
+                  placement="voice_calc_winner_elevenlabs"
+                  variant="primary"
+                  size="sm"
+                />
               </div>
-              <AffiliateButton
-                toolSlug="elevenlabs"
-                label="Try ElevenLabs API"
-                sourcePage={sourcePage}
-                placement="voice_calc_winner_elevenlabs"
-                variant="emerald"
-                size="sm"
-              />
             </div>
           </div>
         </div>
       </div>
 
       {/* 3-Column Stack Breakdown */}
-      <div className="grid divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+      <div className="grid divide-y divide-[#E4DFD9] overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
         {options.map((opt) => {
           const isWinner = opt.id === winner.id;
           return (
             <div
               key={opt.id}
               className={`flex flex-col justify-between p-6 ${
-                isWinner ? 'bg-emerald-50/20' : 'bg-white'
+                isWinner ? 'bg-[#FFFDF9]' : 'bg-white'
               }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-semibold tracking-tight text-neutral-950">
+                    <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-[#201515]">
                       {opt.name}
                     </h3>
-                    <p className="mt-0.5 text-xs text-neutral-500">{opt.subtitle}</p>
+                    <p className="mt-0.5 text-[13px] text-[#6F6663]">{opt.subtitle}</p>
                   </div>
                   {isWinner ? (
-                    <span className="shrink-0 rounded-xs border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                    <span className="shrink-0 rounded-[4px] bg-[#FFF3ED] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#FF4F00]">
                       Best Margin
                     </span>
                   ) : null}
                 </div>
 
-                <div className="mt-5 border-y border-neutral-200 py-4">
+                <div className="mt-5 border-y border-[#E4DFD9] py-4">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-mono text-3xl font-semibold tracking-tight text-neutral-950 tabular-nums">
+                    <span className="font-mono text-[32px] font-semibold tracking-tight text-[#201515] tabular-nums">
                       {formatUsd(opt.totalCost)}
                     </span>
-                    <span className="text-xs text-neutral-500">/ month est.</span>
+                    <span className="text-[13px] text-[#6F6663]">/ month est.</span>
                   </div>
-                  <dl className="mt-3 space-y-1 text-xs">
-                    <div className="flex justify-between text-neutral-600">
+                  <dl className="mt-3 space-y-1 text-[13px]">
+                    <div className="flex justify-between text-[#36302E]">
                       <dt>Voice ({opt.voiceTier})</dt>
-                      <dd className="font-mono font-medium text-neutral-950 tabular-nums">
+                      <dd className="font-mono font-medium text-[#201515] tabular-nums">
                         {formatUsd(opt.voiceCost)}
                       </dd>
                     </div>
-                    <div className="flex justify-between text-neutral-600">
+                    <div className="flex justify-between text-[#36302E]">
                       <dt>Automation ({opt.orchestrationTier})</dt>
-                      <dd className="font-mono font-medium text-neutral-950 tabular-nums">
+                      <dd className="font-mono font-medium text-[#201515] tabular-nums">
                         {formatUsd(opt.orchestrationCost)}
                       </dd>
                     </div>
                   </dl>
                 </div>
 
-                <ul className="mt-5 space-y-2.5 text-xs text-neutral-600">
+                <ul className="mt-5 space-y-2.5 text-[13px] text-[#36302E]">
                   {opt.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <Check
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>

@@ -14,51 +14,53 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#FAF9F6',
+          backgroundColor: '#FFFDF9',
           padding: '64px',
-          color: '#111827',
+          color: '#201515',
           fontFamily: 'system-ui, -apple-system, sans-serif',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-            <div style={{ width: '36px', height: '8px', backgroundColor: '#111827', borderRadius: '2px' }} />
-            <div style={{ width: '25px', height: '8px', backgroundColor: '#1D4ED8', borderRadius: '2px' }} />
-            <div style={{ width: '15px', height: '8px', backgroundColor: '#047857', borderRadius: '2px' }} />
-          </div>
-          <div style={{ fontSize: '28px', fontWeight: 700, letterSpacing: '-0.02em' }}>
-            FlowStackLab
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
+            <div style={{ width: '18px', height: '5px', backgroundColor: '#FF4F00' }} />
+            <div style={{ fontSize: '30px', fontWeight: 700, letterSpacing: '-0.04em' }}>
+              flowstacklab
+            </div>
           </div>
           <div
             style={{
-              marginLeft: '12px',
-              paddingLeft: '16px',
-              borderLeft: '2px solid #D1D5DB',
               fontSize: '18px',
-              color: '#6B7280',
+              color: '#6F6663',
               textTransform: 'uppercase',
-              letterSpacing: '0.12em',
+              letterSpacing: '0.1em',
             }}
           >
             flowstacklab.cloud
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '980px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '1040px' }}>
           <div
             style={{
-              fontSize: '58px',
-              fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: '-0.03em',
-              color: '#0A0A0A',
+              fontSize: '64px',
+              fontWeight: 500,
+              lineHeight: 1.04,
+              letterSpacing: '-0.04em',
+              color: '#201515',
             }}
           >
-            n8n vs Make.com Pricing Calculators &amp; AI Automation Benchmarks
+            n8n vs Make.com pricing for AI workflow stacks.
           </div>
-          <div style={{ fontSize: '26px', color: '#4B5563', lineHeight: 1.4 }}>
-            Interactive unit-economics calculators, VPS self-hosting benchmarks, and free n8n &amp;
-            Make.com JSON templates.
+          <div
+            style={{
+              fontSize: '64px',
+              fontWeight: 500,
+              lineHeight: 1.04,
+              letterSpacing: '-0.04em',
+              color: '#FF4F00',
+            }}
+          >
+            Benchmark on FlowStackLab.
           </div>
         </div>
 
@@ -67,10 +69,10 @@ export default function OpenGraphImage() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderTop: '2px solid #E5E7EB',
+            borderTop: '2px solid #201515',
             paddingTop: '24px',
             fontSize: '20px',
-            color: '#374151',
+            color: '#36302E',
           }}
         >
           <div style={{ display: 'flex', gap: '36px' }}>
@@ -78,7 +80,7 @@ export default function OpenGraphImage() {
             <span>n8n Cloud: $145/mo</span>
             <span>Make.com: $219/mo</span>
           </div>
-          <div style={{ color: '#047857', fontWeight: 700 }}>25k runs &times; 10 steps</div>
+          <div style={{ color: '#FF4F00', fontWeight: 700 }}>25k runs &times; 10 steps</div>
         </div>
       </div>
     ),

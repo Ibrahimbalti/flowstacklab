@@ -28,23 +28,23 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       <JsonLd data={schema} />
       <nav
         aria-label="Breadcrumb"
-        className="mb-5 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-neutral-500"
+        className="mb-5 flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[#6F6663]"
       >
         {trail.map((item, idx) => {
           const isLast = idx === trail.length - 1;
           return (
             <span key={item.href} className="inline-flex items-center gap-1.5">
               {idx > 0 ? (
-                <ChevronRight className="h-3 w-3 text-neutral-400" aria-hidden="true" />
+                <ChevronRight className="h-3 w-3 text-[#C7BEB7]" aria-hidden="true" />
               ) : null}
               {isLast ? (
-                <span aria-current="page" className="text-neutral-900">
+                <span aria-current="page" className="text-[#201515]">
                   {item.label}
                 </span>
               ) : (
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-blue-700"
+                  className="transition-colors hover:text-[#FF4F00]"
                 >
                   {item.label}
                 </Link>

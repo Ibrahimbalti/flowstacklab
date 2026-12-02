@@ -49,21 +49,21 @@ const CALCULATORS = [
 const HERO_BENCHMARK_BARS = [
   {
     label: 'Self-Hosted n8n (Hostinger KVM 1)',
-    detail: '4 GB RAM · Unlimited steps',
+    detail: '4 GB RAM NVMe · Unlimited steps & webhooks',
     cost: '$4.99',
     widthPct: 5,
     winner: true,
   },
   {
     label: 'n8n Cloud (Pro 50k)',
-    detail: '25,000 executions · Managed',
+    detail: '25,000 executions · Fully managed workspaces',
     cost: '$145',
     widthPct: 66,
     winner: false,
   },
   {
     label: 'Make.com (Teams 300k)',
-    detail: '250,000 module operations',
+    detail: '250,000 module operations (25k × 10 steps)',
     cost: '$219',
     widthPct: 100,
     winner: false,
@@ -143,328 +143,346 @@ export default function HomePage() {
   return (
     <div>
       <JsonLd data={homeJsonLd} />
-      {/* Editorial Hero + Live Benchmark Visual */}
-      <section className="border-b border-neutral-200 bg-[#FAF9F6]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="grid items-start gap-12 lg:grid-cols-12">
-            {/* Left Editorial Column */}
-            <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-                December 2026 &middot; 15 Benchmarks, Calculators &amp; Blueprints
-              </p>
-              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[46px] sm:leading-[1.08]">
-                n8n vs Make.com Pricing Calculators &amp; AI Automation Benchmarks
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
-                Interactive cost models, side-by-side infrastructure benchmarks, and importable
-                JSON blueprints—built for agencies and engineers choosing between n8n, Make.com,
-                ElevenLabs, outbound sequencers, and VPS hosting.
-              </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+      {/* Band 1: Zapier-Style Hero (bgNeutral100 #FFFDF9) */}
+      <section className="bg-[#FFFDF9] pt-12 pb-20 lg:pt-[72px] lg:pb-28">
+        <div className="container-xl">
+          <p className="font-mono text-[12px] font-normal uppercase leading-[18px] tracking-[0.06em] text-[#6F6663]">
+            THE NEXT GENERATION OF AUTOMATION BENCHMARKS
+          </p>
+
+          <h1 className="mt-5 text-[44px] font-medium leading-[1.03] tracking-[-0.04em] text-[#201515] sm:text-[64px] lg:text-[84px] xl:text-[96px]">
+            n8n vs Make.com pricing
+            <br />
+            for AI workflow stacks.
+            <span className="block text-[#FF4F00]">Benchmark on FlowStackLab.</span>
+          </h1>
+
+          {/* Signature 1px dark horizontal rule */}
+          <hr className="mt-10 border-t border-[#201515]" />
+
+          {/* Split Subheading + Dual 48px CTAs */}
+          <div className="mt-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
+            <p className="max-w-[600px] text-[18px] font-normal leading-[28px] text-[#36302E]">
+              Model real monthly costs across n8n Cloud, self-hosted Hostinger VPS, Make.com,
+              ElevenLabs voice bots, and B2B cold email stacks—plus download production JSON
+              blueprints you can import in minutes.
+            </p>
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/calculators/n8n-vs-make-pricing"
+                className="inline-flex h-12 items-center justify-center rounded-[4px] bg-[#FF4F00] px-6 text-[15px] font-medium text-white transition-colors hover:bg-[#E04500]"
+              >
+                Open pricing calculator
+              </Link>
+              <Link
+                href="/templates/whatsapp-appointment-reminder-n8n"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[4px] border border-[#201515] bg-transparent px-6 text-[15px] font-medium text-[#201515] transition-colors hover:bg-[#F7F5F2]"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Free JSON blueprints</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Warm Peach-Orange Framed Interactive Benchmark Stage */}
+          <div className="mt-14 rounded-[16px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-4 sm:p-8 lg:p-10">
+            <div className="rounded-[12px] border border-[#E4DFD9] bg-white p-6 shadow-xs sm:p-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#E4DFD9] pb-5">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
+                    Live Workload Snapshot
+                  </p>
+                  <p className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-[#201515]">
+                    25,000 monthly workflow runs &times; 10 average steps
+                  </p>
+                </div>
+                <span className="rounded-[4px] bg-[#FFF3ED] px-3 py-1 font-mono text-[12px] font-semibold text-[#FF4F00]">
+                  97.7% lower cost self-hosted
+                </span>
+              </div>
+
+              <div className="mt-6 space-y-5">
+                {HERO_BENCHMARK_BARS.map((bar) => (
+                  <div key={bar.label}>
+                    <div className="flex items-baseline justify-between gap-3 text-[14px]">
+                      <span
+                        className={
+                          bar.winner
+                            ? 'font-semibold text-[#201515]'
+                            : 'font-normal text-[#36302E]'
+                        }
+                      >
+                        {bar.label}
+                      </span>
+                      <span
+                        className={`font-mono text-[16px] font-semibold tabular-nums ${
+                          bar.winner ? 'text-[#FF4F00]' : 'text-[#201515]'
+                        }`}
+                      >
+                        {bar.cost}
+                        <span className="text-[12px] font-normal text-[#6F6663]">/mo</span>
+                      </span>
+                    </div>
+                    <div className="mt-2 h-3 w-full overflow-hidden rounded-[2px] bg-[#F7F5F2]">
+                      <div
+                        style={{ width: `${bar.widthPct}%` }}
+                        className={`h-full rounded-[2px] ${
+                          bar.winner ? 'bg-[#FF4F00]' : 'bg-[#201515]'
+                        }`}
+                      />
+                    </div>
+                    <p className="mt-1 text-[12px] text-[#6F6663]">{bar.detail}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4DFD9] pt-5">
                 <Link
                   href="/calculators/n8n-vs-make-pricing"
-                  className="group inline-flex items-center gap-2 rounded-md bg-blue-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800"
+                  className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#FF4F00] hover:text-[#E04500]"
                 >
-                  <span>Open Pricing Calculator</span>
+                  <span>Customize sliders for your exact volume</span>
                   <ArrowRight
                     className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </Link>
-                <Link
-                  href="/templates/whatsapp-appointment-reminder-n8n"
-                  className="inline-flex items-center gap-2 rounded-md border border-neutral-300 bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-900"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Free JSON Workflows</span>
-                </Link>
+                <AffiliateButton
+                  toolSlug="hostinger"
+                  label="Check Hostinger KVM VPS"
+                  sourcePage="/"
+                  placement="home_hero_benchmark_hostinger"
+                  variant="secondary"
+                  size="sm"
+                />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Right Visual Anchor: Live Proportional Cost Comparison */}
-            <div className="lg:col-span-5">
-              <div className="rounded-lg border border-neutral-200 bg-white p-6">
-                <div className="flex items-baseline justify-between gap-2 border-b border-neutral-200 pb-3.5">
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-                      Sample Workload
-                    </p>
-                    <p className="mt-0.5 text-sm font-semibold text-neutral-950">
-                      25,000 runs/mo &times; 10 steps
-                    </p>
+      {/* Band 2: Interactive Cost Calculators (bgNeutral200 #F7F5F2) */}
+      <section className="border-y border-[#E4DFD9] bg-[#F7F5F2] py-20 lg:py-28">
+        <div className="container-xl">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
+              INTERACTIVE COST MODELS
+            </p>
+            <h2 className="mt-3 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-[#201515] sm:text-[44px]">
+              Calculate your real monthly bill.{' '}
+              <span className="text-[#FF4F00]">Before you subscribe.</span>
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {CALCULATORS.map((calc) => (
+              <Link
+                key={calc.href}
+                href={calc.href}
+                className="group flex flex-col justify-between rounded-[4px] border border-[#E4DFD9] bg-[#FFFDF9] p-6 transition-colors hover:border-[#201515]"
+              >
+                <div>
+                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
+                    <span>{calc.index}</span>
+                    <span>{calc.category}</span>
                   </div>
-                  <span className="font-mono text-xs font-medium text-emerald-700">
-                    97.7% lower TCO
+                  <h3 className="mt-4 text-[20px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#FF4F00]">
+                    {calc.title}
+                  </h3>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#36302E]">
+                    {calc.summary}
+                  </p>
+                </div>
+
+                <div className="mt-7 flex items-center justify-between border-t border-[#E4DFD9] pt-4 text-[13px]">
+                  <span className="font-mono text-[#6F6663]">{calc.metric}</span>
+                  <span className="inline-flex items-center gap-1 font-medium text-[#FF4F00]">
+                    <span>Open calculator</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </span>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <div className="mt-5 space-y-4">
-                  {HERO_BENCHMARK_BARS.map((bar) => (
-                    <div key={bar.label}>
-                      <div className="flex items-baseline justify-between gap-3 text-xs">
-                        <span
-                          className={`font-medium ${
-                            bar.winner ? 'text-neutral-950' : 'text-neutral-700'
-                          }`}
-                        >
-                          {bar.label}
-                        </span>
-                        <span
-                          className={`font-mono text-sm font-semibold tabular-nums ${
-                            bar.winner ? 'text-emerald-700' : 'text-neutral-900'
-                          }`}
-                        >
-                          {bar.cost}
-                          <span className="text-[11px] font-normal text-neutral-400">/mo</span>
-                        </span>
-                      </div>
-                      <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-xs bg-neutral-100">
-                        <div
-                          style={{ width: `${bar.widthPct}%` }}
-                          className={`h-full rounded-xs ${
-                            bar.winner ? 'bg-emerald-600' : 'bg-neutral-800'
-                          }`}
-                        />
-                      </div>
-                      <p className="mt-1 text-[11px] text-neutral-500">{bar.detail}</p>
-                    </div>
-                  ))}
+      {/* Band 3: Head-to-Head Comparisons (bgNeutral100 #FFFDF9) */}
+      <section className="bg-[#FFFDF9] py-20 lg:py-28">
+        <div className="container-xl">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
+              HEAD-TO-HEAD BENCHMARKS
+            </p>
+            <h2 className="mt-3 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-[#201515] sm:text-[44px]">
+              Side-by-side specs across automation, VPS &amp; outbound.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-x-10 divide-y divide-[#E4DFD9] border-y border-[#E4DFD9] md:grid-cols-2">
+            {comparisons.map((item) => (
+              <article key={item.slug} className="group py-7">
+                <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
+                  <span>{item.eyebrow}</span>
+                  <span>{item.updatedAt}</span>
                 </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-neutral-200 pt-4 text-xs">
+                <h3 className="mt-2.5 text-[19px] font-semibold tracking-[-0.015em] text-[#201515]">
                   <Link
-                    href="/calculators/n8n-vs-make-pricing"
-                    className="group inline-flex items-center gap-1 font-medium text-blue-700 hover:text-blue-800"
+                    href={`/compare/${item.slug}`}
+                    className="transition-colors hover:text-[#FF4F00]"
                   >
-                    <span>Adjust volume sliders</span>
+                    {item.toolA.name} vs {item.toolB.name}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#36302E]">{item.summary}</p>
+                <div className="mt-4">
+                  <Link
+                    href={`/compare/${item.slug}`}
+                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#FF4F00] hover:text-[#E04500]"
+                  >
+                    <span>Read benchmark &amp; spec table</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </Link>
-                  <AffiliateButton
-                    toolSlug="hostinger"
-                    label="Hostinger KVM"
-                    sourcePage="/"
-                    placement="home_hero_benchmark_hostinger"
-                    variant="secondary"
-                    size="sm"
-                  />
                 </div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Section 1: 3 Interactive Cost Calculators (Architectural Divided Grid) */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-4">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-              Interactive Cost Models
-            </p>
-            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-neutral-950">
-              Calculate your real monthly bill before committing
-            </h2>
-          </div>
-        </div>
-
-        <div className="mt-6 grid divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-          {CALCULATORS.map((calc) => (
-            <Link
-              key={calc.href}
-              href={calc.href}
-              className="group flex flex-col justify-between p-6 transition-colors hover:bg-neutral-50/80"
-            >
-              <div>
-                <div className="flex items-center justify-between font-mono text-[11px] text-neutral-500">
-                  <span>{calc.index}</span>
-                  <span className="uppercase tracking-wider">{calc.category}</span>
-                </div>
-                <h3 className="mt-4 text-lg font-semibold tracking-tight text-neutral-950 group-hover:text-blue-700">
-                  {calc.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{calc.summary}</p>
-              </div>
-
-              <div className="mt-6 flex items-center justify-between border-t border-neutral-100 pt-4 text-xs">
-                <span className="font-mono text-neutral-500">{calc.metric}</span>
-                <span className="inline-flex items-center gap-1 font-medium text-blue-700">
-                  <span>Open model</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Section 2: Head-to-Head Benchmarks (Editorial Ledger) */}
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        <div className="border-b border-neutral-200 pb-4">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-            Head-to-Head Comparisons
-          </p>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight text-neutral-950">
-            Side-by-side platform benchmarks
-          </h2>
-        </div>
-
-        <div className="mt-6 grid gap-x-10 divide-y divide-neutral-200 border-b border-neutral-200 md:grid-cols-2">
-          {comparisons.map((item) => (
-            <article key={item.slug} className="group py-6">
-              <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-neutral-500">
-                <span>{item.eyebrow}</span>
-                <span>{item.updatedAt}</span>
-              </div>
-              <h3 className="mt-2 text-base font-semibold tracking-tight text-neutral-950">
-                <Link
-                  href={`/compare/${item.slug}`}
-                  className="transition-colors hover:text-blue-700"
-                >
-                  {item.toolA.name} vs {item.toolB.name}
-                </Link>
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{item.summary}</p>
-              <div className="mt-3">
-                <Link
-                  href={`/compare/${item.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800"
-                >
-                  <span>Read benchmark &amp; spec table</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Section 3: Free Downloadable JSON Blueprints */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="border-b border-neutral-200 pb-4">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-            Starter Workflows
-          </p>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight text-neutral-950">
-            Free downloadable JSON blueprints
-          </h2>
-        </div>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {templates.map((tpl) => (
-            <article
-              key={tpl.slug}
-              className="flex flex-col justify-between rounded-lg border border-neutral-200 bg-white p-6 transition-colors hover:border-neutral-400"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-neutral-500">
-                  <span className="text-neutral-900">{tpl.platform}</span>
-                  <span>~{tpl.estimatedSetupMinutes} min setup</span>
-                </div>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight text-neutral-950">
-                  <Link href={`/templates/${tpl.slug}`} className="hover:text-blue-700">
-                    {tpl.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{tpl.summary}</p>
-              </div>
-
-              <div className="mt-6 flex items-center justify-between gap-3 border-t border-neutral-200 pt-4">
-                <code className="truncate font-mono text-[11px] text-neutral-500">
-                  {tpl.fileName}
-                </code>
-                <Link
-                  href={`/templates/${tpl.slug}`}
-                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-800"
-                >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Download JSON</span>
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Section 4: Ranked Stack Guides + Core Stack Reference Table */}
-      <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="border-b border-neutral-200 pb-4">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-                Stack Guides
+      {/* Band 4: Template Wall — Free JSON Blueprints (bgNeutral200 #F7F5F2) */}
+      <section className="border-y border-[#E4DFD9] bg-[#F7F5F2] py-20 lg:py-28">
+        <div className="container-xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
+                FREE WORKFLOW TEMPLATES
               </p>
-              <h2 className="mt-1 text-2xl font-semibold tracking-tight text-neutral-950">
-                Ranked infrastructure &amp; agency picks
+              <h2 className="mt-3 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-[#201515] sm:text-[44px]">
+                Import-ready JSON blueprints.{' '}
+                <span className="text-[#FF4F00]">Zero lock-in.</span>
               </h2>
             </div>
+            <span className="font-mono text-[12px] text-[#6F6663]">02 templates ready</span>
+          </div>
 
-            <div className="divide-y divide-neutral-200">
-              {guides.map((guide) => (
-                <article key={guide.slug} className="group py-5">
-                  <p className="font-mono text-[11px] text-neutral-500">{guide.eyebrow}</p>
-                  <h3 className="mt-1.5 text-base font-semibold tracking-tight text-neutral-950">
-                    <Link
-                      href={`/best/${guide.slug}`}
-                      className="transition-colors hover:text-blue-700"
-                    >
-                      {guide.title}
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {templates.map((tpl) => (
+              <article
+                key={tpl.slug}
+                className="flex flex-col justify-between rounded-[4px] border border-[#E4DFD9] bg-[#FFFDF9] p-7 transition-colors hover:border-[#201515]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
+                    <span className="text-[#201515]">{tpl.platform}</span>
+                    <span>~{tpl.estimatedSetupMinutes} min setup</span>
+                  </div>
+                  <h3 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-[#201515]">
+                    <Link href={`/templates/${tpl.slug}`} className="hover:text-[#FF4F00]">
+                      {tpl.title}
                     </Link>
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
-                    {guide.quickVerdict}
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#36302E]">
+                    {tpl.summary}
                   </p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="border-b border-neutral-200 pb-4">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-                Directory
-              </p>
-              <h2 className="mt-1 text-2xl font-semibold tracking-tight text-neutral-950">
-                Core stack index
-              </h2>
-            </div>
-
-            <div className="mt-5 overflow-hidden rounded-lg border border-neutral-200 bg-white divide-y divide-neutral-200">
-              {CORE_STACK_TOOLS.map((tool) => (
-                <div
-                  key={tool.slug}
-                  className="flex items-center justify-between gap-4 px-4 py-3.5"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-baseline gap-2">
-                      <h3 className="text-sm font-semibold text-neutral-950">{tool.name}</h3>
-                      <span className="font-mono text-[11px] text-neutral-500 tabular-nums">
-                        {tool.price}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-neutral-600">{tool.role}</p>
-                  </div>
-                  <div className="shrink-0">
-                    <AffiliateButton
-                      toolSlug={tool.slug}
-                      label={tool.cta}
-                      sourcePage="/"
-                      placement={`home_stack_${tool.slug}`}
-                      variant="secondary"
-                      size="sm"
-                    />
-                  </div>
                 </div>
-              ))}
+
+                <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#E4DFD9] pt-4">
+                  <code className="truncate font-mono text-[12px] text-[#6F6663]">
+                    {tpl.fileName}
+                  </code>
+                  <Link
+                    href={`/templates/${tpl.slug}`}
+                    className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-[#FF4F00] hover:text-[#E04500]"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Download JSON</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Band 5: Ranked Stack Guides & Core Tool Index (bgNeutral100 #FFFDF9) */}
+      <section className="bg-[#FFFDF9] py-20 lg:py-28">
+        <div className="container-xl">
+          <div className="grid gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
+                RANKED STACK GUIDES
+              </p>
+              <h2 className="mt-3 text-[30px] font-medium leading-[1.1] tracking-[-0.03em] text-[#201515] sm:text-[36px]">
+                Best-for infrastructure &amp; agency blueprints
+              </h2>
+
+              <div className="mt-7 divide-y divide-[#E4DFD9] border-y border-[#E4DFD9]">
+                {guides.map((guide) => (
+                  <article key={guide.slug} className="py-6">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
+                      {guide.eyebrow}
+                    </p>
+                    <h3 className="mt-2 text-[18px] font-semibold tracking-[-0.015em] text-[#201515]">
+                      <Link
+                        href={`/best/${guide.slug}`}
+                        className="transition-colors hover:text-[#FF4F00]"
+                      >
+                        {guide.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-[#36302E]">
+                      {guide.quickVerdict}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
+                CORE STACK DIRECTORY
+              </p>
+              <h2 className="mt-3 text-[30px] font-medium leading-[1.1] tracking-[-0.03em] text-[#201515] sm:text-[36px]">
+                Top benchmarked tools
+              </h2>
+
+              <div className="mt-7 divide-y divide-[#E4DFD9] overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white">
+                {CORE_STACK_TOOLS.map((tool) => (
+                  <div
+                    key={tool.slug}
+                    className="flex items-center justify-between gap-4 px-4 py-4"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-baseline gap-2">
+                        <h3 className="text-[15px] font-semibold text-[#201515]">{tool.name}</h3>
+                        <span className="font-mono text-[12px] text-[#6F6663] tabular-nums">
+                          {tool.price}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[13px] text-[#36302E]">{tool.role}</p>
+                    </div>
+                    <div className="shrink-0">
+                      <AffiliateButton
+                        toolSlug={tool.slug}
+                        label={tool.cta}
+                        sourcePage="/"
+                        placement={`home_stack_${tool.slug}`}
+                        variant="secondary"
+                        size="sm"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

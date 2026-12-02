@@ -9,40 +9,35 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 border-t border-neutral-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <footer className="mt-24 border-t border-[#E4DFD9] bg-[#FFFDF9]">
+      <div className="container-xl py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2 text-neutral-950">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
+            <Link
+              href="/"
+              className="inline-flex items-baseline gap-0.5 text-[#201515]"
+            >
+              <span
+                className="inline-block h-[3px] w-2.5 bg-[#FF4F00]"
                 aria-hidden="true"
-                className="shrink-0"
-              >
-                <rect x="2" y="3" width="20" height="4.5" rx="1" fill="#111827" />
-                <rect x="2" y="9.75" width="14" height="4.5" rx="1" fill="#1D4ED8" />
-                <rect x="2" y="16.5" width="8" height="4.5" rx="1" fill="#047857" />
-              </svg>
-              <span className="text-sm font-semibold tracking-tight">{SITE_NAME}</span>
+              />
+              <span className="text-[18px] font-bold tracking-[-0.04em]">
+                {SITE_NAME.toLowerCase()}
+              </span>
             </Link>
-            <p className="mt-3 text-xs leading-relaxed text-neutral-500">
-              Unit-economics calculators, workflow benchmarks, and self-hosting blueprints for
-              technical teams and automation agencies.
+            <p className="mt-4 text-[13px] leading-relaxed text-[#6F6663]">
+              Independent pricing calculators, head-to-head workflow benchmarks, and free JSON
+              blueprints for AI automation stacks.
             </p>
           </div>
 
           <div>
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-900">
-              Calculators
-            </h2>
-            <ul className="mt-3 space-y-2 text-xs text-neutral-600">
+            <h2 className="text-[13px] font-semibold text-[#201515]">Calculators</h2>
+            <ul className="mt-4 space-y-2.5 text-[13px] text-[#36302E]">
               <li>
                 <Link
                   href="/calculators/n8n-vs-make-pricing"
-                  className="transition-colors hover:text-blue-700"
+                  className="transition-colors hover:text-[#FF4F00]"
                 >
                   n8n vs Make.com Pricing
                 </Link>
@@ -50,7 +45,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/calculators/ai-voice-agent-cost"
-                  className="transition-colors hover:text-blue-700"
+                  className="transition-colors hover:text-[#FF4F00]"
                 >
                   AI Voice Agent Cost
                 </Link>
@@ -58,7 +53,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/calculators/cold-email-stack-cost"
-                  className="transition-colors hover:text-blue-700"
+                  className="transition-colors hover:text-[#FF4F00]"
                 >
                   Cold Email Stack Cost
                 </Link>
@@ -67,15 +62,13 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-900">
-              Comparisons
-            </h2>
-            <ul className="mt-3 space-y-2 text-xs text-neutral-600">
+            <h2 className="text-[13px] font-semibold text-[#201515]">Comparisons</h2>
+            <ul className="mt-4 space-y-2.5 text-[13px] text-[#36302E]">
               {comparisons.map((item) => (
                 <li key={item.slug}>
                   <Link
                     href={`/compare/${item.slug}`}
-                    className="transition-colors hover:text-blue-700"
+                    className="transition-colors hover:text-[#FF4F00]"
                   >
                     {item.toolA.name} vs {item.toolB.name}
                   </Link>
@@ -85,15 +78,13 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-900">
-              Guides &amp; JSON
-            </h2>
-            <ul className="mt-3 space-y-2 text-xs text-neutral-600">
+            <h2 className="text-[13px] font-semibold text-[#201515]">Guides &amp; Templates</h2>
+            <ul className="mt-4 space-y-2.5 text-[13px] text-[#36302E]">
               {guides.map((guide) => (
                 <li key={guide.slug}>
                   <Link
                     href={`/best/${guide.slug}`}
-                    className="transition-colors hover:text-blue-700"
+                    className="transition-colors hover:text-[#FF4F00]"
                   >
                     {GUIDE_SHORT_TITLES[guide.slug] || guide.title}
                   </Link>
@@ -103,7 +94,7 @@ export function SiteFooter() {
                 <li key={tpl.slug}>
                   <Link
                     href={`/templates/${tpl.slug}`}
-                    className="transition-colors hover:text-blue-700"
+                    className="transition-colors hover:text-[#FF4F00]"
                   >
                     {TEMPLATE_SHORT_TITLES[tpl.slug] || tpl.title}
                   </Link>
@@ -113,30 +104,28 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-900">
-              Transparency
-            </h2>
-            <ul className="mt-3 space-y-2 text-xs text-neutral-600">
+            <h2 className="text-[13px] font-semibold text-[#201515]">Company &amp; Policy</h2>
+            <ul className="mt-4 space-y-2.5 text-[13px] text-[#36302E]">
               <li>
-                <Link href="/about" className="transition-colors hover:text-blue-700">
+                <Link href="/about" className="transition-colors hover:text-[#FF4F00]">
                   About &amp; Methodology
                 </Link>
               </li>
               <li>
                 <Link
                   href="/affiliate-disclosure"
-                  className="transition-colors hover:text-blue-700"
+                  className="transition-colors hover:text-[#FF4F00]"
                 >
                   FTC Affiliate Disclosure
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" className="transition-colors hover:text-blue-700">
+                <Link href="/privacy-policy" className="transition-colors hover:text-[#FF4F00]">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/sitemap.xml" className="transition-colors hover:text-blue-700">
+                <Link href="/sitemap.xml" className="transition-colors hover:text-[#FF4F00]">
                   XML Sitemap
                 </Link>
               </li>
@@ -144,15 +133,16 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-[#E4DFD9] pt-6 text-[13px] text-[#6F6663] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {year} {SITE_NAME}. Independent software benchmarks.
+            &copy; {year} {SITE_NAME}. All rights reserved.
           </p>
           <p>
-            Outbound partner links may earn a referral fee at no cost to you.{' '}
+            Reader-supported: outbound partner links may earn a commission at no extra cost to
+            you.{' '}
             <Link
               href="/affiliate-disclosure"
-              className="text-neutral-800 underline decoration-neutral-300 underline-offset-4 hover:text-blue-700"
+              className="text-[#201515] underline decoration-[#C7BEB7] underline-offset-4 transition-colors hover:text-[#FF4F00]"
             >
               Affiliate Disclosure
             </Link>

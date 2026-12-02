@@ -33,72 +33,72 @@ export function ComparisonTable({
   caption,
 }: ComparisonTableProps) {
   return (
-    <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
+    <div className="overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+        <table className="w-full min-w-[620px] border-collapse text-left text-[14px]">
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead>
-            <tr className="border-b border-neutral-200 bg-[#FAF9F6]">
+            <tr className="border-b border-[#E4DFD9] bg-[#F7F5F2]">
               <th
                 scope="col"
-                className="w-[26%] px-5 py-4 font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-500"
+                className="w-[26%] px-5 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#6F6663]"
               >
                 Specification
               </th>
               <th scope="col" className="w-[37%] px-5 py-4 align-top">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-base font-semibold tracking-tight text-neutral-950">
+                  <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#201515]">
                     {toolA.name}
                   </span>
                   {toolA.badge ? (
-                    <span className="rounded-xs border border-neutral-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-700">
+                    <span className="rounded-[4px] bg-[#FFF3ED] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#FF4F00]">
                       {toolA.badge}
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-xs font-normal text-neutral-500">{toolA.tagline}</p>
-                <p className="mt-2 font-mono text-xs font-medium text-neutral-900 tabular-nums">
+                <p className="mt-1 text-[12px] font-normal text-[#6F6663]">{toolA.tagline}</p>
+                <p className="mt-2 font-mono text-[12px] font-semibold text-[#201515] tabular-nums">
                   From {toolA.startingPrice}
                 </p>
               </th>
               <th scope="col" className="w-[37%] px-5 py-4 align-top">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-base font-semibold tracking-tight text-neutral-950">
+                  <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#201515]">
                     {toolB.name}
                   </span>
                   {toolB.badge ? (
-                    <span className="rounded-xs border border-neutral-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-700">
+                    <span className="rounded-[4px] border border-[#D5CEC6] bg-[#FFFDF9] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#36302E]">
                       {toolB.badge}
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-xs font-normal text-neutral-500">{toolB.tagline}</p>
-                <p className="mt-2 font-mono text-xs font-medium text-neutral-900 tabular-nums">
+                <p className="mt-1 text-[12px] font-normal text-[#6F6663]">{toolB.tagline}</p>
+                <p className="mt-2 font-mono text-[12px] font-semibold text-[#201515] tabular-nums">
                   From {toolB.startingPrice}
                 </p>
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-200">
+          <tbody className="divide-y divide-[#E4DFD9]">
             {rows.map((row) => (
-              <tr key={row.feature} className="transition-colors hover:bg-neutral-50/70">
+              <tr key={row.feature} className="transition-colors hover:bg-[#FFFDF9]">
                 <th
                   scope="row"
-                  className="px-5 py-3.5 align-top text-xs font-semibold text-neutral-900 sm:text-sm"
+                  className="px-5 py-4 align-top text-[13px] font-semibold text-[#201515] sm:text-[14px]"
                 >
                   {row.feature}
                 </th>
                 <td
-                  className={`px-5 py-3.5 align-top text-xs leading-relaxed sm:text-sm ${
+                  className={`px-5 py-4 align-top text-[13px] leading-relaxed sm:text-[14px] ${
                     row.winner === 'A'
-                      ? 'bg-emerald-50/35 text-neutral-950'
-                      : 'text-neutral-600'
+                      ? 'bg-[#FFF9F5] text-[#201515]'
+                      : 'text-[#36302E]'
                   }`}
                 >
                   <div className="flex items-start gap-2">
                     {row.winner === 'A' ? (
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
                         aria-label="Category winner"
                       />
                     ) : null}
@@ -106,16 +106,16 @@ export function ComparisonTable({
                   </div>
                 </td>
                 <td
-                  className={`px-5 py-3.5 align-top text-xs leading-relaxed sm:text-sm ${
+                  className={`px-5 py-4 align-top text-[13px] leading-relaxed sm:text-[14px] ${
                     row.winner === 'B'
-                      ? 'bg-emerald-50/35 text-neutral-950'
-                      : 'text-neutral-600'
+                      ? 'bg-[#FFF9F5] text-[#201515]'
+                      : 'text-[#36302E]'
                   }`}
                 >
                   <div className="flex items-start gap-2">
                     {row.winner === 'B' ? (
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
                         aria-label="Category winner"
                       />
                     ) : null}
@@ -126,8 +126,8 @@ export function ComparisonTable({
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t border-neutral-200 bg-[#FAF9F6]">
-              <td className="px-5 py-4 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+            <tr className="border-t border-[#E4DFD9] bg-[#F7F5F2]">
+              <td className="px-5 py-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
                 Partner Links
               </td>
               <td className="px-5 py-4">
