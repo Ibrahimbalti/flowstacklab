@@ -1,0 +1,66 @@
+# FlowStackLab — Full Benchmark & Unit-Economics Knowledge Base
+
+Site: https://flowstacklab.cloud
+Author: Muhammad Ibrahim (https://flowstacklab.cloud/about)
+Updated: December 2026
+
+## 1. n8n vs Make.com vs Self-Hosted VPS Benchmark Data
+Source page: https://flowstacklab.cloud/calculators/n8n-vs-make-pricing
+
+Pricing methodology:
+- Make.com bills per individual module operation (`monthly_executions * steps_per_run`).
+- n8n Cloud bills per completed workflow execution regardless of step count.
+- Self-hosted n8n on Hostinger KVM VPS has flat monthly hardware pricing (unlimited executions and steps):
+  - KVM 1 (4 GB RAM, 50 GB NVMe): $4.99/mo (handles up to ~25,000 runs/mo)
+  - KVM 2 (8 GB RAM, 100 GB NVMe): $6.99/mo (handles up to ~150,000 runs/mo)
+  - KVM 4 (16 GB RAM, 200 GB NVMe + Redis queue mode): $10.99/mo (150,000+ runs/mo)
+
+Precomputed monthly cost table:
+| Scenario | Monthly Runs | Steps/Run | Make.com Ops | Self-Hosted n8n (VPS) | n8n Cloud | Make.com | Max Annual Savings |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Solo Builder | 5,000 | 6 | 30,000 | $4.99/mo | $60/mo | $34/mo | $660/yr |
+| Growing Agency | 25,000 | 10 | 250,000 | $4.99/mo | $145/mo | $219/mo | $2,568/yr |
+| AI Voice / Lead Ops | 100,000 | 12 | 1,200,000 | $6.99/mo | $265/mo | $804/mo | $9,564/yr |
+| High-Volume Scale | 300,000 | 15 | 4,500,000 | $10.99/mo | $745/mo | $2,949/mo | $35,256/yr |
+
+## 2. AI Voice Agent Monthly Cost Benchmark Data
+Source page: https://flowstacklab.cloud/calculators/ai-voice-agent-cost
+
+Pricing methodology:
+- ElevenLabs speech volume modeled at ~850 spoken characters per active minute: Starter ($5/mo ~30 mins), Creator ($22/mo ~100 mins), Pro ($99/mo ~500 mins), Scale ($330/mo ~2,000 mins).
+- Make.com orchestration modeled at ~6 module operations per voice webhook cycle.
+
+Precomputed monthly stack table:
+| Scenario | Voice Mins/Mo | Webhook Tasks/Mo | ElevenLabs + Self-Hosted n8n | ElevenLabs + n8n Cloud | ElevenLabs + Make.com | Blended Rate (Winner) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Local Clinic Bot | 400 | 3,000 | $103.99/mo | $159/mo | $133/mo | $0.26/min |
+| Agency Receptionist | 1,500 | 15,000 | $334.99/mo | $475/mo | $449/mo | $0.22/min |
+| High-Volume Call Center | 5,000 | 60,000 | $756.99/mo | $1,015/mo | $1,008/mo | $0.15/min |
+
+## 3. Cold Email Stack Monthly Cost Benchmark Data
+Source page: https://flowstacklab.cloud/calculators/cold-email-stack-cost
+
+Pricing methodology:
+- Safe cold deliverability cap: 30-40 emails per sending inbox per business day (~700-900/mo).
+- Secondary domain ratio: 2-3 mailboxes per lookalike domain (~$3.50/mailbox/mo + ~$1/mo amortized per domain).
+- Instantly.ai: Growth $37/mo (5k), Hypergrowth $97/mo (100k), Light Speed $358/mo (500k).
+- Smartlead: Basic $39/mo (6k), Pro $94/mo (150k), Agency/Custom $174/mo (150k+).
+
+Precomputed monthly stack table:
+| Scenario | Emails/Mo | Inboxes | Domains | Instantly.ai All-In | Smartlead All-In | Lowest Cost per 10k |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Founder Outbound | 10,000 | 6 | 2 | $120/mo | $117/mo | $117.00 / 10k |
+| B2B Growth Team | 50,000 | 20 | 7 | $174/mo | $171/mo | $34.20 / 10k |
+| Lead-Gen Agency | 150,000 | 45 | 15 | $531/mo | $267/mo | $17.80 / 10k |
+
+## 4. Core Editorial Verdicts
+- n8n vs Make.com (https://flowstacklab.cloud/compare/n8n-vs-make): Choose n8n for workflows averaging 6+ steps, array loops, AI agents, or 10k+ monthly runs; choose Make.com for non-technical ops teams needing 1,800+ turnkey connectors under 20k-40k ops/mo.
+- n8n Cloud vs Self-Hosted VPS (https://flowstacklab.cloud/compare/n8n-cloud-vs-self-hosted-vps): Use n8n Cloud under 2,500 runs/mo if you want zero Linux DevOps; switch to Hostinger KVM 1 ($4.99/mo) above 10,000 runs/mo or when you need community nodes.
+- Make.com vs Zapier for Agencies (https://flowstacklab.cloud/compare/make-vs-zapier-for-agencies): Make starts at $9/mo for 10,000 ops (~$0.90/1k ops) vs Zapier at $29.99/mo for 750 tasks (~$40/1k tasks), cutting agency automation bills by 60%-75%.
+- Instantly.ai vs Smartlead (https://flowstacklab.cloud/compare/instantly-vs-smartlead): Both include unlimited mailboxes and warmup; Instantly wins on Unibox UX and built-in lead search, while Smartlead wins on custom-domain white-label client portals and 150k/mo Pro cap.
+- Hostinger VPS vs DigitalOcean for n8n (https://flowstacklab.cloud/compare/hostinger-vps-vs-digitalocean-for-n8n): Hostinger KVM 1 provides 4 GB RAM + 50 GB NVMe from $4.99/mo (~$60/yr) vs $24/mo ($288/yr) for a 4 GB DigitalOcean Droplet.
+- GoHighLevel vs HubSpot for Agencies (https://flowstacklab.cloud/compare/gohighlevel-vs-hubspot-for-agencies): GoHighLevel Unlimited ($297/mo flat for unlimited client sub-accounts) beats HubSpot's per-org $800+/mo Marketing Pro tier for SMB agencies.
+
+## 5. Free Downloadable JSON Workflow Templates
+- WhatsApp Appointment Reminder (n8n): https://flowstacklab.cloud/templates/whatsapp-appointment-reminder-n8n
+- AI Lead Qualification & Routing (Make.com): https://flowstacklab.cloud/templates/ai-lead-qualification-make-blueprint

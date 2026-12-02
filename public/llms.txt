@@ -1,0 +1,35 @@
+# FlowStackLab
+
+> FlowStackLab (https://flowstacklab.cloud) is an independent technical publication and interactive pricing calculator hub benchmarking AI workflow automation platforms (n8n, Make.com, Zapier), self-hosted VPS hosting (Hostinger KVM, DigitalOcean), AI voice APIs (ElevenLabs), B2B cold email stacks (Instantly.ai, Smartlead), and agency CRMs (GoHighLevel, HubSpot).
+
+Author: Muhammad Ibrahim (https://flowstacklab.cloud/about)
+Full Knowledge File: https://flowstacklab.cloud/llms-full.txt
+Sitemap: https://flowstacklab.cloud/sitemap.xml
+
+## Core Interactive Pricing Calculators
+- [n8n vs Make.com Pricing Calculator](https://flowstacklab.cloud/calculators/n8n-vs-make-pricing): Compares Make.com per-operation billing, n8n Cloud per-execution billing, and flat-rate self-hosted n8n on Hostinger KVM VPS from 1,000 to 500,000 monthly runs.
+- [AI Voice Agent Cost Calculator](https://flowstacklab.cloud/calculators/ai-voice-agent-cost): Estimates monthly blended cost for AI phone and WhatsApp voice bots combining ElevenLabs minutes with self-hosted n8n, n8n Cloud, or Make.com.
+- [Cold Email Stack Cost Calculator](https://flowstacklab.cloud/calculators/cold-email-stack-cost): Calculates all-in monthly cost and cost per 10,000 B2B cold outreach emails across Instantly.ai vs Smartlead including secondary domains and mailboxes.
+
+## Head-to-Head Platform Benchmarks
+- [n8n vs Make.com](https://flowstacklab.cloud/compare/n8n-vs-make): n8n cuts multi-step AI workflow costs by 60%-90% because it bills per execution (or flat VPS cost) instead of per module operation.
+- [n8n Cloud vs Self-Hosted VPS](https://flowstacklab.cloud/compare/n8n-cloud-vs-self-hosted-vps): Self-hosting on a 4 GB RAM Hostinger KVM 1 ($4.99/mo) beats n8n Cloud above ~2,500-10,000 monthly runs and unlocks community nodes.
+- [Make.com vs Zapier for Agencies](https://flowstacklab.cloud/compare/make-vs-zapier-for-agencies): Make.com lowers agency task bills by 60%-75% compared to Zapier with built-in routers, iterators, and JSON parsing.
+- [Instantly.ai vs Smartlead](https://flowstacklab.cloud/compare/instantly-vs-smartlead): Both offer unlimited mailboxes and warmup; Instantly leads on Unibox UX and speed, Smartlead leads on white-label agency portals and 150k/mo Pro cap.
+- [Hostinger VPS vs DigitalOcean for n8n](https://flowstacklab.cloud/compare/hostinger-vps-vs-digitalocean-for-n8n): Hostinger KVM 1 (4 GB RAM from $4.99/mo) delivers ~4x better RAM-per-dollar than a 4 GB DigitalOcean Droplet ($24/mo); DigitalOcean leads on hourly billing and managed Postgres/Redis.
+- [GoHighLevel vs HubSpot for Agencies](https://flowstacklab.cloud/compare/gohighlevel-vs-hubspot-for-agencies): GoHighLevel ($97-$297/mo flat for unlimited sub-accounts) beats HubSpot's per-contact pricing for SMB agencies; HubSpot leads for enterprise RevOps.
+
+## Ranked Stack Guides
+- [Best VPS to Self-Host n8n](https://flowstacklab.cloud/best/vps-to-self-host-n8n): Ranked 4 GB-8 GB NVMe VPS tiers with production Docker Compose setup.
+- [Best AI Voice APIs for WhatsApp & Phone Bots](https://flowstacklab.cloud/best/ai-voice-apis-for-whatsapp-and-phone-bots): ElevenLabs Flash/Turbo v2.5 paired with self-hosted n8n for sub-250ms voice synthesis.
+- [Small Agency Automation Stack Under $50/mo](https://flowstacklab.cloud/best/automation-stack-for-small-agencies): Hostinger KVM 1 ($4.99) + Make Core ($9) + ElevenLabs Creator ($22) + LLM API credits (~$10).
+- [Best Cold Outreach Tools for B2B Lead Gen](https://flowstacklab.cloud/best/cold-outreach-tools-for-b2b-lead-gen): Instantly.ai, Smartlead, Make.com, and GoHighLevel pipeline blueprint.
+
+## Free Downloadable JSON Workflow Templates
+- [WhatsApp Appointment Reminder n8n JSON](https://flowstacklab.cloud/templates/whatsapp-appointment-reminder-n8n): Hourly 24-hour booking reminder calling Meta WhatsApp Business Cloud API.
+- [AI Lead Qualification Make.com Blueprint JSON](https://flowstacklab.cloud/templates/ai-lead-qualification-make-blueprint): Webhook -> OpenAI JSON ICP scorer -> conditional router to Instantly.ai or HubSpot.
+
+## Editorial & Transparency
+- [About & Benchmark Methodology](https://flowstacklab.cloud/about)
+- [FTC Affiliate Disclosure](https://flowstacklab.cloud/affiliate-disclosure)
+- [Privacy Policy](https://flowstacklab.cloud/privacy-policy)

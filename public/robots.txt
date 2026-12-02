@@ -4,4 +4,54 @@ Disallow: /go/
 Disallow: /api/
 Disallow: /admin/
 
+# Explicitly welcome AI search and answer-engine crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /go/
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /go/
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /go/
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /go/
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /go/
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /go/
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /go/
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /go/
+Disallow: /api/
+Disallow: /admin/
+
 Sitemap: https://flowstacklab.cloud/sitemap.xml
+# LLM Knowledge Index: https://flowstacklab.cloud/llms.txt

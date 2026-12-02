@@ -9,8 +9,10 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ComparisonTable } from '@/components/ComparisonTable';
 import { JsonLd } from '@/components/JsonLd';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
+import { SourceCitations } from '@/components/SourceCitations';
 import { getClusterLinksForRoute, getRouteLastModified } from '@/data/clusters';
 import { comparisons, getComparisonBySlug } from '@/data/comparisons';
+import { getPrimarySourcesBySlugs } from '@/data/sources';
 import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
 interface ComparePageProps {
@@ -50,6 +52,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
   const pageUrl = `${siteUrl}${sourcePage}`;
   const lastModifiedIso = getRouteLastModified(sourcePage);
   const clusterLinks = getClusterLinksForRoute(sourcePage);
+  const sources = getPrimarySourcesBySlugs([entry.toolA.slug, entry.toolB.slug]);
 
   const jsonLd = [
     {
@@ -61,6 +64,11 @@ export default async function ComparePage({ params }: ComparePageProps) {
       image: `${siteUrl}/opengraph-image`,
       datePublished: lastModifiedIso,
       dateModified: lastModifiedIso,
+      citation: sources.map((s) => s.url),
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.aeo-direct-answer'],
+      },
       author: {
         '@type': 'Person',
         name: SITE_AUTHOR.name,
@@ -140,7 +148,9 @@ export default async function ComparePage({ params }: ComparePageProps) {
             <h2 className="mt-1 text-[18px] font-semibold text-[#201515]">
               {entry.verdictTitle}
             </h2>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-[#36302E]">{entry.verdictBody}</p>
+            <p className="aeo-direct-answer mt-1.5 text-[15px] leading-relaxed text-[#36302E]">
+              {entry.verdictBody}
+            </p>
           </div>
           <div className="shrink-0">
             <AffiliateButton
@@ -269,6 +279,8 @@ export default async function ComparePage({ params }: ComparePageProps) {
           </div>
         ))}
       </section>
+
+      <SourceCitations sources={sources} verifiedDate={entry.updatedAt} />
 
       {/* FAQs */}
       <section className="mt-14 border-t border-[#E4DFD9] pt-12">

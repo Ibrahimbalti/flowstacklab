@@ -129,6 +129,11 @@ export function SiteFooter() {
                   XML Sitemap
                 </Link>
               </li>
+              <li>
+                <a href="/llms.txt" className="transition-colors hover:text-[#FF4F00]">
+                  LLM Index (llms.txt)
+                </a>
+              </li>
             </ul>
           </div>
         </div>

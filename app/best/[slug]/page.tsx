@@ -7,12 +7,14 @@ import { AuthorByline } from '@/components/AuthorByline';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
+import { SourceCitations } from '@/components/SourceCitations';
 import {
   getClusterLinksForRoute,
   getRouteLastModified,
   GUIDE_SHORT_TITLES,
 } from '@/data/clusters';
 import { getGuideBySlug, guides } from '@/data/guides';
+import { getPrimarySourcesBySlugs } from '@/data/sources';
 import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
 interface GuidePageProps {
@@ -53,6 +55,7 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
   const lastModifiedIso = getRouteLastModified(sourcePage);
   const clusterLinks = getClusterLinksForRoute(sourcePage);
   const shortTitle = GUIDE_SHORT_TITLES[guide.slug] || guide.title;
+  const sources = getPrimarySourcesBySlugs(guide.picks.map((p) => p.toolSlug));
 
   const jsonLd = [
     {
@@ -64,6 +67,11 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
       image: `${siteUrl}/opengraph-image`,
       datePublished: lastModifiedIso,
       dateModified: lastModifiedIso,
+      citation: sources.map((s) => s.url),
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.aeo-direct-answer'],
+      },
       author: {
         '@type': 'Person',
         name: SITE_AUTHOR.name,
@@ -141,7 +149,9 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
         <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FF4F00]">
           Quick Verdict
         </p>
-        <p className="mt-1.5 text-[15px] leading-relaxed text-[#36302E]">{guide.quickVerdict}</p>
+        <p className="aeo-direct-answer mt-1.5 text-[15px] leading-relaxed text-[#36302E]">
+          {guide.quickVerdict}
+        </p>
       </section>
 
       {/* Ranked Picks */}
@@ -258,6 +268,8 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
           </div>
         ) : null}
       </section>
+
+      <SourceCitations sources={sources} verifiedDate={guide.updatedAt} />
 
       {/* FAQs */}
       <section className="mt-14 border-t border-[#E4DFD9] pt-12">

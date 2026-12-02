@@ -7,8 +7,10 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ColdEmailCostCalculator } from '@/components/ColdEmailCostCalculator';
 import { JsonLd } from '@/components/JsonLd';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
-import { getClusterLinksForRoute } from '@/data/clusters';
-import { getSiteUrl, SITE_NAME } from '@/lib/site';
+import { SourceCitations } from '@/components/SourceCitations';
+import { getClusterLinksForRoute, getRouteLastModified } from '@/data/clusters';
+import { getPrimarySourcesBySlugs } from '@/data/sources';
+import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Cold Email Stack Cost Calculator (Instantly.ai vs Smartlead)',
@@ -20,6 +22,36 @@ export const metadata: Metadata = {
 };
 
 const SOURCE_PAGE = '/calculators/cold-email-stack-cost';
+
+const OUTBOUND_BENCHMARK_TABLE = [
+  {
+    scenario: 'Founder Outbound',
+    emails: '10,000',
+    inboxes: '6 (2 domains)',
+    infra: '$23/mo',
+    instantlyTotal: '$120/mo',
+    smartleadTotal: '$117/mo',
+    per10k: '$117.00 / 10k',
+  },
+  {
+    scenario: 'B2B Growth Team',
+    emails: '50,000',
+    inboxes: '20 (7 domains)',
+    infra: '$77/mo',
+    instantlyTotal: '$174/mo',
+    smartleadTotal: '$171/mo',
+    per10k: '$34.20 / 10k',
+  },
+  {
+    scenario: 'Lead-Gen Agency',
+    emails: '150,000',
+    inboxes: '45 (15 domains)',
+    infra: '$173/mo',
+    instantlyTotal: '$531/mo',
+    smartleadTotal: '$267/mo',
+    per10k: '$17.80 / 10k',
+  },
+];
 
 const COLD_EMAIL_FAQS = [
   {
@@ -35,8 +67,22 @@ const COLD_EMAIL_FAQS = [
 ];
 
 export default function ColdEmailCostCalculatorPage() {
-  const pageUrl = `${getSiteUrl()}${SOURCE_PAGE}`;
+  const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}${SOURCE_PAGE}`;
+  const lastModifiedIso = getRouteLastModified(SOURCE_PAGE);
+  const sources = getPrimarySourcesBySlugs(['instantly', 'smartlead']);
+
   const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Cold Email Stack Cost Calculator',
+      url: pageUrl,
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.aeo-direct-answer'],
+      },
+    },
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
@@ -44,10 +90,21 @@ export default function ColdEmailCostCalculatorPage() {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       url: pageUrl,
-      publisher: { '@type': 'Organization', name: SITE_NAME },
+      publisher: { '@type': 'Organization', name: SITE_NAME, url: siteUrl },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description:
         'Calculate all-in monthly spend and cost per 10,000 B2B cold outreach emails across Instantly.ai vs Smartlead plus inbox infrastructure.',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: 'B2B Cold Email Stack Monthly Cost Benchmark (Instantly.ai vs Smartlead, 2026)',
+      description:
+        'Precomputed monthly outbound email stack costs including sequencer tiers, secondary domains, and reseller mailbox hosting.',
+      url: pageUrl,
+      dateModified: lastModifiedIso,
+      creator: { '@type': 'Person', name: SITE_AUTHOR.name, url: `${siteUrl}/about` },
+      citation: sources.map((s) => s.url),
     },
     {
       '@context': 'https://schema.org',
@@ -71,91 +128,146 @@ export default function ColdEmailCostCalculatorPage() {
       />
       <AffiliateDisclosureBanner />
 
-      <header className="max-w-3xl">
+      <header className="max-w-4xl">
         <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
           OUTBOUND ECONOMICS MODEL
         </p>
         <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
           Cold Email Stack Cost Calculator
         </h1>
-        <p className="mt-4 text-[18px] leading-[28px] text-[#36302E]">
-          Compare all-in monthly spend and cost per 10,000 B2B outreach emails across{' '}
-          <strong className="font-semibold text-[#201515]">Instantly.ai</strong> vs{' '}
-          <strong className="font-semibold text-[#201515]">Smartlead</strong> including secondary domains and
-          sending mailboxes.
+        <p className="aeo-direct-answer mt-4 max-w-[680px] text-[18px] leading-[28px] text-[#36302E]">
+          At 50,000 cold emails/month across 20 warmed-up mailboxes, an all-in outbound stack
+          averages <strong className="font-semibold text-[#FF4F00]">$171–$174/mo ($34.20 per 10k)</strong>{' '}
+          across <strong className="font-semibold text-[#201515]">Smartlead</strong> and{' '}
+          <strong className="font-semibold text-[#201515]">Instantly.ai</strong> including
+          secondary domains and mailboxes.
         </p>
         <AuthorByline updatedAt="December 2026" category="Outbound Cost Calculator" />
       </header>
 
-      <div className="mt-8">
-        <ColdEmailCostCalculator sourcePage="/calculators/cold-email-stack-cost" />
+      <div className="mt-10">
+        <ColdEmailCostCalculator sourcePage={SOURCE_PAGE} />
       </div>
 
-      <section className="mt-14 grid gap-8 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-          <h2 className="text-lg font-bold text-slate-900">Deliverability Sizing Rules Used</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
+      {/* Static Server-Rendered Outbound Benchmark Table */}
+      <section className="mt-14">
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
+          Quick Reference Dataset
+        </p>
+        <h2 className="mt-1.5 text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
+          Cold Email Stack Cost Reference Table (2026)
+        </h2>
+        <div className="mt-4 overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
+              <caption className="sr-only">
+                Precomputed all-in monthly cost comparison across Instantly.ai and Smartlead
+              </caption>
+              <thead>
+                <tr className="border-b border-[#E4DFD9] bg-[#F7F5F2] font-mono text-[11px] uppercase tracking-[0.05em] text-[#6F6663]">
+                  <th scope="col" className="px-4 py-3.5">Workload</th>
+                  <th scope="col" className="px-4 py-3.5 text-right">Emails / Mo</th>
+                  <th scope="col" className="px-4 py-3.5 text-right">Inboxes</th>
+                  <th scope="col" className="px-4 py-3.5 text-right">Inbox Infra</th>
+                  <th scope="col" className="px-4 py-3.5 text-right">Instantly All-In</th>
+                  <th scope="col" className="px-4 py-3.5 text-right">Smartlead All-In</th>
+                  <th scope="col" className="px-4 py-3.5 text-right">Lowest / 10k</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E4DFD9] tabular-nums">
+                {OUTBOUND_BENCHMARK_TABLE.map((row) => (
+                  <tr key={row.scenario} className="hover:bg-[#FFFDF9]">
+                    <th scope="row" className="px-4 py-3.5 font-semibold text-[#201515]">
+                      {row.scenario}
+                    </th>
+                    <td className="px-4 py-3.5 text-right font-mono text-[#36302E]">{row.emails}</td>
+                    <td className="px-4 py-3.5 text-right font-mono text-[#36302E]">{row.inboxes}</td>
+                    <td className="px-4 py-3.5 text-right font-mono text-[#36302E]">{row.infra}</td>
+                    <td className="px-4 py-3.5 text-right font-mono text-[#201515]">
+                      {row.instantlyTotal}
+                    </td>
+                    <td className="px-4 py-3.5 text-right font-mono font-semibold text-[#FF4F00]">
+                      {row.smartleadTotal}
+                    </td>
+                    <td className="px-4 py-3.5 text-right font-mono font-semibold text-[#201515]">
+                      {row.per10k}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="rounded-[4px] border border-[#E4DFD9] bg-[#F7F5F2] p-6">
+          <h2 className="text-[18px] font-semibold text-[#201515]">Deliverability Sizing Rules Used</h2>
+          <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-[#36302E]">
             <li>
-              <strong className="text-slate-900">Safe Daily Cap:</strong> Keep cold outreach to
+              <strong className="text-[#201515]">Safe Daily Cap:</strong> Keep cold outreach to
               30–40 emails per inbox per business day (~700–900/month) alongside automated warmup.
             </li>
             <li>
-              <strong className="text-slate-900">Secondary Domains:</strong> Limit to 2–3 inboxes
+              <strong className="text-[#201515]">Secondary Domains:</strong> Limit to 2–3 inboxes
               per lookalike domain so your primary brand domain reputation is never risked.
             </li>
             <li>
-              <strong className="text-slate-900">Inbox Hosting Estimate:</strong> Models ~$3.50 per
+              <strong className="text-[#201515]">Inbox Hosting Estimate:</strong> Models ~$3.50 per
               managed reseller mailbox plus ~$12/year amortized per secondary domain.
             </li>
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-bold text-slate-900">Next Outbound Guides</h2>
+        <div className="rounded-[4px] border border-[#E4DFD9] bg-white p-6">
+          <h2 className="text-[18px] font-semibold text-[#201515]">Next Outbound Guides</h2>
           <div className="mt-5 space-y-3">
             <Link
               href="/compare/instantly-vs-smartlead"
-              className="group flex items-center justify-between rounded-xl border border-slate-200 p-4 transition hover:border-blue-300 hover:bg-blue-50/30"
+              className="group flex items-center justify-between rounded-[4px] border border-[#E4DFD9] p-4 transition-colors hover:border-[#201515]"
             >
               <div>
-                <p className="text-sm font-semibold text-slate-900 group-hover:text-blue-700">
+                <p className="text-[14px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
                   Instantly.ai vs Smartlead Full Comparison
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-[12px] text-[#6F6663]">
                   Deliverability, Unibox workflows, API webhooks, and agency pricing
                 </p>
               </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-700" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-[#6F6663] group-hover:text-[#FF4F00]" />
             </Link>
 
             <Link
               href="/best/cold-outreach-tools-for-b2b-lead-gen"
-              className="group flex items-center justify-between rounded-xl border border-slate-200 p-4 transition hover:border-blue-300 hover:bg-blue-50/30"
+              className="group flex items-center justify-between rounded-[4px] border border-[#E4DFD9] p-4 transition-colors hover:border-[#201515]"
             >
               <div>
-                <p className="text-sm font-semibold text-slate-900 group-hover:text-blue-700">
+                <p className="text-[14px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
                   Best Cold Outreach Tools for B2B Lead Gen
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-[12px] text-[#6F6663]">
                   Complete B2B lead-gen stack pairing sequencers with AI enrichment
                 </p>
               </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-700" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-[#6F6663] group-hover:text-[#FF4F00]" />
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="mt-12 border-t border-slate-200 pt-10">
-        <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
-        <div className="mt-5 space-y-4">
+      <SourceCitations sources={sources} />
+
+      <section className="mt-14 border-t border-[#E4DFD9] pt-12">
+        <h2 className="text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
+          Frequently Asked Questions
+        </h2>
+        <div className="mt-4 divide-y divide-[#E4DFD9]">
           {COLD_EMAIL_FAQS.map((faq) => (
-            <div
-              key={faq.question}
-              className="rounded-xl border border-slate-200 bg-slate-50/70 p-5"
-            >
-              <h3 className="text-sm font-bold text-slate-900 sm:text-base">{faq.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+            <div key={faq.question} className="py-5">
+              <h3 className="text-[16px] font-semibold text-[#201515]">{faq.question}</h3>
+              <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#36302E]">
+                {faq.answer}
+              </p>
             </div>
           ))}
         </div>

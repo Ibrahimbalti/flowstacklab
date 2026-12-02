@@ -8,11 +8,13 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { JsonTemplateDownload } from '@/components/JsonTemplateDownload';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
+import { SourceCitations } from '@/components/SourceCitations';
 import {
   getClusterLinksForRoute,
   getRouteLastModified,
   TEMPLATE_SHORT_TITLES,
 } from '@/data/clusters';
+import { getPrimarySourcesBySlugs } from '@/data/sources';
 import { getTemplateBySlug, templates } from '@/data/templates';
 import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
@@ -54,8 +56,19 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
   const lastModifiedIso = getRouteLastModified(sourcePage);
   const clusterLinks = getClusterLinksForRoute(sourcePage);
   const shortTitle = TEMPLATE_SHORT_TITLES[template.slug] || template.title;
+  const sources = getPrimarySourcesBySlugs(template.requiredTools.map((t) => t.toolSlug));
 
   const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: template.title,
+      url: pageUrl,
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.aeo-direct-answer'],
+      },
+    },
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
@@ -114,7 +127,7 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
         <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
           {template.title}
         </h1>
-        <p className="mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
+        <p className="aeo-direct-answer mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
           {template.summary}
         </p>
         <AuthorByline updatedAt={template.updatedAt} category={`${template.platform} JSON Template`} />
@@ -198,6 +211,8 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
           </ol>
         </div>
       </section>
+
+      <SourceCitations sources={sources} verifiedDate={template.updatedAt} />
 
       {/* FAQs */}
       <section className="mt-14 border-t border-[#E4DFD9] pt-12">
