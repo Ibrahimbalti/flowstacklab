@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Check, Minus } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
@@ -12,6 +13,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
 import { SourceCitations } from '@/components/SourceCitations';
+import { ToolLogoBadge } from '@/components/ToolLogoBadge';
 import {
   getClusterLinksForRoute,
   getRouteLastModified,
@@ -60,6 +62,13 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
   const clusterLinks = getClusterLinksForRoute(sourcePage);
   const shortTitle = GUIDE_SHORT_TITLES[guide.slug] || guide.title;
   const sources = getPrimarySourcesBySlugs(guide.picks.map((p) => p.toolSlug));
+  const heroImage = guide.slug.includes('vps')
+    ? '/images/guide-vps-hosting.jpg'
+    : guide.slug.includes('voice')
+      ? '/images/voice-ai-stack.jpg'
+      : guide.slug.includes('outreach')
+        ? '/images/cold-email-stack.jpg'
+        : '/images/hero-automation-stack.jpg';
 
   const jsonLd = [
     {
@@ -155,6 +164,20 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
 
       <hr className="mt-8 border-t border-[#201515]" />
 
+      {/* Editorial Hero Artwork */}
+      <div className="mt-8 overflow-hidden rounded-[8px] border border-[#E4DFD9] bg-white">
+        <div className="relative aspect-[16/9] max-h-[420px] w-full">
+          <Image
+            src={heroImage}
+            alt={guide.title}
+            fill
+            priority
+            sizes="(max-width: 1264px) 100vw, 1224px"
+            className="object-cover"
+          />
+        </div>
+      </div>
+
       <section className="mt-8 rounded-[4px] border border-[#E4DFD9] border-l-4 border-l-[#FF4F00] bg-white p-6">
         <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FF4F00]">
           Quick Verdict
@@ -247,6 +270,7 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
+                  <ToolLogoBadge slug={pick.toolSlug} size="md" />
                   <span className="font-mono text-[12px] font-semibold text-[#6F6663]">
                     0{pick.rank}
                   </span>

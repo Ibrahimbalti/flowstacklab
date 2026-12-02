@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
+import { ExplainerVideoCard } from '@/components/ExplainerVideoCard';
 import { JsonLd } from '@/components/JsonLd';
 import { StackRecommenderWidget } from '@/components/StackRecommenderWidget';
+import { ToolLogoBadge } from '@/components/ToolLogoBadge';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
@@ -26,6 +29,8 @@ const CALCULATORS = [
     summary:
       'Models Make.com per-module operations against n8n Cloud executions and flat-rate VPS hardware.',
     metric: '1k–500k runs/mo',
+    image: '/images/hero-automation-stack.jpg',
+    imageAlt: 'AI workflow automation nodes and server cost comparison diagram',
   },
   {
     index: '02',
@@ -35,6 +40,8 @@ const CALCULATORS = [
     summary:
       'Combines ElevenLabs spoken minutes with webhook orchestration across n8n and Make.com.',
     metric: '100–10k mins/mo',
+    image: '/images/voice-ai-stack.jpg',
+    imageAlt: 'AI voice agent waveform and WhatsApp phone bot pipeline diagram',
   },
   {
     index: '03',
@@ -44,6 +51,8 @@ const CALCULATORS = [
     summary:
       'All-in cost per 10,000 emails across Instantly.ai vs Smartlead including domains and inboxes.',
     metric: '5k–200k emails/mo',
+    image: '/images/cold-email-stack.jpg',
+    imageAlt: 'B2B cold email multi-inbox routing and lead qualification diagram',
   },
 ];
 
@@ -284,22 +293,33 @@ export default function HomePage() {
               <Link
                 key={calc.href}
                 href={calc.href}
-                className="group flex flex-col justify-between rounded-[4px] border border-[#E4DFD9] bg-[#FFFDF9] p-6 transition-colors hover:border-[#201515]"
+                className="group flex flex-col justify-between overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-[#FFFDF9] transition-colors hover:border-[#201515]"
               >
                 <div>
-                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                    <span>{calc.index}</span>
-                    <span>{calc.category}</span>
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E4DFD9] bg-[#FFFDF9]">
+                    <Image
+                      src={calc.image}
+                      alt={calc.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
                   </div>
-                  <h3 className="mt-4 text-[20px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#FF4F00]">
-                    {calc.title}
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#36302E]">
-                    {calc.summary}
-                  </p>
+                  <div className="p-6 pb-0">
+                    <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
+                      <span>{calc.index}</span>
+                      <span>{calc.category}</span>
+                    </div>
+                    <h3 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#FF4F00]">
+                      {calc.title}
+                    </h3>
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#36302E]">
+                      {calc.summary}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-7 flex items-center justify-between border-t border-[#E4DFD9] pt-4 text-[13px]">
+                <div className="mx-6 mt-6 mb-6 flex items-center justify-between border-t border-[#E4DFD9] pt-4 text-[13px]">
                   <span className="font-mono text-[#6F6663]">{calc.metric}</span>
                   <span className="inline-flex items-center gap-1 font-medium text-[#FF4F00]">
                     <span>Open calculator</span>
@@ -314,6 +334,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Band 2.5: NotebookLM Video Overview Briefing */}
+      <ExplainerVideoCard />
 
       {/* Band 3: Head-to-Head Comparisons (bgNeutral100 #FFFDF9) */}
       <section className="bg-[#FFFDF9] py-20 lg:py-28">
@@ -331,7 +354,12 @@ export default function HomePage() {
             {comparisons.map((item) => (
               <article key={item.slug} className="group py-7">
                 <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                  <span>{item.eyebrow}</span>
+                  <span className="inline-flex items-center gap-2">
+                    <ToolLogoBadge slug={item.toolA.slug} size="sm" />
+                    <span className="text-[#C7BEB7]">vs</span>
+                    <ToolLogoBadge slug={item.toolB.slug} size="sm" />
+                    <span className="ml-1">{item.eyebrow}</span>
+                  </span>
                   <span>{item.updatedAt}</span>
                 </div>
                 <h3 className="mt-2.5 text-[19px] font-semibold tracking-[-0.015em] text-[#201515]">
@@ -464,14 +492,17 @@ export default function HomePage() {
                     key={tool.slug}
                     className="flex items-center justify-between gap-4 px-4 py-4"
                   >
-                    <div className="min-w-0">
-                      <div className="flex items-baseline gap-2">
-                        <h3 className="text-[15px] font-semibold text-[#201515]">{tool.name}</h3>
-                        <span className="font-mono text-[12px] text-[#6F6663] tabular-nums">
-                          {tool.price}
-                        </span>
+                    <div className="flex min-w-0 items-start gap-3">
+                      <ToolLogoBadge slug={tool.slug} size="md" />
+                      <div className="min-w-0">
+                        <div className="flex items-baseline gap-2">
+                          <h3 className="text-[15px] font-semibold text-[#201515]">{tool.name}</h3>
+                          <span className="font-mono text-[12px] text-[#6F6663] tabular-nums">
+                            {tool.price}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[13px] text-[#36302E]">{tool.role}</p>
                       </div>
-                      <p className="mt-0.5 text-[13px] text-[#36302E]">{tool.role}</p>
                     </div>
                     <div className="shrink-0">
                       <AffiliateButton

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { HowWeTestBox } from '@/components/HowWeTestBox';
 import { JsonLd } from '@/components/JsonLd';
+import { ToolLogoBadge } from '@/components/ToolLogoBadge';
 import { GUIDE_SHORT_TITLES } from '@/data/clusters';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
@@ -108,26 +110,29 @@ export default function BestGuidesHubPage() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="rounded-[12px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-4 sm:p-6">
-            <div className="rounded-[8px] border border-[#E4DFD9] bg-white p-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                  Top 3 Ranked Picks
-                </span>
-                <span className="rounded-full bg-[#201515] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-white">
+          <div className="rounded-[12px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-4 sm:p-5">
+            <div className="overflow-hidden rounded-[8px] border border-[#E4DFD9] bg-white">
+              <div className="relative aspect-[16/9] w-full border-b border-[#E4DFD9]">
+                <Image
+                  src="/images/guide-vps-hosting.jpg"
+                  alt="Self-hosted Linux VPS and Docker container architecture diagram"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+                <span className="absolute right-3 top-3 rounded-full bg-[#201515] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-white">
                   Featured Guide
                 </span>
               </div>
-              <ol className="mt-4 divide-y divide-[#E4DFD9]">
+              <ol className="divide-y divide-[#E4DFD9] px-5 py-2">
                 {featured.picks.map((pick) => (
-                  <li key={pick.name} className="py-3">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[14px] font-semibold text-[#201515]">
-                        0{pick.rank}. {pick.name}
-                      </span>
-                      <span className="font-mono text-[11px] text-[#FF4F00]">{pick.badge}</span>
-                    </div>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#6F6663]">{pick.priceLabel}</p>
+                  <li key={pick.name} className="flex items-center justify-between gap-2 py-2.5">
+                    <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#201515]">
+                      <ToolLogoBadge slug={pick.toolSlug} size="sm" />
+                      <span>{pick.name}</span>
+                    </span>
+                    <span className="font-mono text-[11px] text-[#FF4F00]">{pick.badge}</span>
                   </li>
                 ))}
               </ol>

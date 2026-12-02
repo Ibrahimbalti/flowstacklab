@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Check } from 'lucide-react';
@@ -57,6 +58,12 @@ export default async function ComparePage({ params }: ComparePageProps) {
   const lastModifiedIso = getRouteLastModified(sourcePage);
   const clusterLinks = getClusterLinksForRoute(sourcePage);
   const sources = getPrimarySourcesBySlugs([entry.toolA.slug, entry.toolB.slug]);
+  const heroImage =
+    entry.slug.includes('vps') || entry.slug.includes('digitalocean')
+      ? '/images/guide-vps-hosting.jpg'
+      : entry.slug.includes('instantly') || entry.slug.includes('gohighlevel')
+        ? '/images/cold-email-stack.jpg'
+        : '/images/hero-automation-stack.jpg';
 
   const jsonLd = [
     {
@@ -147,6 +154,20 @@ export default async function ComparePage({ params }: ComparePageProps) {
       </header>
 
       <hr className="mt-8 border-t border-[#201515]" />
+
+      {/* Editorial Hero Artwork */}
+      <div className="mt-8 overflow-hidden rounded-[8px] border border-[#E4DFD9] bg-white">
+        <div className="relative aspect-[16/9] max-h-[420px] w-full">
+          <Image
+            src={heroImage}
+            alt={entry.title}
+            fill
+            priority
+            sizes="(max-width: 1264px) 100vw, 1224px"
+            className="object-cover"
+          />
+        </div>
+      </div>
 
       {/* Editorial Verdict Callout */}
       <section className="mt-8 rounded-[4px] border border-[#E4DFD9] border-l-4 border-l-[#FF4F00] bg-white p-6">

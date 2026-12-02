@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
+import { ToolLogoBadge } from '@/components/ToolLogoBadge';
 
 export interface ComparisonRow {
   feature: string;
@@ -47,6 +48,7 @@ export function ComparisonTable({
               </th>
               <th scope="col" className="w-[37%] px-5 py-4 align-top">
                 <div className="flex flex-wrap items-center gap-2">
+                  <ToolLogoBadge slug={toolA.slug} size="sm" />
                   <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#201515]">
                     {toolA.name}
                   </span>
@@ -63,6 +65,7 @@ export function ComparisonTable({
               </th>
               <th scope="col" className="w-[37%] px-5 py-4 align-top">
                 <div className="flex flex-wrap items-center gap-2">
+                  <ToolLogoBadge slug={toolB.slug} size="sm" />
                   <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#201515]">
                     {toolB.name}
                   </span>

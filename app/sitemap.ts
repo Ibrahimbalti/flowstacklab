@@ -21,7 +21,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(getRouteLastModified('/')),
       changeFrequency: 'weekly',
       priority: 1,
-      images: [ogImageUrl],
+      images: [
+        ogImageUrl,
+        `${baseUrl}/images/hero-automation-stack.jpg`,
+        `${baseUrl}/images/guide-vps-hosting.jpg`,
+        `${baseUrl}/images/voice-ai-stack.jpg`,
+        `${baseUrl}/images/cold-email-stack.jpg`,
+      ],
     },
     {
       url: `${baseUrl}/compare`,
