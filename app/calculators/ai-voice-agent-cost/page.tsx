@@ -2,8 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
+import { AuthorByline } from '@/components/AuthorByline';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
+import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
 import { VoiceAgentCostCalculator } from '@/components/VoiceAgentCostCalculator';
+import { getClusterLinksForRoute } from '@/data/clusters';
 import { getSiteUrl, SITE_NAME } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -59,11 +63,17 @@ export default function VoiceAgentCostCalculatorPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd data={jsonLd} />
+      <Breadcrumbs
+        items={[
+          { label: 'Calculators', href: '/calculators/n8n-vs-make-pricing' },
+          { label: 'AI Voice Agent Cost', href: SOURCE_PAGE },
+        ]}
+      />
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
         <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-          Voice AI Cost Model &middot; Updated December 2026
+          Voice AI Cost Model
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
           AI Voice Agent Monthly Cost Calculator
@@ -75,6 +85,7 @@ export default function VoiceAgentCostCalculatorPage() {
           <strong className="text-neutral-950">n8n Cloud</strong>, or{' '}
           <strong className="text-neutral-950">Make.com</strong>.
         </p>
+        <AuthorByline updatedAt="December 2026" category="Voice AI Cost Calculator" />
       </header>
 
       <div className="mt-8">
@@ -154,6 +165,8 @@ export default function VoiceAgentCostCalculatorPage() {
           ))}
         </div>
       </section>
+
+      <RelatedClusterLinks links={getClusterLinksForRoute(SOURCE_PAGE)} />
     </div>
   );
 }

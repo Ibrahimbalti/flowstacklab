@@ -6,6 +6,7 @@ const navLinks = [
   { href: '/compare/n8n-vs-make', label: 'Comparisons' },
   { href: '/best/vps-to-self-host-n8n', label: 'Stack Guides' },
   { href: '/templates/whatsapp-appointment-reminder-n8n', label: 'JSON Templates' },
+  { href: '/about', label: 'About' },
 ];
 
 export function SiteHeader() {

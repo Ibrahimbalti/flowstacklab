@@ -3,10 +3,18 @@ import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
+import { AuthorByline } from '@/components/AuthorByline';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { JsonTemplateDownload } from '@/components/JsonTemplateDownload';
+import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
+import {
+  getClusterLinksForRoute,
+  getRouteLastModified,
+  TEMPLATE_SHORT_TITLES,
+} from '@/data/clusters';
 import { getTemplateBySlug, templates } from '@/data/templates';
-import { getSiteUrl, SITE_NAME } from '@/lib/site';
+import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
 interface TemplatePageProps {
   params: Promise<{ slug: string }>;
@@ -41,7 +49,12 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
   }
 
   const sourcePage = `/templates/${template.slug}`;
-  const pageUrl = `${getSiteUrl()}${sourcePage}`;
+  const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}${sourcePage}`;
+  const lastModifiedIso = getRouteLastModified(sourcePage);
+  const clusterLinks = getClusterLinksForRoute(sourcePage);
+  const shortTitle = TEMPLATE_SHORT_TITLES[template.slug] || template.title;
+
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -50,9 +63,24 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
       applicationCategory: 'DeveloperApplication',
       operatingSystem: template.platform,
       url: pageUrl,
-      publisher: { '@type': 'Organization', name: SITE_NAME },
+      image: `${siteUrl}/opengraph-image`,
+      datePublished: lastModifiedIso,
+      dateModified: lastModifiedIso,
+      author: { '@type': 'Person', name: SITE_AUTHOR.name, url: `${siteUrl}/about` },
+      publisher: { '@type': 'Organization', name: SITE_NAME, url: siteUrl },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description: template.summary,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: `How to import and run ${template.fileName}`,
+      totalTime: `PT${template.estimatedSetupMinutes}M`,
+      step: template.setupInstructions.map((instruction, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        text: instruction,
+      })),
     },
     {
       '@context': 'https://schema.org',
@@ -71,17 +99,23 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd data={jsonLd} />
+      <Breadcrumbs
+        items={[
+          { label: 'JSON Templates', href: '/templates/whatsapp-appointment-reminder-n8n' },
+          { label: shortTitle, href: sourcePage },
+        ]}
+      />
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
         <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-          {template.platform} Blueprint &middot; ~{template.estimatedSetupMinutes} min setup &middot;{' '}
-          {template.updatedAt}
+          {template.platform} Blueprint &middot; ~{template.estimatedSetupMinutes} min setup
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
           {template.title}
         </h1>
         <p className="mt-3 text-base leading-relaxed text-neutral-600">{template.summary}</p>
+        <AuthorByline updatedAt={template.updatedAt} category={`${template.platform} JSON Template`} />
       </header>
 
       {/* Downloadable JSON Card */}
@@ -179,6 +213,8 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
           ))}
         </div>
       </section>
+
+      <RelatedClusterLinks links={clusterLinks} />
     </article>
   );
 }

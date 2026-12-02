@@ -3,9 +3,17 @@ import { notFound } from 'next/navigation';
 import { Check, Minus } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
+import { AuthorByline } from '@/components/AuthorByline';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
+import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
+import {
+  getClusterLinksForRoute,
+  getRouteLastModified,
+  GUIDE_SHORT_TITLES,
+} from '@/data/clusters';
 import { getGuideBySlug, guides } from '@/data/guides';
-import { getSiteUrl } from '@/lib/site';
+import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
 interface GuidePageProps {
   params: Promise<{ slug: string }>;
@@ -40,8 +48,33 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
   }
 
   const sourcePage = `/best/${guide.slug}`;
-  const pageUrl = `${getSiteUrl()}${sourcePage}`;
+  const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}${sourcePage}`;
+  const lastModifiedIso = getRouteLastModified(sourcePage);
+  const clusterLinks = getClusterLinksForRoute(sourcePage);
+  const shortTitle = GUIDE_SHORT_TITLES[guide.slug] || guide.title;
+
   const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: guide.title,
+      description: guide.metaDescription,
+      url: pageUrl,
+      image: `${siteUrl}/opengraph-image`,
+      datePublished: lastModifiedIso,
+      dateModified: lastModifiedIso,
+      author: {
+        '@type': 'Person',
+        name: SITE_AUTHOR.name,
+        url: `${siteUrl}/about`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_NAME,
+        url: siteUrl,
+      },
+    },
     {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
@@ -52,6 +85,16 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
         position: pick.rank,
         name: pick.name,
         description: pick.bestFor,
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: guide.setupStepsTitle,
+      step: guide.setupSteps.map((step, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        text: step,
       })),
     },
     {
@@ -71,16 +114,23 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd data={jsonLd} />
+      <Breadcrumbs
+        items={[
+          { label: 'Stack Guides', href: '/best/vps-to-self-host-n8n' },
+          { label: shortTitle, href: sourcePage },
+        ]}
+      />
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
         <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-          {guide.eyebrow} &middot; Updated {guide.updatedAt}
+          {guide.eyebrow}
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
           {guide.title}
         </h1>
         <p className="mt-3 text-base leading-relaxed text-neutral-600">{guide.intro}</p>
+        <AuthorByline updatedAt={guide.updatedAt} category="Ranked Stack Guide" />
       </header>
 
       <section className="mt-8 rounded-lg border border-neutral-200 border-l-4 border-l-emerald-700 bg-white p-6">
@@ -223,6 +273,8 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
           ))}
         </div>
       </section>
+
+      <RelatedClusterLinks links={clusterLinks} />
     </article>
   );
 }

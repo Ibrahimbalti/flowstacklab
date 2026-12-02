@@ -1,9 +1,20 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
+import { JsonLd } from '@/components/JsonLd';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
+import { getSiteUrl, SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
+
+export const metadata: Metadata = {
+  title: 'n8n vs Make.com Pricing Calculator & AI Automation Benchmarks',
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
+};
 
 const CALCULATORS = [
   {
@@ -105,8 +116,33 @@ const CORE_STACK_TOOLS = [
 ];
 
 export default function HomePage() {
+  const siteUrl = getSiteUrl();
+  const homeJsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: siteUrl,
+      logo: `${siteUrl}/opengraph-image`,
+      founder: {
+        '@type': 'Person',
+        name: SITE_AUTHOR.name,
+        url: `${siteUrl}/about`,
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: siteUrl,
+      description: SITE_DESCRIPTION,
+      publisher: { '@type': 'Organization', name: SITE_NAME },
+    },
+  ];
+
   return (
     <div>
+      <JsonLd data={homeJsonLd} />
       {/* Editorial Hero + Live Benchmark Visual */}
       <section className="border-b border-neutral-200 bg-[#FAF9F6]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
@@ -116,8 +152,8 @@ export default function HomePage() {
               <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
                 December 2026 &middot; 15 Benchmarks, Calculators &amp; Blueprints
               </p>
-              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[50px] sm:leading-[1.06]">
-                Real unit economics for AI workflow stacks.
+              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[46px] sm:leading-[1.08]">
+                n8n vs Make.com Pricing Calculators &amp; AI Automation Benchmarks
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
                 Interactive cost models, side-by-side infrastructure benchmarks, and importable

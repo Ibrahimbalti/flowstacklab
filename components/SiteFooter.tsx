@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { GUIDE_SHORT_TITLES, TEMPLATE_SHORT_TITLES } from '@/data/clusters';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
@@ -94,10 +95,7 @@ export function SiteFooter() {
                     href={`/best/${guide.slug}`}
                     className="transition-colors hover:text-blue-700"
                   >
-                    {guide.slug
-                      .split('-')
-                      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                      .join(' ')}
+                    {GUIDE_SHORT_TITLES[guide.slug] || guide.title}
                   </Link>
                 </li>
               ))}
@@ -107,8 +105,7 @@ export function SiteFooter() {
                     href={`/templates/${tpl.slug}`}
                     className="transition-colors hover:text-blue-700"
                   >
-                    {tpl.platform}:{' '}
-                    {tpl.slug.includes('whatsapp') ? 'WhatsApp Reminder' : 'AI Lead Qualification'}
+                    {TEMPLATE_SHORT_TITLES[tpl.slug] || tpl.title}
                   </Link>
                 </li>
               ))}
@@ -120,6 +117,11 @@ export function SiteFooter() {
               Transparency
             </h2>
             <ul className="mt-3 space-y-2 text-xs text-neutral-600">
+              <li>
+                <Link href="/about" className="transition-colors hover:text-blue-700">
+                  About &amp; Methodology
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/affiliate-disclosure"

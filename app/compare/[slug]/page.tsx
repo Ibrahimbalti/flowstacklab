@@ -4,10 +4,14 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
+import { AuthorByline } from '@/components/AuthorByline';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ComparisonTable } from '@/components/ComparisonTable';
 import { JsonLd } from '@/components/JsonLd';
+import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
+import { getClusterLinksForRoute, getRouteLastModified } from '@/data/clusters';
 import { comparisons, getComparisonBySlug } from '@/data/comparisons';
-import { getSiteUrl } from '@/lib/site';
+import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
 interface ComparePageProps {
   params: Promise<{ slug: string }>;
@@ -42,8 +46,32 @@ export default async function ComparePage({ params }: ComparePageProps) {
   }
 
   const sourcePage = `/compare/${entry.slug}`;
-  const pageUrl = `${getSiteUrl()}${sourcePage}`;
+  const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}${sourcePage}`;
+  const lastModifiedIso = getRouteLastModified(sourcePage);
+  const clusterLinks = getClusterLinksForRoute(sourcePage);
+
   const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: entry.title,
+      description: entry.metaDescription,
+      url: pageUrl,
+      image: `${siteUrl}/opengraph-image`,
+      datePublished: lastModifiedIso,
+      dateModified: lastModifiedIso,
+      author: {
+        '@type': 'Person',
+        name: SITE_AUTHOR.name,
+        url: `${siteUrl}/about`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_NAME,
+        url: siteUrl,
+      },
+    },
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
@@ -79,16 +107,23 @@ export default async function ComparePage({ params }: ComparePageProps) {
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd data={jsonLd} />
+      <Breadcrumbs
+        items={[
+          { label: 'Comparisons', href: '/compare/n8n-vs-make' },
+          { label: `${entry.toolA.name} vs ${entry.toolB.name}`, href: sourcePage },
+        ]}
+      />
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
         <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-          {entry.eyebrow} &middot; Updated {entry.updatedAt}
+          {entry.eyebrow}
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
           {entry.title}
         </h1>
         <p className="mt-3 text-base leading-relaxed text-neutral-600">{entry.summary}</p>
+        <AuthorByline updatedAt={entry.updatedAt} category="Head-to-Head Benchmark" />
       </header>
 
       {/* Editorial Verdict Callout */}
@@ -249,6 +284,8 @@ export default async function ComparePage({ params }: ComparePageProps) {
           ))}
         </div>
       </section>
+
+      <RelatedClusterLinks links={clusterLinks} />
     </article>
   );
 }

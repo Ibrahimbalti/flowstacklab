@@ -2,8 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
+import { AuthorByline } from '@/components/AuthorByline';
 import { AutomationCostCalculator } from '@/components/AutomationCostCalculator';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
+import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
+import { getClusterLinksForRoute } from '@/data/clusters';
 import { getSiteUrl, SITE_NAME } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -71,11 +75,17 @@ export default function N8nVsMakeCalculatorPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd data={jsonLd} />
+      <Breadcrumbs
+        items={[
+          { label: 'Calculators', href: '/calculators/n8n-vs-make-pricing' },
+          { label: 'n8n vs Make.com Pricing', href: SOURCE_PAGE },
+        ]}
+      />
       <AffiliateDisclosureBanner />
 
       <header className="max-w-3xl">
         <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-          Interactive Cost Model &middot; Updated December 2026
+          Interactive Cost Model
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-4xl">
           n8n vs Make.com Pricing Calculator
@@ -87,6 +97,7 @@ export default function N8nVsMakeCalculatorPage() {
           <strong className="text-neutral-950">Self-Hosted n8n on Hostinger KVM VPS</strong>{' '}
           (flat hardware cost).
         </p>
+        <AuthorByline updatedAt="December 2026" category="Workflow Cost Calculator" />
       </header>
 
       <div className="mt-8">
@@ -170,6 +181,8 @@ export default function N8nVsMakeCalculatorPage() {
           ))}
         </div>
       </section>
+
+      <RelatedClusterLinks links={getClusterLinksForRoute(SOURCE_PAGE)} />
     </div>
   );
 }

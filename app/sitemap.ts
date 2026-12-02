@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { getRouteLastModified } from '@/data/clusters';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
@@ -12,56 +13,80 @@ const CALCULATOR_SLUGS = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const lastModified = new Date();
+  const ogImageUrl = `${baseUrl}/opengraph-image`;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
-      lastModified,
+      lastModified: new Date(getRouteLastModified('/')),
       changeFrequency: 'weekly',
       priority: 1,
+      images: [ogImageUrl],
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: new Date(getRouteLastModified('/about')),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/affiliate-disclosure`,
-      lastModified,
+      lastModified: new Date(getRouteLastModified('/affiliate-disclosure')),
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified,
+      lastModified: new Date(getRouteLastModified('/privacy-policy')),
       changeFrequency: 'monthly',
       priority: 0.4,
     },
   ];
 
-  const calculatorRoutes: MetadataRoute.Sitemap = CALCULATOR_SLUGS.map((slug) => ({
-    url: `${baseUrl}/calculators/${slug}`,
-    lastModified,
-    changeFrequency: 'weekly',
-    priority: 0.95,
-  }));
+  const calculatorRoutes: MetadataRoute.Sitemap = CALCULATOR_SLUGS.map((slug) => {
+    const path = `/calculators/${slug}`;
+    return {
+      url: `${baseUrl}${path}`,
+      lastModified: new Date(getRouteLastModified(path)),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+      images: [ogImageUrl],
+    };
+  });
 
-  const comparisonRoutes: MetadataRoute.Sitemap = comparisons.map((entry) => ({
-    url: `${baseUrl}/compare/${entry.slug}`,
-    lastModified,
-    changeFrequency: 'weekly',
-    priority: 0.9,
-  }));
+  const comparisonRoutes: MetadataRoute.Sitemap = comparisons.map((entry) => {
+    const path = `/compare/${entry.slug}`;
+    return {
+      url: `${baseUrl}${path}`,
+      lastModified: new Date(getRouteLastModified(path)),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      images: [ogImageUrl],
+    };
+  });
 
-  const guideRoutes: MetadataRoute.Sitemap = guides.map((guide) => ({
-    url: `${baseUrl}/best/${guide.slug}`,
-    lastModified,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
+  const guideRoutes: MetadataRoute.Sitemap = guides.map((guide) => {
+    const path = `/best/${guide.slug}`;
+    return {
+      url: `${baseUrl}${path}`,
+      lastModified: new Date(getRouteLastModified(path)),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+      images: [ogImageUrl],
+    };
+  });
 
-  const templateRoutes: MetadataRoute.Sitemap = templates.map((template) => ({
-    url: `${baseUrl}/templates/${template.slug}`,
-    lastModified,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
+  const templateRoutes: MetadataRoute.Sitemap = templates.map((template) => {
+    const path = `/templates/${template.slug}`;
+    return {
+      url: `${baseUrl}${path}`,
+      lastModified: new Date(getRouteLastModified(path)),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+      images: [ogImageUrl],
+    };
+  });
 
   return [
     ...staticRoutes,
