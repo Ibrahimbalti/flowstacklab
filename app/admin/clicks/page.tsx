@@ -7,6 +7,7 @@ import {
   MousePointerClick,
   TrendingUp,
 } from 'lucide-react';
+import { AdminToolsManager } from '@/components/AdminToolsManager';
 import { db } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -30,6 +31,8 @@ interface ToolStatsRow {
   slug: string;
   name: string;
   affiliate_network: string;
+  affiliate_url: string;
+  subid_param: string | null;
   is_active: boolean;
   click_count: string;
   conversion_count: string;
@@ -103,6 +106,8 @@ export default async function AdminClicksPage() {
           t.slug,
           t.name,
           t.affiliate_network,
+          t.affiliate_url,
+          t.subid_param,
           t.is_active,
           COUNT(DISTINCT c.id) AS click_count,
           COUNT(DISTINCT conv.id) AS conversion_count,
@@ -110,7 +115,7 @@ export default async function AdminClicksPage() {
         FROM tools t
         LEFT JOIN affiliate_clicks c ON c.tool_slug = t.slug
         LEFT JOIN affiliate_conversions conv ON conv.tool_slug = t.slug
-        GROUP BY t.slug, t.name, t.affiliate_network, t.is_active
+        GROUP BY t.slug, t.name, t.affiliate_network, t.affiliate_url, t.subid_param, t.is_active
         ORDER BY click_count DESC, t.slug ASC
       `),
       db.query<SourcePageRow>(`
@@ -223,6 +228,18 @@ export default async function AdminClicksPage() {
               </p>
             </div>
           </section>
+
+          {/* Manage Affiliate Links (Live PostgreSQL Editor) */}
+          <AdminToolsManager
+            initialTools={toolStats.map((t) => ({
+              slug: t.slug,
+              name: t.name,
+              affiliate_network: t.affiliate_network,
+              affiliate_url: t.affiliate_url,
+              subid_param: t.subid_param,
+              is_active: t.is_active,
+            }))}
+          />
 
           {/* Performance by Tool & Top Source Pages */}
           <section className="grid gap-8 lg:grid-cols-2">
