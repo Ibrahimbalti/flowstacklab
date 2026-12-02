@@ -117,7 +117,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         items={[
-          { label: 'Comparisons', href: '/compare/n8n-vs-make' },
+          { label: 'Comparisons', href: '/compare' },
           { label: `${entry.toolA.name} vs ${entry.toolB.name}`, href: sourcePage },
         ]}
       />

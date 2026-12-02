@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { JsonLd } from '@/components/JsonLd';
+import { StackRecommenderWidget } from '@/components/StackRecommenderWidget';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
@@ -148,7 +149,7 @@ export default function HomePage() {
       <section className="bg-[#FFFDF9] pt-12 pb-20 lg:pt-[72px] lg:pb-28">
         <div className="container-xl">
           <p className="font-mono text-[12px] font-normal uppercase leading-[18px] tracking-[0.06em] text-[#6F6663]">
-            THE NEXT GENERATION OF AUTOMATION BENCHMARKS
+            INDEX VERIFIED 2026-12-02 &middot; RANKINGS CANNOT BE BOUGHT &middot; 15 LIVE BENCHMARKS
           </p>
 
           <h1 className="mt-5 text-[44px] font-medium leading-[1.03] tracking-[-0.04em] text-[#201515] sm:text-[64px] lg:text-[84px] xl:text-[96px]">
@@ -186,8 +187,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Warm Peach-Orange Framed Interactive Benchmark Stage */}
-          <div className="mt-14 rounded-[16px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-4 sm:p-8 lg:p-10">
+          {/* Warm Peach-Orange Framed Interactive Stack Matcher + Benchmark Stage */}
+          <div className="mt-14 space-y-6 rounded-[16px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-4 sm:p-8 lg:p-10">
+            <StackRecommenderWidget />
+
             <div className="rounded-[12px] border border-[#E4DFD9] bg-white p-6 shadow-xs sm:p-8">
               <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#E4DFD9] pb-5">
                 <div>

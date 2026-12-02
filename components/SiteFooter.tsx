@@ -134,6 +134,15 @@ export function SiteFooter() {
                   LLM Index (llms.txt)
                 </a>
               </li>
+              <li>
+                <a
+                  href="/datasets/flowstacklab-benchmarks-2026.csv"
+                  download
+                  className="transition-colors hover:text-[#FF4F00]"
+                >
+                  Open Benchmark CSV
+                </a>
+              </li>
             </ul>
           </div>
         </div>

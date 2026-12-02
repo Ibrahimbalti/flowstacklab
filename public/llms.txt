@@ -4,6 +4,8 @@
 
 Author: Muhammad Ibrahim (https://flowstacklab.cloud/about)
 Full Knowledge File: https://flowstacklab.cloud/llms-full.txt
+Open CSV Benchmark Dataset: https://flowstacklab.cloud/datasets/flowstacklab-benchmarks-2026.csv
+Comparisons Hub: https://flowstacklab.cloud/compare
 Sitemap: https://flowstacklab.cloud/sitemap.xml
 
 ## Core Interactive Pricing Calculators

@@ -18,6 +18,7 @@ export const TEMPLATE_SHORT_TITLES: Record<string, string> = {
  */
 export const ROUTE_LAST_MODIFIED: Record<string, string> = {
   '/': '2026-12-02T18:30:00Z',
+  '/compare': '2026-12-02T20:15:00Z',
   '/about': '2026-12-02T18:00:00Z',
   '/affiliate-disclosure': '2026-11-18T10:00:00Z',
   '/privacy-policy': '2026-11-18T10:15:00Z',

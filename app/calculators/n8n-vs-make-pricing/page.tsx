@@ -123,6 +123,11 @@ export default function N8nVsMakeCalculatorPage() {
       dateModified: lastModifiedIso,
       creator: { '@type': 'Person', name: SITE_AUTHOR.name, url: `${siteUrl}/about` },
       citation: sources.map((s) => s.url),
+      distribution: {
+        '@type': 'DataDownload',
+        encodingFormat: 'text/csv',
+        contentUrl: `${siteUrl}/datasets/flowstacklab-benchmarks-2026.csv`,
+      },
     },
     {
       '@context': 'https://schema.org',
@@ -170,12 +175,23 @@ export default function N8nVsMakeCalculatorPage() {
 
       {/* Static Server-Rendered Benchmark Table for AEO/GEO Direct Extraction */}
       <section className="mt-14">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
-          Quick Reference Dataset
-        </p>
-        <h2 className="mt-1.5 text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
-          n8n vs Make.com Monthly Cost Reference Table (2026)
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
+              Quick Reference Dataset
+            </p>
+            <h2 className="mt-1.5 text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
+              n8n vs Make.com Monthly Cost Reference Table (2026)
+            </h2>
+          </div>
+          <a
+            href="/datasets/flowstacklab-benchmarks-2026.csv"
+            download
+            className="inline-flex h-9 items-center rounded-[4px] border border-[#201515] bg-white px-3.5 font-mono text-[12px] font-medium text-[#201515] transition-colors hover:bg-[#F7F5F2]"
+          >
+            Download CSV Dataset
+          </a>
+        </div>
         <div className="mt-4 overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] border-collapse text-left text-[13px]">
