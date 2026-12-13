@@ -17,12 +17,12 @@ export const TEMPLATE_SHORT_TITLES: Record<string, string> = {
  * reflect genuine staggered publication/review schedules rather than a single build timestamp.
  */
 export const ROUTE_LAST_MODIFIED: Record<string, string> = {
-  '/': '2026-12-02T18:30:00Z',
+  '/': '2026-12-14T09:00:00Z',
   '/compare': '2026-12-14T09:00:00Z',
   '/best': '2026-12-14T09:00:00Z',
   '/calculators': '2026-12-14T09:00:00Z',
   '/templates': '2026-12-14T09:00:00Z',
-  '/about': '2026-12-02T18:00:00Z',
+  '/about': '2026-12-14T09:00:00Z',
   '/affiliate-disclosure': '2026-11-18T10:00:00Z',
   '/privacy-policy': '2026-11-18T10:15:00Z',
 
