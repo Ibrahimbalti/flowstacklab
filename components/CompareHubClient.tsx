@@ -2,8 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
+import { Band } from '@/components/PageParts';
+import { SectionHeading } from '@/components/SectionHeading';
+import { ToolLogoBadge } from '@/components/ToolLogoBadge';
 
 interface ToolProfile {
   slug: string;
@@ -25,6 +28,8 @@ export interface CompareHubCard {
   pairLabel: string;
   summary: string;
   updatedAt: string;
+  toolASlug: string;
+  toolBSlug: string;
 }
 
 const TOOL_PROFILES: ToolProfile[] = [
@@ -149,6 +154,14 @@ const KNOWN_DEEP_PAGES: Record<string, string> = {
   'gohighlevel|hubspot': '/compare/gohighlevel-vs-hubspot-for-agencies',
 };
 
+const ROWS: { label: string; key: keyof ToolProfile }[] = [
+  { label: 'Starting price', key: 'startingPrice' },
+  { label: 'Billing model', key: 'billingModel' },
+  { label: 'Self-hosting', key: 'selfHostable' },
+  { label: 'Best for', key: 'bestFor' },
+  { label: 'Main tradeoff', key: 'tradeoff' },
+];
+
 const FILTER_TABS = ['All', 'Workflow Engines', 'VPS Hosting', 'B2B Outbound', 'Agency CRM'];
 
 export function CompareHubClient({ cards }: { cards: CompareHubCard[] }) {
@@ -173,214 +186,149 @@ export function CompareHubClient({ cards }: { cards: CompareHubCard[] }) {
     return cards.filter((c) => c.category === activeFilter);
   }, [activeFilter, cards]);
 
+  const picks = [
+    { side: 'First tool', tool: toolA, set: setToolASlug, placement: 'compare_picker_a' },
+    { side: 'Second tool', tool: toolB, set: setToolBSlug, placement: 'compare_picker_b' },
+  ];
+
   return (
-    <div className="space-y-16">
-      {/* Interactive 2-Tool Quick Picker */}
-      <section className="rounded-[16px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-3 sm:p-6">
-        <div className="overflow-hidden rounded-[12px] border border-[#E4DFD9] bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4DFD9] bg-[#F7F5F2] px-6 py-4">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
-                Instant 2-Tool Picker
-              </p>
-              <h2 className="mt-0.5 text-[18px] font-semibold text-[#201515]">
-                Compare any two stack tools side by side
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <select
-                aria-label="Select first tool"
-                value={toolASlug}
-                onChange={(e) => setToolASlug(e.target.value)}
-                className="h-10 rounded-[4px] border border-[#201515] bg-[#FFFDF9] px-3 text-[13px] font-medium text-[#201515]"
-              >
-                {TOOL_PROFILES.map((tool) => (
-                  <option key={tool.slug} value={tool.slug}>
-                    {tool.name}
-                  </option>
-                ))}
-              </select>
-              <span className="font-mono text-[12px] font-semibold text-[#6F6663]">vs</span>
-              <select
-                aria-label="Select second tool"
-                value={toolBSlug}
-                onChange={(e) => setToolBSlug(e.target.value)}
-                className="h-10 rounded-[4px] border border-[#201515] bg-[#FFFDF9] px-3 text-[13px] font-medium text-[#201515]"
-              >
-                {TOOL_PROFILES.map((tool) => (
-                  <option key={tool.slug} value={tool.slug}>
-                    {tool.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] border-collapse text-left text-[13px]">
-              <thead>
-                <tr className="border-b border-[#E4DFD9] bg-[#FFFDF9]">
-                  <th className="w-[24%] px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                    Dimension
-                  </th>
-                  <th className="w-[38%] px-5 py-3.5 text-[15px] font-semibold text-[#201515]">
-                    {toolA.name}
-                  </th>
-                  <th className="w-[38%] px-5 py-3.5 text-[15px] font-semibold text-[#201515]">
-                    {toolB.name}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E4DFD9]">
-                <tr>
-                  <th className="px-5 py-3.5 font-semibold text-[#201515]">Starting Price</th>
-                  <td className="px-5 py-3.5 font-mono font-medium text-[#201515] tabular-nums">
-                    {toolA.startingPrice}
-                  </td>
-                  <td className="px-5 py-3.5 font-mono font-medium text-[#201515] tabular-nums">
-                    {toolB.startingPrice}
-                  </td>
-                </tr>
-                <tr>
-                  <th className="px-5 py-3.5 font-semibold text-[#201515]">Billing Model</th>
-                  <td className="px-5 py-3.5 text-[#36302E]">{toolA.billingModel}</td>
-                  <td className="px-5 py-3.5 text-[#36302E]">{toolB.billingModel}</td>
-                </tr>
-                <tr>
-                  <th className="px-5 py-3.5 font-semibold text-[#201515]">Self-Hosting</th>
-                  <td className="px-5 py-3.5 text-[#36302E]">{toolA.selfHostable}</td>
-                  <td className="px-5 py-3.5 text-[#36302E]">{toolB.selfHostable}</td>
-                </tr>
-                <tr>
-                  <th className="px-5 py-3.5 font-semibold text-[#201515]">Best For</th>
-                  <td className="px-5 py-3.5 text-[#201515]">
-                    <span className="inline-flex items-start gap-1.5">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4F00]" />
-                      <span>{toolA.bestFor}</span>
-                    </span>
-                  </td>
-                  <td className="px-5 py-3.5 text-[#201515]">
-                    <span className="inline-flex items-start gap-1.5">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4F00]" />
-                      <span>{toolB.bestFor}</span>
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <th className="px-5 py-3.5 font-semibold text-[#201515]">Main Tradeoff</th>
-                  <td className="px-5 py-3.5 text-[#6F6663]">{toolA.tradeoff}</td>
-                  <td className="px-5 py-3.5 text-[#6F6663]">{toolB.tradeoff}</td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr className="border-t border-[#E4DFD9] bg-[#F7F5F2]">
-                  <td className="px-5 py-4">
-                    {matchingDeepPage ? (
-                      <Link
-                        href={matchingDeepPage}
-                        className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#FF4F00] hover:text-[#E04500]"
-                      >
-                        <span>Full benchmark</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    ) : (
-                      <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                        Partner links
-                      </span>
-                    )}
-                  </td>
-                  <td className="px-5 py-4">
-                    <AffiliateButton
-                      toolSlug={toolA.slug}
-                      label={toolA.ctaLabel}
-                      sourcePage="/compare"
-                      placement={`compare_picker_a_${toolA.slug}`}
-                      variant="primary"
-                      size="sm"
-                    />
-                  </td>
-                  <td className="px-5 py-4">
-                    <AffiliateButton
-                      toolSlug={toolB.slug}
-                      label={toolB.ctaLabel}
-                      sourcePage="/compare"
-                      placement={`compare_picker_b_${toolB.slug}`}
-                      variant="secondary"
-                      size="sm"
-                    />
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Filterable Deep Comparisons Directory */}
-      <section>
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E4DFD9] pb-5">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
-              Deep Editorial Matchups
-            </p>
-            <h2 className="mt-1 text-[28px] font-medium tracking-[-0.025em] text-[#201515]">
-              All head-to-head benchmarks
+    <>
+      <div className="container-xl py-10 lg:py-14">
+        {/* Two-tool picker */}
+        <section className="mx-auto max-w-6xl overflow-hidden rounded-[16px] border border-[#E4DFD9] bg-white shadow-lg">
+          <div className="bg-[#201515] p-6 sm:p-8">
+            <h2 className="text-center text-[20px] font-semibold text-white">
+              Compare any two stack tools side by side
             </h2>
+            <div className="mt-6 grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr] sm:gap-5">
+              {picks.map(({ side, tool, set }, i) => (
+                <div key={side} className="contents">
+                  {i === 1 ? (
+                    <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#FF4F00] text-[13px] font-semibold text-white">
+                      VS
+                    </span>
+                  ) : null}
+                  <div className="flex items-center gap-3 rounded-[12px] bg-white p-3">
+                    <ToolLogoBadge slug={tool.slug} />
+                    <select
+                      aria-label={side}
+                      value={tool.slug}
+                      onChange={(e) => set(e.target.value)}
+                      className="h-10 min-w-0 flex-1 cursor-pointer bg-white text-[16px] font-semibold text-[#201515]"
+                    >
+                      {TOOL_PROFILES.map((option) => (
+                        <option key={option.slug} value={option.slug}>
+                          {option.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {FILTER_TABS.map((tab) => {
-              const active = activeFilter === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setActiveFilter(tab)}
-                  className={`rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
-                    active
-                      ? 'border-[#201515] bg-[#201515] text-white'
-                      : 'border-[#E4DFD9] bg-white text-[#36302E] hover:border-[#201515]'
-                  }`}
+          <dl className="divide-y divide-[#E4DFD9]">
+            {ROWS.map((row) => (
+              <div key={row.key} className="px-5 py-4 sm:px-8">
+                <dt className="text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-[#B83900]">
+                  {row.label}
+                </dt>
+                <div className="mt-2 grid grid-cols-2 gap-4 text-center text-[14px] leading-relaxed text-[#201515] sm:gap-10">
+                  {picks.map(({ side, tool }) => (
+                    <dd key={side}>
+                      <span className="sr-only">{tool.name}: </span>
+                      {tool[row.key]}
+                    </dd>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </dl>
+
+          <div className="border-t border-[#E4DFD9] bg-[#F7F5F2] px-5 py-5 sm:px-8">
+            <div className="grid grid-cols-2 justify-items-center gap-4 sm:gap-10">
+              {picks.map(({ side, tool, placement }, i) => (
+                <AffiliateButton
+                  key={side}
+                  toolSlug={tool.slug}
+                  label={tool.ctaLabel}
+                  sourcePage="/compare"
+                  placement={`${placement}_${tool.slug}`}
+                  variant={i === 0 ? 'primary' : 'secondary'}
+                  size="sm"
+                />
+              ))}
+            </div>
+            {matchingDeepPage ? (
+              <p className="mt-4 text-center">
+                <Link
+                  href={matchingDeepPage}
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#FF4F00] hover:text-[#E04500]"
                 >
-                  {tab}
-                </button>
-              );
-            })}
+                  Read the full benchmark
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </p>
+            ) : null}
           </div>
+        </section>
+      </div>
+
+      {/* All written comparisons */}
+      <Band tone="sand">
+        <SectionHeading pill="Head to head" title="All head-to-head benchmarks" />
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {FILTER_TABS.map((tab) => {
+            const active = activeFilter === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setActiveFilter(tab)}
+                className={`rounded-full border px-4 py-2 text-[13px] font-medium transition-colors ${
+                  active
+                    ? 'border-[#201515] bg-[#201515] text-white'
+                    : 'border-[#E4DFD9] bg-white text-[#36302E] hover:border-[#201515]'
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
+        <div className="mx-auto mt-8 grid max-w-6xl gap-5 px-1 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-0">
           {filteredCards.map((card) => (
-            <article
+            <Link
               key={card.slug}
-              className="group flex flex-col justify-between rounded-[4px] border border-[#E4DFD9] bg-white p-6 transition-colors hover:border-[#201515]"
+              href={`/compare/${card.slug}`}
+              className="group flex flex-col rounded-[16px] border border-[#E4DFD9] bg-white p-6 transition-all hover:-translate-y-1 hover:border-[#FF4F00] hover:shadow-lg"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                  <span>{card.category}</span>
-                  <span>{card.updatedAt}</span>
-                </div>
-                <h3 className="mt-2.5 text-[20px] font-semibold tracking-[-0.02em] text-[#201515]">
-                  <Link href={`/compare/${card.slug}`} className="hover:text-[#FF4F00]">
-                    {card.pairLabel}
-                  </Link>
-                </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#36302E]">{card.summary}</p>
+              <div className="flex items-center justify-center gap-4 rounded-[12px] bg-[#FFF4EC] py-6">
+                <ToolLogoBadge slug={card.toolASlug} />
+                <span className="text-[13px] font-semibold text-[#B83900]">VS</span>
+                <ToolLogoBadge slug={card.toolBSlug} />
               </div>
-              <div className="mt-5 border-t border-[#E4DFD9] pt-4">
-                <Link
-                  href={`/compare/${card.slug}`}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#FF4F00] hover:text-[#E04500]"
-                >
-                  <span>Read full spec table &amp; verdict</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </article>
+              <p className="mt-4 text-[12px] text-[#6F6663]">
+                {card.category} &middot; Updated {card.updatedAt}
+              </p>
+              <h3 className="mt-2 text-[18px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#FF4F00]">
+                {card.pairLabel}
+              </h3>
+              <p className="mt-2 mb-5 text-[14px] leading-relaxed text-[#36302E]">{card.summary}</p>
+              <span className="mt-auto inline-flex items-center gap-1.5 border-t border-[#E4DFD9] pt-4 text-[13px] font-semibold text-[#FF4F00]">
+                Read full spec table &amp; verdict
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
           ))}
         </div>
-      </section>
-    </div>
+      </Band>
+    </>
   );
 }

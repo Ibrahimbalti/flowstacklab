@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { PageContentSections } from '@/components/PageContentSections';
 import { notFound } from 'next/navigation';
-import { Check } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
-import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { ArticleShareBar } from '@/components/ArticleShareBar';
 import { AuthorBioCard } from '@/components/AuthorBioCard';
 import { AuthorByline } from '@/components/AuthorByline';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { Band, FaqList, PageHero } from '@/components/PageParts';
+import { SectionHeading } from '@/components/SectionHeading';
+import { ToolLogoBadge } from '@/components/ToolLogoBadge';
 import { JsonLd } from '@/components/JsonLd';
 import { JsonTemplateDownload } from '@/components/JsonTemplateDownload';
 import { ReadingProgressBar } from '@/components/ReadingProgressBar';
@@ -62,6 +63,17 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
   const shortTitle = TEMPLATE_SHORT_TITLES[template.slug] || template.title;
   const sources = getPrimarySourcesBySlugs(template.requiredTools.map((t) => t.toolSlug));
 
+  const switcher = templates.map((item) => ({
+    href: `/templates/${item.slug}`,
+    label: TEMPLATE_SHORT_TITLES[item.slug] || item.title,
+  }));
+  const facts = [
+    { label: 'Platform', value: template.platform },
+    { label: 'Setup time', value: `About ${template.estimatedSetupMinutes} min` },
+    { label: 'Workflow steps', value: String(template.workflowSteps.length) },
+    { label: 'Price', value: 'Free' },
+  ];
+
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -114,70 +126,138 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
   ];
 
   return (
-    <article className="container-xl py-12 lg:py-16">
+    <article>
       <ReadingProgressBar />
       <JsonLd data={jsonLd} />
-      <Breadcrumbs
-        items={[
-          { label: 'Templates', href: '/templates/whatsapp-appointment-reminder-n8n' },
+
+      <PageHero
+        crumbs={[
+          { label: 'Templates', href: '/templates' },
           { label: shortTitle, href: sourcePage },
         ]}
-      />
-      <AffiliateDisclosureBanner />
-
-      <header className="max-w-4xl">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-          {template.platform} BLUEPRINT &middot; ~{template.estimatedSetupMinutes} MIN SETUP
-        </p>
-        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
-          {template.title}
-        </h1>
-        <p className="aeo-direct-answer mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
+        pill={`${template.platform} blueprint`}
+        title={template.title}
+        current={sourcePage}
+        links={switcher}
+        linksLabel="Templates"
+      >
+        <p className="aeo-direct-answer mt-4 text-[18px] leading-[28px] text-[#36302E]">
           {template.summary}
         </p>
-        <AuthorByline
-          updatedAt={template.updatedAt}
-          category={`${template.platform} JSON Template`}
-          readTimeMinutes={4}
+        <div className="[&>div]:justify-center">
+          <AuthorByline
+            updatedAt={template.updatedAt}
+            category={`${template.platform} JSON Template`}
+            readTimeMinutes={4}
+          />
+          <ArticleShareBar title={template.title} url={pageUrl} />
+        </div>
+        <a
+          href="#download"
+          className="mt-6 inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#FF4F00] px-6 text-[15px] font-medium text-white transition-colors hover:bg-[#E04500]"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          Get the JSON
+        </a>
+      </PageHero>
+
+      <div className="container-xl py-10 lg:py-14">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#E4DFD9] bg-[#E4DFD9] lg:grid-cols-4">
+          {facts.map((fact) => (
+            <div key={fact.label} className="bg-white p-5 text-center">
+              <dt className="text-[12px] text-[#6F6663]">{fact.label}</dt>
+              <dd className="mt-1 text-[20px] font-semibold text-[#201515]">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section className="mt-6 rounded-[16px] bg-[#201515] p-6 sm:p-10">
+          <h2 className="text-center text-[24px] font-semibold tracking-[-0.025em] text-white">
+            How the workflow runs
+          </h2>
+          <ol
+            className={`mt-8 grid gap-4 md:grid-cols-2 ${
+              template.workflowSteps.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
+            }`}
+          >
+            {template.workflowSteps.map((node, i) => (
+              <li key={node.step} className="rounded-[12px] border border-white/15 bg-white/5 p-5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FF4F00] font-mono text-[14px] font-semibold text-white">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-[16px] font-semibold text-white">
+                  {node.step.replace(/^\d+\.\s*/, '')}
+                </h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-white/75">{node.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      <Band tone="sand">
+        <SectionHeading
+          pill="Download"
+          title="Get the workflow file"
+          text="Copy or download the JSON, then import it into your own workspace."
         />
-        <ArticleShareBar title={template.title} url={pageUrl} />
-      </header>
+        <div
+          id="download"
+          className="mx-auto mt-8 max-w-6xl scroll-mt-24 [&>div]:rounded-[16px] [&>div]:shadow-lg"
+        >
+          <JsonTemplateDownload
+            fileName={template.fileName}
+            platform={template.platform}
+            jsonPayload={template.jsonPayload}
+          />
+        </div>
+      </Band>
 
-      <hr className="mt-8 border-t border-[#201515]" />
+      <Band tone="cream">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-12">
+          <section className="rounded-[16px] border border-[#E4DFD9] bg-white p-6 sm:p-8 lg:col-span-7">
+            <h2 className="text-[24px] font-semibold tracking-[-0.025em] text-[#201515]">
+              Import and setup steps
+            </h2>
+            <ol className="mt-6 space-y-5">
+              {template.setupInstructions.map((instruction, i) => (
+                <li key={instruction} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFE4D6] font-mono text-[13px] font-semibold text-[#B83900]">
+                    {i + 1}
+                  </span>
+                  <p className="min-w-0 pt-1 text-[15px] leading-relaxed break-words text-[#36302E]">
+                    {/* Text between backticks is a file or variable name. */}
+                    {instruction.split('`').map((part, j) =>
+                      j % 2 ? (
+                        <code key={j} className="rounded bg-[#F7F5F2] px-1.5 py-0.5 font-mono text-[13px]">
+                          {part}
+                        </code>
+                      ) : (
+                        part
+                      )
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-      {/* Downloadable JSON Card */}
-      <section className="mt-8">
-        <JsonTemplateDownload
-          fileName={template.fileName}
-          platform={template.platform}
-          jsonPayload={template.jsonPayload}
-        />
-      </section>
-
-      {/* Required Tools Stack */}
-      <section className="mt-12">
-        <h2 className="text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
-          Required Stack to Run This Workflow
-        </h2>
-
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
-          {template.requiredTools.map((tool, index) => (
-            <div
-              key={tool.toolSlug}
-              className="flex flex-col justify-between rounded-[4px] border border-[#E4DFD9] bg-white p-6"
-            >
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-[17px] font-semibold text-[#201515]">{tool.name}</h3>
-                  {tool.badge ? (
-                    <span className="rounded-[4px] bg-[#FFF3ED] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#FF4F00]">
-                      {tool.badge}
-                    </span>
-                  ) : null}
+          <section className="space-y-4 lg:col-span-5">
+            <h2 className="text-[24px] font-semibold tracking-[-0.025em] text-[#201515]">
+              Tools this workflow uses
+            </h2>
+            {template.requiredTools.map((tool, index) => (
+              <div key={tool.toolSlug} className="rounded-[16px] border border-[#E4DFD9] bg-white p-5">
+                <div className="flex items-center gap-3">
+                  <ToolLogoBadge slug={tool.toolSlug} />
+                  <div>
+                    <h3 className="text-[16px] font-semibold text-[#201515]">{tool.name}</h3>
+                    {tool.badge ? (
+                      <p className="text-[12px] font-semibold text-[#B83900]">{tool.badge}</p>
+                    ) : null}
+                  </div>
                 </div>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#36302E]">{tool.role}</p>
-              </div>
-              <div className="mt-5">
+                <p className="mt-3 mb-4 text-[14px] leading-relaxed text-[#36302E]">{tool.role}</p>
                 <AffiliateButton
                   toolSlug={tool.toolSlug}
                   label={tool.ctaLabel}
@@ -185,68 +265,34 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
                   placement={`template_tool_${tool.toolSlug}`}
                   variant={index === 0 ? 'primary' : 'secondary'}
                   size="sm"
+                  fullWidth
                 />
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Architecture Breakdown + Import Guide */}
-      <section className="mt-12 grid divide-y divide-[#E4DFD9] overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-        <div className="p-6">
-          <h2 className="text-[18px] font-semibold text-[#201515]">Workflow Architecture</h2>
-          <div className="mt-4 space-y-4">
-            {template.workflowSteps.map((node) => (
-              <div key={node.step} className="flex items-start gap-2.5">
-                <Check
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="text-[14px] font-semibold text-[#201515]">{node.step}</p>
-                  <p className="mt-0.5 text-[13px] leading-relaxed text-[#36302E]">{node.detail}</p>
-                </div>
-              </div>
             ))}
-          </div>
+          </section>
         </div>
+      </Band>
 
-        <div className="bg-[#F7F5F2] p-6">
-          <h2 className="text-[18px] font-semibold text-[#201515]">Import &amp; Setup Steps</h2>
-          <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-[14px] leading-relaxed text-[#36302E]">
-            {template.setupInstructions.map((instruction) => (
-              <li key={instruction}>{instruction}</li>
-            ))}
-          </ol>
+      <Band tone="white">
+        <PageContentSections route={sourcePage} variant="cards" />
+        <div className="mx-auto max-w-6xl">
+          <SourceCitations sources={sources} verifiedDate={template.updatedAt} />
         </div>
-      </section>
+      </Band>
 
-      <SourceCitations sources={sources} verifiedDate={template.updatedAt} />
-
-      {/* FAQs */}
-      <section className="mt-14 border-t border-[#E4DFD9] pt-12">
-        <h2 className="text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-4 divide-y divide-[#E4DFD9]">
-          {template.faqs.map((faq) => (
-            <div key={faq.question} className="py-5">
-              <h3 className="text-[16px] font-semibold text-[#201515]">{faq.question}</h3>
-              <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#36302E]">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
+      <Band tone="sand">
+        <SectionHeading pill="FAQ" title="Frequently Asked Questions" />
+        <FaqList faqs={template.faqs} />
+        <div className="mx-auto max-w-6xl">
+          <AuthorBioCard
+            mentionedTools={template.requiredTools.map((t) => ({ name: t.name, slug: t.toolSlug }))}
+          />
         </div>
-      </section>
+      </Band>
 
-      <AuthorBioCard
-        mentionedTools={template.requiredTools.map((t) => ({ name: t.name, slug: t.toolSlug }))}
-      />
-
-      <PageContentSections route={sourcePage} />
-      <RelatedClusterLinks links={clusterLinks} />
+      <Band tone="cream">
+        <RelatedClusterLinks links={clusterLinks} />
+      </Band>
     </article>
   );
 }

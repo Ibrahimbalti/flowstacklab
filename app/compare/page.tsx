@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { PageContentSections } from '@/components/PageContentSections';
-import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { Band, HeroAnswer, PageHero } from '@/components/PageParts';
 import { CompareHubClient, type CompareHubCard } from '@/components/CompareHubClient';
 import { JsonLd } from '@/components/JsonLd';
 import { comparisons } from '@/data/comparisons';
@@ -33,6 +32,8 @@ export default function CompareHubPage() {
     pairLabel: `${c.toolA.name} vs ${c.toolB.name}`,
     summary: c.summary,
     updatedAt: c.updatedAt,
+    toolASlug: c.toolA.slug,
+    toolBSlug: c.toolB.slug,
   }));
 
   const jsonLd = [
@@ -56,30 +57,30 @@ export default function CompareHubPage() {
   ];
 
   return (
-    <div className="container-xl py-12 lg:py-16">
+    <div>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ label: 'Comparisons', href: '/compare' }]} />
-      <AffiliateDisclosureBanner />
-
-      <header className="max-w-4xl">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-          INDEX VERIFIED 2026-12-02 &middot; RANKINGS CANNOT BE BOUGHT
-        </p>
-        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
-          Compare AI automation &amp; agency stacks{' '}
-          <span className="text-[#FF4F00]">side by side.</span>
-        </h1>
-        <p className="mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
+      <PageHero
+        crumbs={[{ label: 'Comparisons', href: '/compare' }]}
+        pill="Index verified 2026-12-02 · Rankings cannot be bought"
+        title={
+          <>
+            Compare AI automation &amp; agency stacks{' '}
+            <span className="text-[#FF4F00]">side by side.</span>
+          </>
+        }
+        links={[]}
+      >
+        <HeroAnswer>
           Pick any two platforms below for an instant unit-economics breakdown, or browse our deep
           head-to-head specification benchmarks.
-        </p>
-      </header>
+        </HeroAnswer>
+      </PageHero>
 
-      <div className="mt-10">
-        <CompareHubClient cards={cards} />
-      </div>
+      <CompareHubClient cards={cards} />
 
-      <PageContentSections route="/compare" />
+      <Band tone="white">
+        <PageContentSections route="/compare" variant="cards" />
+      </Band>
     </div>
   );
 }

@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Sigma,
 } from 'lucide-react';
+import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { ExplainerVideoCard } from '@/components/ExplainerVideoCard';
 import { HeroSlider } from '@/components/HeroSlider';
@@ -167,6 +168,12 @@ export default function HomePage() {
       <JsonLd data={homeJsonLd} />
 
       <HeroSlider />
+
+      <div className="bg-white">
+        <div className="container-xl pt-6 [&>div]:mb-0">
+          <AffiliateDisclosureBanner />
+        </div>
+      </div>
 
       {/* Categories */}
       <section className="bg-white py-16 lg:py-20">

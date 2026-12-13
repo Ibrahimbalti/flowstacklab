@@ -4,12 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Check } from 'lucide-react';
+import { ToolLogoBadge } from '@/components/ToolLogoBadge';
+import { Band, FaqList, PageHero, SplitCard } from '@/components/PageParts';
+import { SectionHeading } from '@/components/SectionHeading';
 import { AffiliateButton } from '@/components/AffiliateButton';
-import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { ArticleShareBar } from '@/components/ArticleShareBar';
 import { AuthorBioCard } from '@/components/AuthorBioCard';
 import { AuthorByline } from '@/components/AuthorByline';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ComparisonTable } from '@/components/ComparisonTable';
 import { HowWeTestBox } from '@/components/HowWeTestBox';
 import { JsonLd } from '@/components/JsonLd';
@@ -65,6 +66,15 @@ export default async function ComparePage({ params }: ComparePageProps) {
       : entry.slug.includes('instantly') || entry.slug.includes('gohighlevel')
         ? '/images/cold-email-stack.jpg'
         : '/images/hero-automation-stack.jpg';
+
+  const sides = [
+    { key: 'A', tool: entry.toolA, points: entry.chooseToolA, placement: 'comparison_choose_tool_a' },
+    { key: 'B', tool: entry.toolB, points: entry.chooseToolB, placement: 'comparison_choose_tool_b' },
+  ] as const;
+  const switcher = comparisons.map((c) => ({
+    href: `/compare/${c.slug}`,
+    label: `${c.toolA.name} vs ${c.toolB.name}`,
+  }));
 
   const jsonLd = [
     {
@@ -125,66 +135,45 @@ export default async function ComparePage({ params }: ComparePageProps) {
   ];
 
   return (
-    <article className="container-xl py-12 lg:py-16">
+    <article>
       <ReadingProgressBar />
       <JsonLd data={jsonLd} />
-      <Breadcrumbs
-        items={[
+
+      <PageHero
+        crumbs={[
           { label: 'Comparisons', href: '/compare' },
           { label: `${entry.toolA.name} vs ${entry.toolB.name}`, href: sourcePage },
         ]}
-      />
-      <AffiliateDisclosureBanner />
-
-      <header className="max-w-4xl">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-          {entry.eyebrow}
-        </p>
-        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
-          {entry.title}
-        </h1>
-        <p className="mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
-          {entry.summary}
-        </p>
-        <AuthorByline
-          updatedAt={entry.updatedAt}
-          category="Head-to-Head Benchmark"
-          readTimeMinutes={6}
-        />
-        <ArticleShareBar title={entry.title} url={pageUrl} />
-      </header>
-
-      <hr className="mt-8 border-t border-[#201515]" />
-
-      {/* Editorial Hero Artwork */}
-      <div className="mt-8 overflow-hidden rounded-[8px] border border-[#E4DFD9] bg-white">
-        <div className="relative aspect-[16/9] max-h-[420px] w-full">
-          <Image
-            src={heroImage}
-            alt={entry.title}
-            fill
-            priority
-            sizes="(max-width: 1264px) 100vw, 1224px"
-            className="object-cover"
+        pill={entry.eyebrow}
+        title={entry.title}
+        current={sourcePage}
+        links={switcher}
+        linksLabel="Comparisons"
+      >
+        <p className="mt-4 text-[18px] leading-[28px] text-[#36302E]">{entry.summary}</p>
+        <div className="[&>div]:justify-center">
+          <AuthorByline
+            updatedAt={entry.updatedAt}
+            category="Head-to-Head Benchmark"
+            readTimeMinutes={6}
           />
+          <ArticleShareBar title={entry.title} url={pageUrl} />
         </div>
-      </div>
+      </PageHero>
 
-      {/* Editorial Verdict Callout */}
-      <section className="mt-8 rounded-[4px] border border-[#E4DFD9] border-l-4 border-l-[#FF4F00] bg-white p-6">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FF4F00]">
+      <div className="container-xl py-10 lg:py-14">
+        {/* Verdict beside the artwork */}
+        <section className="grid overflow-hidden rounded-[16px] bg-[#201515] shadow-lg lg:grid-cols-12">
+          <div className="flex flex-col items-start justify-center p-6 sm:p-10 lg:col-span-7">
+            <p className="rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold text-[#FF8A4C]">
               Verdict
             </p>
-            <h2 className="mt-1 text-[18px] font-semibold text-[#201515]">
+            <h2 className="mt-3 text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] text-white sm:text-[30px]">
               {entry.verdictTitle}
             </h2>
-            <p className="aeo-direct-answer mt-1.5 text-[15px] leading-relaxed text-[#36302E]">
+            <p className="aeo-direct-answer mt-3 mb-6 text-[16px] leading-relaxed text-white/80">
               {entry.verdictBody}
             </p>
-          </div>
-          <div className="shrink-0">
             <AffiliateButton
               toolSlug={entry.recommendedToolSlug}
               label={entry.recommendedCtaLabel}
@@ -193,37 +182,94 @@ export default async function ComparePage({ params }: ComparePageProps) {
               variant="primary"
             />
           </div>
-        </div>
-      </section>
+          <div className="relative min-h-[240px] lg:col-span-5">
+            <Image
+              src={heroImage}
+              alt={entry.title}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 520px"
+              className="object-cover"
+            />
+          </div>
+        </section>
+      </div>
 
-      <HowWeTestBox focusArea="head-to-head platform comparisons" />
-
-      {/* Side-by-Side Comparison Table */}
-      <section className="mt-12">
-        <h2 className="mb-4 text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
-          Side-by-Side Specifications &amp; Pricing
-        </h2>
-        <ComparisonTable
-          toolA={entry.toolA}
-          toolB={entry.toolB}
-          rows={entry.rows}
-          sourcePage={sourcePage}
-          caption={`${entry.toolA.name} vs ${entry.toolB.name} comparison table`}
+      <Band tone="sand">
+        <SectionHeading
+          pill="Side by side"
+          title="Side-by-Side Specifications & Pricing"
+          text="A tick marks the stronger option on each row."
         />
-      </section>
+        <div className="mt-8">
+          <ComparisonTable
+            toolA={entry.toolA}
+            toolB={entry.toolB}
+            rows={entry.rows}
+            sourcePage={sourcePage}
+            caption={`${entry.toolA.name} vs ${entry.toolB.name} comparison table`}
+          />
+        </div>
+      </Band>
 
-      {/* Related Calculator Callout */}
-      {entry.relatedCalculator ? (
-        <section className="mt-10 rounded-[4px] border border-[#E4DFD9] bg-[#F7F5F2] p-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <Band tone="cream">
+        <SectionHeading pill="Decide" title={`${entry.toolA.name} or ${entry.toolB.name}?`} />
+        <div className="relative mt-8 grid gap-4 md:grid-cols-2">
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#FF4F00] text-[14px] font-semibold text-white shadow-lg md:flex"
+          >
+            VS
+          </span>
+          {sides.map(({ key, tool, points, placement }) => {
+            const recommended = tool.slug === entry.recommendedToolSlug;
+            return (
+              <div
+                key={tool.slug}
+                className={`flex flex-col rounded-[16px] border-2 bg-white p-6 sm:p-8 ${
+                  recommended ? 'border-[#FF4F00]' : 'border-[#E4DFD9]'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <ToolLogoBadge slug={tool.slug} />
+                  <h3 className="text-[19px] font-semibold text-[#201515]">
+                    Choose {tool.name} if...
+                  </h3>
+                </div>
+                <p className="mt-3 text-[13px] text-[#6F6663]">
+                  Leads on {entry.rows.filter((r) => r.winner === key).length} of {entry.rows.length}{' '}
+                  rows above &middot; from {tool.startingPrice}
+                </p>
+                <ul className="mt-5 mb-6 space-y-3 text-[15px] text-[#36302E]">
+                  {points.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#FF4F00]" aria-hidden="true" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto">
+                  <AffiliateButton
+                    toolSlug={tool.slug}
+                    label={tool.ctaLabel}
+                    sourcePage={sourcePage}
+                    placement={placement}
+                    variant={recommended ? 'primary' : 'secondary'}
+                    fullWidth
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {entry.relatedCalculator ? (
+          <div className="mt-6 flex flex-col gap-4 rounded-[16px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#FF4F00]">
-                Interactive Cost Model
-              </p>
-              <h2 className="mt-1 text-[18px] font-semibold text-[#201515]">
+              <h2 className="text-[20px] font-semibold text-[#201515]">
                 {entry.relatedCalculator.label}
               </h2>
-              <p className="mt-1 text-[14px] text-[#36302E]">
+              <p className="mt-1 text-[15px] text-[#36302E]">
                 {entry.relatedCalculator.description}
               </p>
             </div>
@@ -238,110 +284,45 @@ export default async function ComparePage({ params }: ComparePageProps) {
               />
             </Link>
           </div>
-        </section>
-      ) : null}
+        ) : null}
+      </Band>
 
-      {/* Decision Matrix */}
-      <section className="mt-12 grid divide-y divide-[#E4DFD9] overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white md:grid-cols-2 md:divide-x md:divide-y-0">
-        <div className="flex flex-col justify-between p-6">
-          <div>
-            <h2 className="text-[18px] font-semibold text-[#201515]">
-              Choose {entry.toolA.name} if...
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-[14px] text-[#36302E]">
-              {entry.chooseToolA.map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
-                  <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
-                    aria-hidden="true"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-6">
-            <AffiliateButton
-              toolSlug={entry.toolA.slug}
-              label={entry.toolA.ctaLabel}
-              sourcePage={sourcePage}
-              placement="comparison_choose_tool_a"
-              fullWidth
+      <Band tone="white">
+        <div className="mx-auto max-w-6xl space-y-5">
+          {entry.deepDiveSections.map((section) => (
+            <SplitCard
+              key={section.heading}
+              heading={section.heading}
+              paragraphs={section.paragraphs}
             />
-          </div>
-        </div>
-
-        <div className="flex flex-col justify-between p-6">
-          <div>
-            <h2 className="text-[18px] font-semibold text-[#201515]">
-              Choose {entry.toolB.name} if...
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-[14px] text-[#36302E]">
-              {entry.chooseToolB.map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#201515]" aria-hidden="true" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-6">
-            <AffiliateButton
-              toolSlug={entry.toolB.slug}
-              label={entry.toolB.ctaLabel}
-              sourcePage={sourcePage}
-              placement="comparison_choose_tool_b"
-              variant="secondary"
-              fullWidth
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Deep Dive Editorial Sections */}
-      <section className="mt-14 max-w-3xl space-y-9">
-        {entry.deepDiveSections.map((section) => (
-          <div key={section.heading}>
-            <h2 className="text-[24px] font-medium tracking-[-0.025em] text-[#201515]">
-              {section.heading}
-            </h2>
-            <div className="mt-3 space-y-4 text-[16px] leading-[1.7] text-[#36302E]">
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      <SourceCitations sources={sources} verifiedDate={entry.updatedAt} />
-
-      {/* FAQs */}
-      <section className="mt-14 border-t border-[#E4DFD9] pt-12">
-        <h2 className="text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-4 divide-y divide-[#E4DFD9]">
-          {entry.faqs.map((faq) => (
-            <div key={faq.question} className="py-5">
-              <h3 className="text-[16px] font-semibold text-[#201515]">{faq.question}</h3>
-              <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#36302E]">
-                {faq.answer}
-              </p>
-            </div>
           ))}
         </div>
-      </section>
+        <div className="mx-auto max-w-6xl [&>aside]:rounded-[16px]">
+          <HowWeTestBox focusArea="head-to-head platform comparisons" />
+          <SourceCitations sources={sources} verifiedDate={entry.updatedAt} />
+        </div>
+      </Band>
 
-      <AuthorBioCard
-        mentionedTools={[
-          { name: entry.toolA.name, slug: entry.toolA.slug },
-          { name: entry.toolB.name, slug: entry.toolB.slug },
-        ]}
-      />
+      <Band tone="sand">
+        <SectionHeading pill="FAQ" title="Frequently Asked Questions" />
+        <FaqList faqs={entry.faqs} />
+      </Band>
 
-      <PageContentSections route={sourcePage} />
-      <RelatedClusterLinks links={clusterLinks} />
+      <Band tone="white">
+        <PageContentSections route={sourcePage} variant="cards" />
+        <div className="mx-auto max-w-6xl">
+          <AuthorBioCard
+            mentionedTools={[
+              { name: entry.toolA.name, slug: entry.toolA.slug },
+              { name: entry.toolB.name, slug: entry.toolB.slug },
+            ]}
+          />
+        </div>
+      </Band>
+
+      <Band tone="cream">
+        <RelatedClusterLinks links={clusterLinks} />
+      </Band>
     </article>
   );
 }

@@ -2,11 +2,10 @@ import type { Metadata } from 'next';
 import { PageContentSections } from '@/components/PageContentSections';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { ArrowRight, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { getSiteUrl, SITE_NAME } from '@/lib/site';
+import { Band, PageHero, HeroAnswer } from '@/components/PageParts';
 
 export const metadata: Metadata = {
   title: 'Interactive AI Automation Cost Calculators (n8n, Voice, Cold Email)',
@@ -24,6 +23,7 @@ interface CalculatorCard {
   title: string;
   summary: string;
   metric: string;
+  points: string[];
   image: string;
   imageAlt: string;
 }
@@ -37,6 +37,7 @@ const CALCULATORS: CalculatorCard[] = [
     summary:
       'Models Make.com per-module operations against n8n Cloud executions and flat-rate self-hosted VPS hardware from 1,000 to 500,000 monthly runs.',
     metric: '1k–500k runs/mo',
+    points: ['Runs and steps per run', 'Three options side by side', 'Yearly savings'],
     image: '/images/hero-automation-stack.jpg',
     imageAlt: 'AI workflow automation nodes and server cost comparison diagram',
   },
@@ -48,6 +49,7 @@ const CALCULATORS: CalculatorCard[] = [
     summary:
       'Combines ElevenLabs spoken minutes with webhook orchestration across self-hosted n8n, n8n Cloud, and Make.com for phone and WhatsApp bots.',
     metric: '100–10k mins/mo',
+    points: ['Voice minutes and tasks', 'Self-hosted, n8n Cloud or Make', 'Cost per minute'],
     image: '/images/voice-ai-stack.jpg',
     imageAlt: 'AI voice agent waveform and WhatsApp phone bot pipeline diagram',
   },
@@ -59,6 +61,7 @@ const CALCULATORS: CalculatorCard[] = [
     summary:
       'All-in cost per 10,000 emails across Instantly.ai vs Smartlead including secondary domains and mailbox infrastructure.',
     metric: '5k–200k emails/mo',
+    points: ['Emails and inboxes', 'Instantly vs Smartlead', 'Cost per 10,000 emails'],
     image: '/images/cold-email-stack.jpg',
     imageAlt: 'B2B cold email multi-inbox routing and lead qualification diagram',
   },
@@ -88,71 +91,69 @@ export default function CalculatorsHubPage() {
   ];
 
   return (
-    <div className="container-xl py-12 lg:py-16">
+    <div>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ label: 'Calculators', href: '/calculators' }]} />
-      <AffiliateDisclosureBanner />
-
-      <header className="max-w-3xl">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-          Interactive Cost Models
-        </p>
-        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
-          Calculate your real monthly bill before you subscribe.
-        </h1>
-        <p className="mt-4 text-[18px] leading-[28px] text-[#36302E]">
+      <PageHero
+        crumbs={[{ label: 'Calculators', href: '/calculators' }]}
+        pill="Interactive cost models"
+        title="Calculate your real monthly bill before you subscribe."
+      >
+        <HeroAnswer>
           Every calculator uses published vendor billing meters — per-operation, per-execution, and
           flat VPS pricing — so you can model your exact volume instead of trusting a headline plan
           price.
-        </p>
-      </header>
+        </HeroAnswer>
+      </PageHero>
 
-      <hr className="mt-8 border-t border-[#201515]" />
-
-      <div className="mt-10 grid gap-5 lg:grid-cols-3">
-        {CALCULATORS.map((calc) => (
-          <Link
-            key={calc.href}
-            href={calc.href}
-            className="group flex flex-col justify-between overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-[#FFFDF9] transition-colors hover:border-[#201515]"
-          >
-            <div>
-              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E4DFD9] bg-[#FFFDF9]">
+      <div className="container-xl py-12 lg:py-16">
+        <div className="grid gap-5 lg:grid-cols-3">
+          {CALCULATORS.map((calc) => (
+            <Link
+              key={calc.href}
+              href={calc.href}
+              className="group flex flex-col overflow-hidden rounded-[16px] border border-[#E4DFD9] bg-white transition-all hover:-translate-y-1 hover:border-[#FF4F00] hover:shadow-lg"
+            >
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#201515]">
                 <Image
                   src={calc.image}
                   alt={calc.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+                <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-[#201515]">
+                  {calc.category}
+                </span>
               </div>
-              <div className="p-6 pb-0">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                  <span>{calc.index}</span>
-                  <span>{calc.category}</span>
-                </div>
-                <h2 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#FF4F00]">
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#FF4F00]">
                   {calc.title}
                 </h2>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#36302E]">{calc.summary}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#36302E]">{calc.summary}</p>
+                <ul className="mt-4 mb-6 space-y-2 text-[14px] text-[#36302E]">
+                  {calc.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]" aria-hidden="true" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E4DFD9] pt-4 text-[13px]">
+                  <span className="font-mono text-[#6F6663]">{calc.metric}</span>
+                  <span className="inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-[#FF4F00] px-3.5 font-medium text-white transition-colors group-hover:bg-[#E04500]">
+                    Open calculator
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
               </div>
-            </div>
-
-            <div className="mx-6 mt-6 mb-6 flex items-center justify-between border-t border-[#E4DFD9] pt-4 text-[13px]">
-              <span className="font-mono text-[#6F6663]">{calc.metric}</span>
-              <span className="inline-flex items-center gap-1 font-medium text-[#FF4F00]">
-                <span>Open calculator</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          ))}
+        </div>
       </div>
 
-      <PageContentSections route="/calculators" />
+      <Band tone="sand">
+        <PageContentSections route="/calculators" variant="cards" />
+      </Band>
     </div>
   );
 }
