@@ -1,11 +1,7 @@
 import type { Metadata } from 'next';
 import { PageContentSections } from '@/components/PageContentSections';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { AuthorByline } from '@/components/AuthorByline';
 import { AutomationCostCalculator } from '@/components/AutomationCostCalculator';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import {
   DEFAULT_EXPLAINER_YOUTUBE_EMBED,
   DEFAULT_EXPLAINER_YOUTUBE_WATCH,
@@ -16,6 +12,16 @@ import { SourceCitations } from '@/components/SourceCitations';
 import { getClusterLinksForRoute, getRouteLastModified } from '@/data/clusters';
 import { getPrimarySourcesBySlugs } from '@/data/sources';
 import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
+import {
+  Band,
+  BenchmarkTable,
+  PageHero,
+  CsvDownloadLink,
+  FaqList,
+  HeroAnswer,
+  ResourceLinks,
+} from '@/components/PageParts';
+import { SectionHeading } from '@/components/SectionHeading';
 
 export const metadata: Metadata = {
   title: 'n8n vs Make.com Pricing Calculator (Cloud vs Self-Hosted VPS)',
@@ -146,107 +152,62 @@ export default function N8nVsMakeCalculatorPage() {
   ];
 
   return (
-    <div className="container-xl py-12 lg:py-16">
+    <div>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs
-        items={[
-          { label: 'Calculators', href: '/calculators/n8n-vs-make-pricing' },
+      <PageHero
+        crumbs={[
+          { label: 'Calculators', href: '/calculators' },
           { label: 'n8n vs Make.com Pricing', href: SOURCE_PAGE },
         ]}
-      />
-      <AffiliateDisclosureBanner />
-
-      <header className="max-w-4xl">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-          INTERACTIVE COST MODEL
-        </p>
-        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
-          n8n vs Make.com Pricing Calculator
-        </h1>
-        <p className="aeo-direct-answer mt-4 max-w-[680px] text-[18px] leading-[28px] text-[#36302E]">
+        current={SOURCE_PAGE}
+        pill="Interactive cost model"
+        title="n8n vs Make.com Pricing Calculator"
+      >
+        <HeroAnswer>
           At 25,000 ten-step workflows per month,{' '}
           <strong className="font-semibold text-[#201515]">Self-Hosted n8n on Hostinger KVM 1</strong>{' '}
           costs <strong className="font-semibold text-[#FF4F00]">$4.99/mo</strong> versus{' '}
           <strong className="font-semibold text-[#201515]">$145/mo on n8n Cloud</strong> and{' '}
           <strong className="font-semibold text-[#201515]">$219/mo on Make.com</strong> (250,000
           operations)—saving up to $2,568/year.
-        </p>
-        <AuthorByline updatedAt="December 2026" category="Workflow Cost Calculator" />
-      </header>
+        </HeroAnswer>
+        <div className="[&>div]:justify-center">
+          <AuthorByline updatedAt="December 2026" category="Workflow Cost Calculator" />
+        </div>
+      </PageHero>
 
-      <div className="mt-10">
+      <div className="container-xl py-10 lg:py-14">
         <AutomationCostCalculator sourcePage={SOURCE_PAGE} />
       </div>
 
-      {/* Static Server-Rendered Benchmark Table for AEO/GEO Direct Extraction */}
-      <section className="mt-14">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
-              Quick Reference Dataset
-            </p>
-            <h2 className="mt-1.5 text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
-              n8n vs Make.com Monthly Cost Reference Table (2026)
-            </h2>
-          </div>
-          <a
-            href="/datasets/flowstacklab-benchmarks-2026.csv"
-            download
-            className="inline-flex h-9 items-center rounded-[4px] border border-[#201515] bg-white px-3.5 font-mono text-[12px] font-medium text-[#201515] transition-colors hover:bg-[#F7F5F2]"
-          >
-            Download CSV Dataset
-          </a>
+      <Band tone="sand">
+        <SectionHeading
+          pill="Quick reference"
+          title="n8n vs Make.com Monthly Cost Reference Table (2026)"
+          text="Four common workloads, priced across all three options."
+        />
+        <BenchmarkTable
+          caption="Precomputed monthly cost comparison across Self-Hosted n8n, n8n Cloud, and Make.com"
+          columns={['Workload', 'Runs / Mo', 'Steps', 'Make Ops', 'Self-Hosted n8n', 'n8n Cloud', 'Make.com', 'Annual Savings']}
+          highlight={4}
+          rows={BENCHMARK_TABLE.map((row) => [
+            row.scenario,
+            row.runs,
+            row.steps,
+            row.makeOps,
+            row.selfHosted,
+            row.n8nCloud,
+            row.makeCost,
+            row.savings,
+          ])}
+        />
+        <div className="mt-5 flex justify-center">
+          <CsvDownloadLink />
         </div>
-        <div className="mt-4 overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left text-[13px]">
-              <caption className="sr-only">
-                Precomputed monthly cost comparison across Self-Hosted n8n, n8n Cloud, and Make.com
-              </caption>
-              <thead>
-                <tr className="border-b border-[#E4DFD9] bg-[#F7F5F2] font-mono text-[11px] uppercase tracking-[0.05em] text-[#6F6663]">
-                  <th scope="col" className="px-4 py-3.5">Workload</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Runs / Mo</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Steps</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Make Ops</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Self-Hosted n8n</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">n8n Cloud</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Make.com</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Annual Savings</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E4DFD9] tabular-nums">
-                {BENCHMARK_TABLE.map((row) => (
-                  <tr key={row.scenario} className="hover:bg-[#FFFDF9]">
-                    <th scope="row" className="px-4 py-3.5 font-semibold text-[#201515]">
-                      {row.scenario}
-                    </th>
-                    <td className="px-4 py-3.5 text-right font-mono text-[#36302E]">{row.runs}</td>
-                    <td className="px-4 py-3.5 text-right font-mono text-[#36302E]">{row.steps}</td>
-                    <td className="px-4 py-3.5 text-right font-mono text-[#36302E]">
-                      {row.makeOps}
-                    </td>
-                    <td className="px-4 py-3.5 text-right font-mono font-semibold text-[#FF4F00]">
-                      {row.selfHosted}
-                    </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-[#201515]">
-                      {row.n8nCloud}
-                    </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-[#201515]">
-                      {row.makeCost}
-                    </td>
-                    <td className="px-4 py-3.5 text-right font-mono font-semibold text-[#201515]">
-                      {row.savings}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+      </Band>
 
-      {/* Video Walkthrough Powered by Google NotebookLM */}
+      <Band tone="white">
+        {/* Video Walkthrough Powered by Google NotebookLM */}
       <section className="mt-14 rounded-[12px] border border-[#E4DFD9] bg-[#F7F5F2] p-6 sm:p-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -286,13 +247,14 @@ export default function N8nVsMakeCalculatorPage() {
           </div>
         </div>
       </section>
+      </Band>
 
-      {/* Methodology & Key Takeaways */}
-      <section className="mt-14 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-[4px] border border-[#E4DFD9] bg-[#F7F5F2] p-6">
-          <h2 className="text-[18px] font-semibold text-[#201515]">How This Pricing Model Works</h2>
-          <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-[#36302E]">
-            <li>
+      <Band tone="cream">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="rounded-[16px] border border-[#E4DFD9] bg-[#F7F5F2] p-6 sm:p-8">
+            <h2 className="text-[20px] font-semibold text-[#201515]">How This Pricing Model Works</h2>
+            <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-[#36302E]">
+              <li>
               <strong className="text-[#201515]">Make.com Operations:</strong> Multiplies monthly
               runs by average steps per run. Every trigger, router, iterator item, and API module
               consumes one operation.
@@ -307,69 +269,34 @@ export default function N8nVsMakeCalculatorPage() {
               tiers sized by concurrency—4 GB RAM (KVM 1) up to 25k runs/mo, 8 GB RAM (KVM 2) up
               to 150k runs/mo, and 16 GB RAM (KVM 4) with Redis queue mode beyond that.
             </li>
-          </ul>
-        </div>
+            </ul>
+          </div>
 
-        <div className="rounded-[4px] border border-[#E4DFD9] bg-white p-6">
-          <h2 className="text-[18px] font-semibold text-[#201515]">Recommended Next Reads</h2>
-          <p className="mt-2 text-[14px] text-[#36302E]">
-            Dig deeper into the technical tradeoffs behind these numbers before committing to your
-            stack.
-          </p>
-          <div className="mt-5 space-y-3">
-            <Link
-              href="/compare/n8n-vs-make"
-              className="group flex items-center justify-between rounded-[4px] border border-[#E4DFD9] p-4 transition-colors hover:border-[#201515]"
-            >
-              <div>
-                <p className="text-[14px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
-                  n8n vs Make.com Full Feature Benchmark
-                </p>
-                <p className="text-[12px] text-[#6F6663]">
-                  Webhooks, AI agent nodes, error handling, and agency handoff tradeoffs
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#6F6663] group-hover:text-[#FF4F00]" />
-            </Link>
-
-            <Link
-              href="/best/vps-to-self-host-n8n"
-              className="group flex items-center justify-between rounded-[4px] border border-[#E4DFD9] p-4 transition-colors hover:border-[#201515]"
-            >
-              <div>
-                <p className="text-[14px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
-                  Best VPS to Self-Host n8n (With Docker Compose)
-                </p>
-                <p className="text-[12px] text-[#6F6663]">
-                  RAM benchmarks and copy-paste Ubuntu 24.04 production setup
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#6F6663] group-hover:text-[#FF4F00]" />
-            </Link>
+          <div className="rounded-[16px] border border-[#E4DFD9] bg-white p-6 sm:p-8">
+            <h2 className="text-[20px] font-semibold text-[#201515]">Recommended Next Reads</h2>
+            <ResourceLinks
+              links={[
+                { href: '/compare/n8n-vs-make', title: 'n8n vs Make.com Full Feature Benchmark', text: 'Webhooks, AI agent nodes, error handling, and agency handoff tradeoffs' },
+                { href: '/best/vps-to-self-host-n8n', title: 'Best VPS to Self-Host n8n (With Docker Compose)', text: 'RAM benchmarks and copy-paste Ubuntu 24.04 production setup' },
+              ]}
+            />
           </div>
         </div>
-      </section>
+        <SourceCitations sources={sources} />
+      </Band>
 
-      <SourceCitations sources={sources} />
+      <Band tone="sand">
+        <SectionHeading pill="FAQ" title="Frequently Asked Questions" />
+        <FaqList faqs={CALCULATOR_FAQS} />
+      </Band>
 
-      <section className="mt-14 border-t border-[#E4DFD9] pt-12">
-        <h2 className="text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-4 divide-y divide-[#E4DFD9]">
-          {CALCULATOR_FAQS.map((faq) => (
-            <div key={faq.question} className="py-5">
-              <h3 className="text-[16px] font-semibold text-[#201515]">{faq.question}</h3>
-              <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#36302E]">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Band tone="white">
+        <PageContentSections route={SOURCE_PAGE} variant="cards" />
+      </Band>
 
-      <PageContentSections route={SOURCE_PAGE} />
-      <RelatedClusterLinks links={getClusterLinksForRoute(SOURCE_PAGE)} />
+      <Band tone="cream">
+        <RelatedClusterLinks links={getClusterLinksForRoute(SOURCE_PAGE)} />
+      </Band>
     </div>
   );
 }

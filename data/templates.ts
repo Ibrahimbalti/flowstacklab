@@ -42,7 +42,7 @@ export const templates: WorkflowTemplateEntry[] = [
     updatedAt: 'December 2026',
     fileName: 'whatsapp-appointment-reminder-n8n.json',
     summary:
-      'Cut client no-shows by up to 40% with this self-hostable n8n workflow. It checks upcoming calendar bookings on a schedule, filters unconfirmed appointments within 24 hours, sends a WhatsApp Cloud API template reminder, and logs delivery.',
+      'Cut client no-shows by up to 40% with this self-hostable n8n workflow. It checks upcoming calendar bookings on a schedule, filters unconfirmed appointments within 24 hours, and sends a WhatsApp Cloud API template reminder.',
     estimatedSetupMinutes: 15,
     workflowSteps: [
       {
@@ -55,11 +55,15 @@ export const templates: WorkflowTemplateEntry[] = [
       },
       {
         step: '3. Normalize Phone & Filter Window',
-        detail: 'Strips formatting into E.164 international format and ensures each lead only gets reminded once.',
+        detail: 'Strips formatting into E.164 international format and skips bookings that have already had a reminder.',
       },
       {
         step: '4. Send WhatsApp Business Cloud API Message',
         detail: 'Fires an authenticated POST request to Meta Graph API using your approved appointment reminder template.',
+      },
+      {
+        step: '5. Record What Was Sent',
+        detail: 'Remembers each accepted reminder so later runs skip it. Rejected messages are tried again next hour.',
       },
     ],
     requiredTools: [
@@ -83,7 +87,7 @@ export const templates: WorkflowTemplateEntry[] = [
       'Open your n8n dashboard (self-hosted on Hostinger KVM or n8n Cloud) and choose Workflows → Import from File.',
       'Connect your Google Calendar (or replace the Fetch Bookings node with your CRM/Cal.com HTTP endpoint).',
       'Add your Meta WhatsApp Business Phone Number ID and Permanent System User Bearer Token as n8n environment variables (`WHATSAPP_PHONE_ID`, `WHATSAPP_TOKEN`).',
-      'Click "Test Workflow" with your own WhatsApp number, then toggle the workflow to Active.',
+      'Click "Test Workflow" with your own WhatsApp number, then toggle the workflow to Active. Test runs do not save the sent list, so each test sends again.',
     ],
     jsonPayload: {
       name: 'FlowStackLab - WhatsApp Appointment Reminder (24h)',
@@ -121,7 +125,7 @@ export const templates: WorkflowTemplateEntry[] = [
         {
           parameters: {
             jsCode:
-              'const now = Date.now();\nconst in24h = now + 24 * 60 * 60 * 1000;\nreturn items.filter((item) => {\n  const start = new Date(item.json.startTime).getTime();\n  return start > now && start <= in24h && !item.json.reminderSent;\n}).map((item) => ({\n  json: {\n    ...item.json,\n    cleanPhone: String(item.json.phone || "").replace(/[^0-9]/g, ""),\n  }\n}));',
+              'const sent = $getWorkflowStaticData(\'global\').sent || {};\nconst now = Date.now();\nconst in24h = now + 24 * 60 * 60 * 1000;\nconst picked = new Set();\nreturn items.flatMap((item, index) => {\n  const start = new Date(item.json.startTime).getTime();\n  const cleanPhone = String(item.json.phone || "").replace(/[^0-9]/g, "");\n  // A rescheduled booking has a new start time, so it gets a new reminder.\n  const reminderKey = (item.json.id || cleanPhone) + "|" + item.json.startTime;\n  const due = start > now && start <= in24h;\n  if (!due || item.json.reminderSent || sent[reminderKey] || picked.has(reminderKey)) return [];\n  picked.add(reminderKey);\n  return [{ json: { ...item.json, cleanPhone, reminderKey }, pairedItem: { item: index } }];\n});',
           },
           id: 'node-filter-normalize',
           name: 'Filter 24h Window & Format Phone',
@@ -152,6 +156,19 @@ export const templates: WorkflowTemplateEntry[] = [
           type: 'n8n-nodes-base.httpRequest',
           typeVersion: 4.2,
           position: [980, 300],
+          // One rejected message must not stop the others from being recorded.
+          onError: 'continueRegularOutput',
+        },
+        {
+          parameters: {
+            jsCode:
+              'const store = $getWorkflowStaticData(\'global\');\nstore.sent = store.sent || {};\nconst now = Date.now();\n// Forget appointments that have already started.\nfor (const [key, start] of Object.entries(store.sent)) {\n  if (start < now) delete store.sent[key];\n}\nreturn $input.all().map((response, i) => {\n  const booking = $(\'Filter 24h Window & Format Phone\').itemMatching(i).json;\n  // WhatsApp returns a messages list only when it accepts the message.\n  const accepted = Boolean(response.json.messages);\n  if (accepted) store.sent[booking.reminderKey] = new Date(booking.startTime).getTime();\n  return {\n    json: {\n      reminderKey: booking.reminderKey,\n      status: accepted ? "sent" : "failed, will retry next run",\n      response: response.json,\n    },\n    pairedItem: { item: i },\n  };\n});',
+          },
+          id: 'node-record-sent',
+          name: 'Record Sent Reminders',
+          type: 'n8n-nodes-base.code',
+          typeVersion: 2,
+          position: [1240, 300],
         },
       ],
       connections: {
@@ -163,6 +180,9 @@ export const templates: WorkflowTemplateEntry[] = [
         },
         'Filter 24h Window & Format Phone': {
           main: [[{ node: 'Send WhatsApp Cloud Reminder', type: 'main', index: 0 }]],
+        },
+        'Send WhatsApp Cloud Reminder': {
+          main: [[{ node: 'Record Sent Reminders', type: 'main', index: 0 }]],
         },
       },
       active: false,

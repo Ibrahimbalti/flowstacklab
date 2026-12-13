@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { PageContentSections } from '@/components/PageContentSections';
 import Link from 'next/link';
-import { Download } from 'lucide-react';
-import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { ArrowDown, Clock, Download } from 'lucide-react';
+import { Band, BenchmarkTable, HeroAnswer, PageHero } from '@/components/PageParts';
+import { SectionHeading } from '@/components/SectionHeading';
+import { ToolLogoBadge } from '@/components/ToolLogoBadge';
 import { JsonLd } from '@/components/JsonLd';
+import { TEMPLATE_SHORT_TITLES } from '@/data/clusters';
 import { templates } from '@/data/templates';
 import { getSiteUrl, SITE_NAME } from '@/lib/site';
 
@@ -41,60 +43,100 @@ export default function TemplatesHubPage() {
   ];
 
   return (
-    <div className="container-xl py-12 lg:py-16">
+    <div>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ label: 'Templates', href: '/templates' }]} />
-      <AffiliateDisclosureBanner />
+      <PageHero
+        crumbs={[{ label: 'Templates', href: '/templates' }]}
+        pill="Free workflow templates"
+        title="Import-ready JSON blueprints. Zero lock-in."
+        links={[]}
+      >
+        <HeroAnswer>
+          Free n8n and Make.com workflows you can download, import and wire up with your own
+          accounts, each with the tools and setup steps it needs.
+        </HeroAnswer>
+      </PageHero>
 
-      <header className="max-w-3xl">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-          Free Workflow Templates
-        </p>
-        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
-          Import-ready JSON blueprints. Zero lock-in.
-        </h1>
-        <p className="mt-4 text-[18px] leading-[28px] text-[#36302E]">
-          Production-tested n8n and Make.com workflows you can download, import, and wire up in
-          minutes — each with the exact tools and setup steps it needs.
-        </p>
-      </header>
-
-      <hr className="mt-8 border-t border-[#201515]" />
-
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
-        {templates.map((tpl) => (
-          <article
-            key={tpl.slug}
-            className="flex flex-col justify-between rounded-[4px] border border-[#E4DFD9] bg-[#FFFDF9] p-7 transition-colors hover:border-[#201515]"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                <span className="text-[#201515]">{tpl.platform}</span>
-                <span>~{tpl.estimatedSetupMinutes} min setup</span>
+      <div className="container-xl py-12 lg:py-16">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+          {templates.map((tpl) => (
+            <article
+              key={tpl.slug}
+              className="flex flex-col overflow-hidden rounded-[16px] border border-[#E4DFD9] bg-white shadow-lg"
+            >
+              {/* The workflow, step by step */}
+              <div className="bg-[#201515] p-6 sm:p-8">
+                <p className="text-[12px] font-semibold text-[#FF8A4C]">{tpl.platform} workflow</p>
+                <ol className="mt-4">
+                  {tpl.workflowSteps.map((node, i) => (
+                    <li key={node.step}>
+                      {i > 0 ? (
+                        <ArrowDown className="mx-auto my-1 h-4 w-4 text-white/40" aria-hidden="true" />
+                      ) : null}
+                      <p className="rounded-[10px] border border-white/15 bg-white/10 px-4 py-2.5 text-center text-[13px] font-medium text-white">
+                        {node.step}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <h2 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-[#201515]">
-                <Link href={`/templates/${tpl.slug}`} className="hover:text-[#FF4F00]">
-                  {tpl.title}
-                </Link>
-              </h2>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-[#36302E]">{tpl.summary}</p>
-            </div>
 
-            <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#E4DFD9] pt-4">
-              <code className="truncate font-mono text-[12px] text-[#6F6663]">{tpl.fileName}</code>
-              <Link
-                href={`/templates/${tpl.slug}`}
-                className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-[#FF4F00] hover:text-[#E04500]"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Download JSON</span>
-              </Link>
-            </div>
-          </article>
-        ))}
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
+                <p className="flex items-center gap-1.5 text-[13px] text-[#6F6663]">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  About {tpl.estimatedSetupMinutes} minutes to set up
+                </p>
+                <h2 className="mt-3 text-[22px] font-semibold leading-snug tracking-[-0.02em] text-[#201515]">
+                  <Link href={`/templates/${tpl.slug}`} className="hover:text-[#FF4F00]">
+                    {tpl.title}
+                  </Link>
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#36302E]">{tpl.summary}</p>
+                <ul className="mt-5 mb-6 flex flex-wrap gap-2">
+                  {tpl.requiredTools.map((tool) => (
+                    <li
+                      key={tool.toolSlug}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#E4DFD9] py-1 pr-3 pl-1 text-[12px] font-medium text-[#201515]"
+                    >
+                      <ToolLogoBadge slug={tool.toolSlug} size="sm" />
+                      {tool.name}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={`/templates/${tpl.slug}`}
+                  className="mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-[#FF4F00] px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#E04500]"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  View and download
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
 
-      <PageContentSections route="/templates" />
+      <Band tone="sand">
+        <SectionHeading pill="At a glance" title="Compare the templates" />
+        <div className="mx-auto max-w-6xl">
+          <BenchmarkTable
+            caption="Free workflow templates compared by platform, setup time and connected tools"
+            columns={['Template', 'Platform', 'Setup time', 'Steps', 'Connects to']}
+            highlight={1}
+            rows={templates.map((tpl) => [
+              TEMPLATE_SHORT_TITLES[tpl.slug] || tpl.title,
+              tpl.platform,
+              `~${tpl.estimatedSetupMinutes} min`,
+              String(tpl.workflowSteps.length),
+              tpl.requiredTools.map((tool) => tool.name).join(', '),
+            ])}
+          />
+        </div>
+      </Band>
+
+      <Band tone="white">
+        <PageContentSections route="/templates" variant="cards" />
+      </Band>
     </div>
   );
 }

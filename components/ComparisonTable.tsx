@@ -34,22 +34,22 @@ export function ComparisonTable({
   caption,
 }: ComparisonTableProps) {
   return (
-    <div className="overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white">
+    <div className="overflow-hidden rounded-[16px] border border-[#E4DFD9] bg-white shadow-lg">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[620px] border-collapse text-left text-[14px]">
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead>
-            <tr className="border-b border-[#E4DFD9] bg-[#F7F5F2]">
+            <tr className="bg-[#201515] text-white">
               <th
                 scope="col"
-                className="w-[26%] px-5 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#6F6663]"
+                className="w-[26%] px-5 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-white/60"
               >
                 Specification
               </th>
               <th scope="col" className="w-[37%] px-5 py-4 align-top">
                 <div className="flex flex-wrap items-center gap-2">
                   <ToolLogoBadge slug={toolA.slug} size="sm" />
-                  <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#201515]">
+                  <span className="text-[16px] font-semibold tracking-[-0.015em] text-white">
                     {toolA.name}
                   </span>
                   {toolA.badge ? (
@@ -58,15 +58,15 @@ export function ComparisonTable({
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-[12px] font-normal text-[#6F6663]">{toolA.tagline}</p>
-                <p className="mt-2 font-mono text-[12px] font-semibold text-[#201515] tabular-nums">
+                <p className="mt-1 text-[12px] font-normal text-white/70">{toolA.tagline}</p>
+                <p className="mt-2 font-mono text-[12px] font-semibold text-[#FF8A4C] tabular-nums">
                   From {toolA.startingPrice}
                 </p>
               </th>
               <th scope="col" className="w-[37%] px-5 py-4 align-top">
                 <div className="flex flex-wrap items-center gap-2">
                   <ToolLogoBadge slug={toolB.slug} size="sm" />
-                  <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#201515]">
+                  <span className="text-[16px] font-semibold tracking-[-0.015em] text-white">
                     {toolB.name}
                   </span>
                   {toolB.badge ? (
@@ -75,8 +75,8 @@ export function ComparisonTable({
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-[12px] font-normal text-[#6F6663]">{toolB.tagline}</p>
-                <p className="mt-2 font-mono text-[12px] font-semibold text-[#201515] tabular-nums">
+                <p className="mt-1 text-[12px] font-normal text-white/70">{toolB.tagline}</p>
+                <p className="mt-2 font-mono text-[12px] font-semibold text-[#FF8A4C] tabular-nums">
                   From {toolB.startingPrice}
                 </p>
               </th>
@@ -94,7 +94,7 @@ export function ComparisonTable({
                 <td
                   className={`px-5 py-4 align-top text-[13px] leading-relaxed sm:text-[14px] ${
                     row.winner === 'A'
-                      ? 'bg-[#FFF9F5] text-[#201515]'
+                      ? 'bg-[#FFF4EC] font-medium text-[#201515]'
                       : 'text-[#36302E]'
                   }`}
                 >
@@ -111,7 +111,7 @@ export function ComparisonTable({
                 <td
                   className={`px-5 py-4 align-top text-[13px] leading-relaxed sm:text-[14px] ${
                     row.winner === 'B'
-                      ? 'bg-[#FFF9F5] text-[#201515]'
+                      ? 'bg-[#FFF4EC] font-medium text-[#201515]'
                       : 'text-[#36302E]'
                   }`}
                 >

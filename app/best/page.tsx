@@ -219,7 +219,9 @@ export default function BestGuidesHubPage() {
         </div>
       </section>
 
-      <PageContentSections route="/best" />
+      <div className="mt-16">
+        <PageContentSections route="/best" variant="cards" fullWidth />
+      </div>
     </div>
   );
 }

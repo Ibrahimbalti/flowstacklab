@@ -1,10 +1,6 @@
 import type { Metadata } from 'next';
 import { PageContentSections } from '@/components/PageContentSections';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { AuthorByline } from '@/components/AuthorByline';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { RelatedClusterLinks } from '@/components/RelatedClusterLinks';
 import { SourceCitations } from '@/components/SourceCitations';
@@ -12,6 +8,16 @@ import { VoiceAgentCostCalculator } from '@/components/VoiceAgentCostCalculator'
 import { getClusterLinksForRoute, getRouteLastModified } from '@/data/clusters';
 import { getPrimarySourcesBySlugs } from '@/data/sources';
 import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
+import {
+  Band,
+  BenchmarkTable,
+  PageHero,
+  CsvDownloadLink,
+  FaqList,
+  HeroAnswer,
+  ResourceLinks,
+} from '@/components/PageParts';
+import { SectionHeading } from '@/components/SectionHeading';
 
 export const metadata: Metadata = {
   title: 'AI Voice Agent Cost Calculator (ElevenLabs + n8n vs Make.com)',
@@ -124,107 +130,64 @@ export default function VoiceAgentCostCalculatorPage() {
   ];
 
   return (
-    <div className="container-xl py-12 lg:py-16">
+    <div>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs
-        items={[
-          { label: 'Calculators', href: '/calculators/n8n-vs-make-pricing' },
+      <PageHero
+        crumbs={[
+          { label: 'Calculators', href: '/calculators' },
           { label: 'AI Voice Agent Cost', href: SOURCE_PAGE },
         ]}
-      />
-      <AffiliateDisclosureBanner />
-
-      <header className="max-w-4xl">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-          VOICE AI COST MODEL
-        </p>
-        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
-          AI Voice Agent Monthly Cost Calculator
-        </h1>
-        <p className="aeo-direct-answer mt-4 max-w-[680px] text-[18px] leading-[28px] text-[#36302E]">
+        current={SOURCE_PAGE}
+        pill="Voice AI cost model"
+        title="AI Voice Agent Monthly Cost Calculator"
+      >
+        <HeroAnswer>
           At 1,500 monthly voice minutes and 15,000 webhook tasks,{' '}
           <strong className="font-semibold text-[#201515]">ElevenLabs + Self-Hosted n8n</strong>{' '}
           averages <strong className="font-semibold text-[#FF4F00]">$334.99/mo ($0.22/min)</strong>{' '}
           compared to <strong className="font-semibold text-[#201515]">$449/mo on Make.com</strong>{' '}
           and <strong className="font-semibold text-[#201515]">$475/mo on n8n Cloud</strong>.
-        </p>
-        <AuthorByline updatedAt="December 2026" category="Voice AI Cost Calculator" />
-      </header>
+        </HeroAnswer>
+        <div className="[&>div]:justify-center">
+          <AuthorByline updatedAt="December 2026" category="Voice AI Cost Calculator" />
+        </div>
+      </PageHero>
 
-      <div className="mt-10">
+      <div className="container-xl py-10 lg:py-14">
         <VoiceAgentCostCalculator sourcePage={SOURCE_PAGE} />
       </div>
 
-      {/* Static Server-Rendered Voice Benchmark Table */}
-      <section className="mt-14">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
-              Quick Reference Dataset
-            </p>
-            <h2 className="mt-1.5 text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
-              AI Voice Bot Stack Cost Reference Table (2026)
-            </h2>
-          </div>
-          <a
-            href="/datasets/flowstacklab-benchmarks-2026.csv"
-            download
-            className="inline-flex h-9 items-center rounded-[4px] border border-[#201515] bg-white px-3.5 font-mono text-[12px] font-medium text-[#201515] transition-colors hover:bg-[#F7F5F2]"
-          >
-            Download CSV Dataset
-          </a>
+      <Band tone="sand">
+        <SectionHeading
+          pill="Quick reference"
+          title="AI Voice Bot Stack Cost Reference Table (2026)"
+          text="Three typical voice workloads, priced across all three stacks."
+        />
+        <BenchmarkTable
+          caption="Precomputed monthly cost comparison for ElevenLabs paired with Self-Hosted n8n, n8n Cloud, and Make.com"
+          columns={['Workload', 'Voice Mins/Mo', 'Webhook Tasks', 'ElevenLabs + VPS n8n', 'ElevenLabs + n8n Cloud', 'ElevenLabs + Make', 'Winner / Min']}
+          highlight={3}
+          rows={VOICE_BENCHMARK_TABLE.map((row) => [
+            row.scenario,
+            row.mins,
+            row.tasks,
+            row.selfHosted,
+            row.n8nCloud,
+            row.makeCost,
+            row.perMin,
+          ])}
+        />
+        <div className="mt-5 flex justify-center">
+          <CsvDownloadLink />
         </div>
-        <div className="mt-4 overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
-              <caption className="sr-only">
-                Precomputed monthly cost comparison for ElevenLabs paired with Self-Hosted n8n, n8n
-                Cloud, and Make.com
-              </caption>
-              <thead>
-                <tr className="border-b border-[#E4DFD9] bg-[#F7F5F2] font-mono text-[11px] uppercase tracking-[0.05em] text-[#6F6663]">
-                  <th scope="col" className="px-4 py-3.5">Workload</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Voice Mins/Mo</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Webhook Tasks</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">ElevenLabs + VPS n8n</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">ElevenLabs + n8n Cloud</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">ElevenLabs + Make</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Winner / Min</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E4DFD9] tabular-nums">
-                {VOICE_BENCHMARK_TABLE.map((row) => (
-                  <tr key={row.scenario} className="hover:bg-[#FFFDF9]">
-                    <th scope="row" className="px-4 py-3.5 font-semibold text-[#201515]">
-                      {row.scenario}
-                    </th>
-                    <td className="px-4 py-3.5 text-right font-mono text-[#36302E]">{row.mins}</td>
-                    <td className="px-4 py-3.5 text-right font-mono text-[#36302E]">{row.tasks}</td>
-                    <td className="px-4 py-3.5 text-right font-mono font-semibold text-[#FF4F00]">
-                      {row.selfHosted}
-                    </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-[#201515]">
-                      {row.n8nCloud}
-                    </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-[#201515]">
-                      {row.makeCost}
-                    </td>
-                    <td className="px-4 py-3.5 text-right font-mono font-semibold text-[#201515]">
-                      {row.perMin}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+      </Band>
 
-      <section className="mt-14 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-[4px] border border-[#E4DFD9] bg-[#F7F5F2] p-6">
-          <h2 className="text-[18px] font-semibold text-[#201515]">What Else to Budget For</h2>
-          <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-[#36302E]">
-            <li>
+      <Band tone="white">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="rounded-[16px] border border-[#E4DFD9] bg-[#F7F5F2] p-6 sm:p-8">
+            <h2 className="text-[20px] font-semibold text-[#201515]">What Else to Budget For</h2>
+            <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-[#36302E]">
+              <li>
               <strong className="text-[#201515]">Telephony / WhatsApp Fees:</strong> Twilio SIP/PSTN
               calls typically add ~$0.013–$0.02/min depending on destination country; WhatsApp
               Business API bills per 24-hour conversation window.
@@ -240,65 +203,34 @@ export default function VoiceAgentCostCalculatorPage() {
               summary—making flat-rate self-hosted n8n dramatically cheaper than per-operation
               billing.
             </li>
-          </ul>
-        </div>
+            </ul>
+          </div>
 
-        <div className="rounded-[4px] border border-[#E4DFD9] bg-white p-6">
-          <h2 className="text-[18px] font-semibold text-[#201515]">Related Voice &amp; Bot Resources</h2>
-          <div className="mt-5 space-y-3">
-            <Link
-              href="/best/ai-voice-apis-for-whatsapp-and-phone-bots"
-              className="group flex items-center justify-between rounded-[4px] border border-[#E4DFD9] p-4 transition-colors hover:border-[#201515]"
-            >
-              <div>
-                <p className="text-[14px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
-                  Best AI Voice APIs for WhatsApp &amp; Phone Bots
-                </p>
-                <p className="text-[12px] text-[#6F6663]">
-                  Latency, multilingual quality, and pricing compared across leading voice APIs
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#6F6663] group-hover:text-[#FF4F00]" />
-            </Link>
-
-            <Link
-              href="/templates/whatsapp-appointment-reminder-n8n"
-              className="group flex items-center justify-between rounded-[4px] border border-[#E4DFD9] p-4 transition-colors hover:border-[#201515]"
-            >
-              <div>
-                <p className="text-[14px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
-                  Free n8n WhatsApp Appointment Reminder JSON
-                </p>
-                <p className="text-[12px] text-[#6F6663]">
-                  Downloadable workflow template ready to import into self-hosted n8n
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#6F6663] group-hover:text-[#FF4F00]" />
-            </Link>
+          <div className="rounded-[16px] border border-[#E4DFD9] bg-white p-6 sm:p-8">
+            <h2 className="text-[20px] font-semibold text-[#201515]">Related Voice &amp; Bot Resources</h2>
+            <ResourceLinks
+              links={[
+                { href: '/best/ai-voice-apis-for-whatsapp-and-phone-bots', title: 'Best AI Voice APIs for WhatsApp & Phone Bots', text: 'Latency, multilingual quality, and pricing compared across leading voice APIs' },
+                { href: '/templates/whatsapp-appointment-reminder-n8n', title: 'Free n8n WhatsApp Appointment Reminder JSON', text: 'Downloadable workflow template ready to import into self-hosted n8n' },
+              ]}
+            />
           </div>
         </div>
-      </section>
+        <SourceCitations sources={sources} />
+      </Band>
 
-      <SourceCitations sources={sources} />
+      <Band tone="sand">
+        <SectionHeading pill="FAQ" title="Frequently Asked Questions" />
+        <FaqList faqs={VOICE_FAQS} />
+      </Band>
 
-      <section className="mt-14 border-t border-[#E4DFD9] pt-12">
-        <h2 className="text-[26px] font-medium tracking-[-0.025em] text-[#201515]">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-4 divide-y divide-[#E4DFD9]">
-          {VOICE_FAQS.map((faq) => (
-            <div key={faq.question} className="py-5">
-              <h3 className="text-[16px] font-semibold text-[#201515]">{faq.question}</h3>
-              <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#36302E]">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Band tone="white">
+        <PageContentSections route={SOURCE_PAGE} variant="cards" />
+      </Band>
 
-      <PageContentSections route={SOURCE_PAGE} />
-      <RelatedClusterLinks links={getClusterLinksForRoute(SOURCE_PAGE)} />
+      <Band tone="cream">
+        <RelatedClusterLinks links={getClusterLinksForRoute(SOURCE_PAGE)} />
+      </Band>
     </div>
   );
 }

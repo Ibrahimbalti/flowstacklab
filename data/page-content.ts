@@ -8,6 +8,8 @@ export interface PageContent {
     heading: string;
     paragraphs?: string[];
     points?: string[];
+    /** Optional link for each point, in the same order. */
+    pointLinks?: string[];
   }[];
   faqs?: { question: string; answer: string }[];
 }
@@ -76,6 +78,11 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
           'AI voice agent cost: you are planning a phone or WhatsApp voice bot and need a monthly figure for voice and automation.',
           'Cold email stack cost: you are planning outbound and need the sending tool plus mailboxes and domains.',
         ],
+        pointLinks: [
+          '/calculators/n8n-vs-make-pricing',
+          '/calculators/ai-voice-agent-cost',
+          '/calculators/cold-email-stack-cost',
+        ],
       },
       {
         heading: 'Why the headline price is rarely the real price',
@@ -109,6 +116,17 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
   '/templates': {
     sections: [
       {
+        heading: 'Which template should you start with?',
+        points: [
+          'Appointment reminders: use the n8n WhatsApp template if you take bookings and want to remind clients the day before.',
+          'Inbound lead scoring: use the Make.com blueprint if leads arrive from a form and someone sorts them by hand today.',
+        ],
+        pointLinks: [
+          '/templates/whatsapp-appointment-reminder-n8n',
+          '/templates/ai-lead-qualification-make-blueprint',
+        ],
+      },
+      {
         heading: 'How to use a workflow template',
         points: [
           'Download or copy the JSON from the template page.',
@@ -123,6 +141,22 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
         paragraphs: [
           'A template is a starting point. Add an error path so a failed message or API call tells someone instead of disappearing. Check how your workflow behaves if it runs twice on the same record, because retries happen.',
           'If the workflow touches customer data, confirm you have permission to message those people and that you store no more than you need.',
+        ],
+      },
+      {
+        heading: 'What each template page gives you',
+        points: [
+          'The JSON file: download it or copy it, and read every line before you import it.',
+          'The workflow map: each step in order, so you know what the file does before running it.',
+          'Setup steps: where to import the file and which accounts and keys to connect.',
+          'Required tools: the services the workflow talks to, some of which charge for use.',
+        ],
+      },
+      {
+        heading: 'What it costs to run a free template',
+        paragraphs: [
+          'The file is free. Running it is usually not. The reminder workflow needs somewhere to run n8n and pays Meta for business-initiated messages. The lead blueprint uses Make operations, OpenAI usage, and your outreach and CRM plans.',
+          'Estimate the monthly volume first, then price the automation part with the calculators before you switch a workflow on.',
         ],
       },
     ],
@@ -182,6 +216,12 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
           'Phone or WhatsApp voice bots: read the voice API guide, then price it with the voice calculator.',
           'Running a small agency: the under-$50 stack guide shows how the pieces fit together.',
           'B2B outbound: the cold outreach guide covers sending, qualification and follow-up.',
+        ],
+        pointLinks: [
+          '/best/vps-to-self-host-n8n',
+          '/best/ai-voice-apis-for-whatsapp-and-phone-bots',
+          '/best/automation-stack-for-small-agencies',
+          '/best/cold-outreach-tools-for-b2b-lead-gen',
         ],
       },
       {
@@ -476,6 +516,13 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
   '/templates/whatsapp-appointment-reminder-n8n': {
     sections: [
       {
+        heading: 'How duplicate reminders are prevented',
+        paragraphs: [
+          'After WhatsApp accepts a message, the workflow remembers that booking by its id (or phone number) and start time, so later hourly runs skip it. A rejected message is tried again on the next run, and a rescheduled booking gets a new reminder.',
+          'n8n keeps this list only while the workflow is active and running on its schedule. Manual test runs do not save it. If you import the workflow again or copy it, the list starts empty.',
+        ],
+      },
+      {
         heading: 'Check these before going live',
         points: [
           'Customers have agreed to receive WhatsApp messages from you.',
@@ -491,6 +538,24 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
           'Let customers confirm or reschedule by replying.',
           'Send a second reminder a few hours before the appointment.',
           'Alert your team when a message fails to deliver.',
+        ],
+      },
+      {
+        heading: 'What you need before you start',
+        points: [
+          'A bookings address: an HTTP endpoint that returns appointments with startTime, phone, clientName and displayTime. Set it as BOOKING_API_URL.',
+          'A Meta message template: approved under the name appointment_reminder_24h, language en_US, with two body fields for the client name and the time.',
+          'WhatsApp access: your phone number ID and access token, set as WHATSAPP_PHONE_ID and WHATSAPP_TOKEN.',
+          'n8n: self-hosted or Cloud. If it denies access to environment variables, move these values into n8n credentials or variables.',
+        ],
+      },
+      {
+        heading: 'If something does not work',
+        points: [
+          'Nothing is sent: check that startTime is a readable date and falls within the next 24 hours.',
+          'Meta rejects the request: the template name, language code and number of fields must match the approved template.',
+          'Wrong recipient format: the workflow only strips symbols and spaces, so numbers must already include the country code.',
+          'A message failed: open the last step of that run to see the response. Accepted does not mean delivered, so use WhatsApp status webhooks if you need proof of delivery.',
         ],
       },
     ],
@@ -510,6 +575,24 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
           'Store the model’s reason with each score so you can audit it.',
           'Do not send sensitive personal data to the model.',
           'Add a fallback for when the response is not valid JSON.',
+        ],
+      },
+      {
+        heading: 'What you need before you start',
+        points: [
+          'A lead form: it should post name, email, company, website and notes to the webhook.',
+          'An OpenAI API key: used by the second module to score each lead. Usage is billed by OpenAI.',
+          'An Instantly.ai campaign: the API key and campaign ID for leads scoring 70 or more.',
+          'A HubSpot private app token: for leads scoring below 70, which are saved as contacts.',
+        ],
+      },
+      {
+        heading: 'If something does not work',
+        points: [
+          'A module does not import: add an HTTP module by hand and copy its URL, headers and body from the JSON.',
+          'The AI request fails on some leads: quotes or line breaks in form text can break the request body, so clean or escape those fields first.',
+          'HubSpot returns an error: the contact may already exist. Search by email before creating it.',
+          'Scores look random: describe your ideal customer in the system prompt, which only says to score ICP fit until you do.',
         ],
       },
     ],
