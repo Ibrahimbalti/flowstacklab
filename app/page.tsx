@@ -1,17 +1,27 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Download } from 'lucide-react';
+import {
+  ArrowRight,
+  Calculator,
+  Download,
+  GitCompare,
+  RefreshCw,
+  Scale,
+  ShieldCheck,
+  Sigma,
+} from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { ExplainerVideoCard } from '@/components/ExplainerVideoCard';
-import { HeroBenchmarkSlider } from '@/components/HeroBenchmarkSlider';
+import { HeroSlider } from '@/components/HeroSlider';
 import { JsonLd } from '@/components/JsonLd';
-import { StackRecommenderWidget } from '@/components/StackRecommenderWidget';
+import { SectionHeading } from '@/components/SectionHeading';
 import { ToolLogoBadge } from '@/components/ToolLogoBadge';
-import { ToolSlider } from '@/components/ToolSlider';
+import { WorkloadTabs } from '@/components/WorkloadTabs';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
+import { TOOL_PROFILES } from '@/data/tools';
 import { getSiteUrl, SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -22,85 +32,77 @@ export const metadata: Metadata = {
   },
 };
 
+const CATEGORIES = [
+  { label: 'Workflow automation', href: '/compare/n8n-vs-make', image: '/images/hero-automation-stack.jpg' },
+  { label: 'VPS hosting', href: '/best/vps-to-self-host-n8n', image: '/images/guide-vps-hosting.jpg' },
+  { label: 'AI voice agents', href: '/calculators/ai-voice-agent-cost', image: '/images/voice-ai-stack.jpg' },
+  { label: 'Cold email & CRM', href: '/best/cold-outreach-tools-for-b2b-lead-gen', image: '/images/cold-email-stack.jpg' },
+];
+
 const CALCULATORS = [
   {
-    index: '01',
     href: '/calculators/n8n-vs-make-pricing',
-    category: 'Workflow Engines',
     title: 'n8n vs Make.com Pricing',
-    summary:
-      'Models Make.com per-module operations against n8n Cloud executions and flat-rate VPS hardware.',
-    metric: '1k–500k runs/mo',
-    image: '/images/hero-automation-stack.jpg',
-    imageAlt: 'AI workflow automation nodes and server cost comparison diagram',
+    summary: 'Compare per-run, per-operation and flat server costs at your volume.',
+    points: ['Runs and steps per run', 'Three options side by side', '1,000 to 500,000 runs'],
   },
   {
-    index: '02',
     href: '/calculators/ai-voice-agent-cost',
-    category: 'Voice AI Stacks',
     title: 'AI Voice Agent Cost',
-    summary:
-      'Combines ElevenLabs spoken minutes with webhook orchestration across n8n and Make.com.',
-    metric: '100–10k mins/mo',
-    image: '/images/voice-ai-stack.jpg',
-    imageAlt: 'AI voice agent waveform and WhatsApp phone bot pipeline diagram',
+    summary: 'Estimate voice minutes plus the automation behind your bot.',
+    points: ['Voice minutes and tasks', 'Self-hosted, n8n Cloud or Make', 'Cost per minute'],
   },
   {
-    index: '03',
     href: '/calculators/cold-email-stack-cost',
-    category: 'B2B Outbound',
     title: 'Cold Email Stack Cost',
-    summary:
-      'All-in cost per 10,000 emails across Instantly.ai vs Smartlead including domains and inboxes.',
-    metric: '5k–200k emails/mo',
-    image: '/images/cold-email-stack.jpg',
-    imageAlt: 'B2B cold email multi-inbox routing and lead qualification diagram',
+    summary: 'Add up the sending tool, mailboxes and domains.',
+    points: ['Emails per month', 'Instantly vs Smartlead', 'Cost per 10,000 emails'],
   },
 ];
 
-const CORE_STACK_TOOLS = [
+const REASONS = [
+  { icon: Sigma, title: 'Real billing units', text: 'Runs, operations, tasks and server size, not just the headline price.' },
+  { icon: Scale, title: 'Cheaper options shown', text: 'Self-hosted and free choices appear even when they pay no commission.' },
+  { icon: RefreshCw, title: 'Dated pages', text: 'Comparisons show when they were updated, so you know what to re-check.' },
+  { icon: ShieldCheck, title: 'Clear disclosure', text: 'Affiliate links are marked, and rankings cannot be bought.' },
+];
+
+const HOME_FAQS = [
   {
-    name: 'Hostinger KVM VPS',
-    slug: 'hostinger',
-    price: '$4.99/mo',
-    role: '4 GB RAM NVMe Ubuntu VPS for self-hosting n8n',
-    cta: 'View KVM',
+    question: 'Is n8n cheaper than Make.com?',
+    answer:
+      'It often is for long workflows, because n8n counts one execution per run while Make counts each module operation. For short, low-volume scenarios the difference can be small. Use the calculator with your own numbers.',
   },
   {
-    name: 'n8n',
-    slug: 'n8n',
-    price: '$20/mo',
-    role: 'Per-execution workflow & AI agent orchestration',
-    cta: 'Try n8n',
+    question: 'Are the calculators and templates free?',
+    answer: 'Yes. The calculators need no account, and the JSON templates are free to download.',
   },
   {
-    name: 'Make.com',
-    slug: 'make',
-    price: '$9/mo',
-    role: 'Visual scenarios with 1,800+ native SaaS connectors',
-    cta: 'Try Make',
+    question: 'Do I have to self-host n8n?',
+    answer:
+      'No. n8n Cloud is managed for you. Self-hosting can cost less, but you look after updates, backups and security.',
   },
   {
-    name: 'ElevenLabs',
-    slug: 'elevenlabs',
-    price: '$5/mo',
-    role: 'Sub-250ms voice synthesis for phone & WhatsApp bots',
-    cta: 'Try Voice AI',
+    question: 'How does FlowStackLab earn money?',
+    answer:
+      'Some outbound links are affiliate links. The site may earn a commission if you sign up, at no extra cost to you.',
   },
   {
-    name: 'Instantly.ai',
-    slug: 'instantly',
-    price: '$37/mo',
-    role: 'Unlimited cold email mailboxes, warmup & Unibox',
-    cta: 'Try Instantly',
+    question: 'How accurate are the prices?',
+    answer:
+      'They are estimates based on published vendor plans. Vendors change prices without notice, so confirm on the official pricing page before buying.',
   },
   {
-    name: 'GoHighLevel',
-    slug: 'gohighlevel',
-    price: '$97/mo',
-    role: 'White-label CRM, calendars & SMS for agencies',
-    cta: 'Try HighLevel',
+    question: 'Where should I start?',
+    answer:
+      'Start with the calculator that matches your next project, then read the related comparison and guide.',
   },
+];
+
+const ACTIONS = [
+  { href: '/calculators', icon: Calculator, title: 'Open the calculators', text: 'Price your stack in a few minutes' },
+  { href: '/templates', icon: Download, title: 'Download free templates', text: 'n8n and Make.com JSON files' },
+  { href: '/compare', icon: GitCompare, title: 'Compare tools', text: 'Side-by-side specs and pricing' },
 ];
 
 export default function HomePage() {
@@ -149,324 +151,301 @@ export default function HomePage() {
         },
       },
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: HOME_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
   ];
 
   return (
     <div>
       <JsonLd data={homeJsonLd} />
 
-      {/* Band 0: auto-rotating slider of every website we cover */}
-      <div className="bg-[#FFFDF9]">
-        <ToolSlider />
-      </div>
+      <HeroSlider />
 
-      {/* Band 1: Zapier-Style Hero (bgNeutral100 #FFFDF9) */}
-      <section className="bg-[#FFFDF9] pt-12 pb-20 lg:pt-[72px] lg:pb-28">
+      {/* Categories */}
+      <section className="bg-white py-16 lg:py-20">
         <div className="container-xl">
-          <p className="font-mono text-[12px] font-normal uppercase leading-[18px] tracking-[0.06em] text-[#6F6663]">
-            INDEX VERIFIED 2026-12-02 &middot; RANKINGS CANNOT BE BOUGHT &middot; 15 LIVE BENCHMARKS
-          </p>
-
-          <h1 className="mt-5 text-[44px] font-medium leading-[1.03] tracking-[-0.04em] text-[#201515] sm:text-[64px] lg:text-[84px] xl:text-[96px]">
-            n8n vs Make.com pricing
-            <br />
-            for AI workflow stacks.
-            <span className="block text-[#FF4F00]">Benchmark on FlowStackLab.</span>
-          </h1>
-
-          {/* Signature 1px dark horizontal rule */}
-          <hr className="mt-10 border-t border-[#201515]" />
-
-          {/* Split Subheading + Dual 48px CTAs */}
-          <div className="mt-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
-            <p className="max-w-[600px] text-[18px] font-normal leading-[28px] text-[#36302E]">
-              Model real monthly costs across n8n Cloud, self-hosted Hostinger VPS, Make.com,
-              ElevenLabs voice bots, and B2B cold email stacks—plus download production JSON
-              blueprints you can import in minutes.
-            </p>
-
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <SectionHeading pill="Browse" title="Explore by category" text="Pick the part of your stack you are working on." />
+          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {CATEGORIES.map((category) => (
               <Link
-                href="/calculators/n8n-vs-make-pricing"
-                className="inline-flex h-12 items-center justify-center rounded-[4px] bg-[#FF4F00] px-6 text-[15px] font-medium text-white transition-colors hover:bg-[#E04500]"
+                key={category.label}
+                href={category.href}
+                className="group relative block aspect-[4/3] overflow-hidden rounded-[14px] bg-[#201515]"
               >
-                Open pricing calculator
-              </Link>
-              <Link
-                href="/templates/whatsapp-appointment-reminder-n8n"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-[4px] border border-[#201515] bg-transparent px-6 text-[15px] font-medium text-[#201515] transition-colors hover:bg-[#F7F5F2]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Free JSON blueprints</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Warm Peach-Orange Framed Interactive Stack Matcher + Live Benchmark Slider */}
-          <div className="mt-14 space-y-6 rounded-[16px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-4 sm:p-8 lg:p-10">
-            <StackRecommenderWidget />
-
-            <HeroBenchmarkSlider />
-
-            <div className="flex flex-wrap items-center justify-between gap-4 px-1">
-              <Link
-                href="/calculators/n8n-vs-make-pricing"
-                className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#201515] hover:text-[#E04500]"
-              >
-                <span>Open the full calculator with all pricing tiers</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                  aria-hidden="true"
+                <Image
+                  src={category.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 300px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Band 2: Interactive Cost Calculators (bgNeutral200 #F7F5F2) */}
-      <section className="border-y border-[#E4DFD9] bg-[#F7F5F2] py-20 lg:py-28">
-        <div className="container-xl">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-              INTERACTIVE COST MODELS
-            </p>
-            <h2 className="mt-3 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-[#201515] sm:text-[44px]">
-              Calculate your real monthly bill.{' '}
-              <span className="text-[#FF4F00]">Before you subscribe.</span>
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {CALCULATORS.map((calc) => (
-              <Link
-                key={calc.href}
-                href={calc.href}
-                className="group flex flex-col justify-between overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-[#FFFDF9] transition-colors hover:border-[#201515]"
-              >
-                <div>
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E4DFD9] bg-[#FFFDF9]">
-                    <Image
-                      src={calc.image}
-                      alt={calc.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="p-6 pb-0">
-                    <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                      <span>{calc.index}</span>
-                      <span>{calc.category}</span>
-                    </div>
-                    <h3 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#FF4F00]">
-                      {calc.title}
-                    </h3>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#36302E]">
-                      {calc.summary}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mx-6 mt-6 mb-6 flex items-center justify-between border-t border-[#E4DFD9] pt-4 text-[13px]">
-                  <span className="font-mono text-[#6F6663]">{calc.metric}</span>
-                  <span className="inline-flex items-center gap-1 font-medium text-[#FF4F00]">
-                    <span>Open calculator</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#201515]/90 via-[#201515]/20 to-transparent" />
+                <span className="absolute bottom-3 left-4 right-4 text-[16px] font-semibold text-white">
+                  {category.label}
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Band 2.5: NotebookLM Video Overview Briefing */}
+      {/* Every website we compare */}
+      <section className="border-t border-[#E4DFD9] bg-[#F7F5F2] py-16 lg:py-20">
+        <div className="container-xl">
+          <SectionHeading pill="10 tools" title="Tools we compare" text="Starting prices and what each one is good at." />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {TOOL_PROFILES.map((tool) => (
+              <article
+                key={tool.slug}
+                className="flex flex-col rounded-[14px] border border-[#E4DFD9] bg-white p-5 transition-shadow hover:shadow-lg"
+              >
+                <div className="flex items-center gap-3">
+                  <ToolLogoBadge slug={tool.slug} size="lg" />
+                  <div className="min-w-0">
+                    <h3 className="truncate text-[16px] font-semibold text-[#201515]">{tool.name}</h3>
+                    <p className="text-[12px] text-[#6F6663]">{tool.category}</p>
+                  </div>
+                </div>
+                <p className="mt-4 text-[13px] leading-relaxed text-[#36302E]">{tool.tagline}</p>
+                <div className="mt-auto pt-4">
+                  <p className="font-mono text-[20px] font-semibold text-[#FF4F00]">{tool.price}</p>
+                  <p className="mb-3 text-[11px] text-[#6F6663]">{tool.priceNote}</p>
+                  <AffiliateButton
+                    toolSlug={tool.slug}
+                    label="Visit site"
+                    sourcePage="/"
+                    placement={`home_tool_card_${tool.slug}`}
+                    size="sm"
+                    fullWidth
+                  />
+                  {tool.compareHref ? (
+                    <Link
+                      href={tool.compareHref}
+                      className="mt-2 block text-center text-[12px] font-medium text-[#201515] hover:text-[#FF4F00]"
+                    >
+                      Compare
+                    </Link>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Calculators */}
+      <section className="bg-gradient-to-br from-[#FFEDE2] via-[#FFF6F0] to-[#FFDCC8] py-16 lg:py-20">
+        <div className="container-xl">
+          <SectionHeading pill="Free calculators" title="Know your bill before you subscribe" />
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {CALCULATORS.map((calc, index) => (
+              <article
+                key={calc.href}
+                className={`relative flex flex-col rounded-[16px] border bg-white p-6 ${
+                  index === 0 ? 'border-[#FF4F00] shadow-lg' : 'border-[#E4DFD9]'
+                }`}
+              >
+                {index === 0 ? (
+                  <span className="absolute -top-3 left-6 rounded-full bg-[#FF4F00] px-3 py-1 text-[11px] font-semibold text-white">
+                    Start here
+                  </span>
+                ) : null}
+                <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-[#201515]">{calc.title}</h3>
+                <p className="mt-2 text-[14px] text-[#36302E]">{calc.summary}</p>
+                <ul className="mt-5 space-y-2 text-[14px] text-[#36302E]">
+                  {calc.points.map((point) => (
+                    <li key={point} className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#FF4F00]" aria-hidden="true" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={calc.href}
+                  className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-[6px] bg-[#201515] text-[14px] font-semibold text-white transition-colors hover:bg-[#FF4F00]"
+                >
+                  Open calculator
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive try-it */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="container-xl">
+          <SectionHeading pill="Try it now" title="Test your own workload" text="Drag the sliders to compare costs, or describe what you are building." />
+          <WorkloadTabs />
+        </div>
+      </section>
+
+      {/* Why us */}
+      <section className="bg-[#201515] py-16 lg:py-20">
+        <div className="container-xl">
+          <SectionHeading dark pill="How we work" title="Why use FlowStackLab?" />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {REASONS.map((reason) => (
+              <div key={reason.title} className="rounded-[14px] border border-white/10 bg-white/5 p-6">
+                <reason.icon className="h-7 w-7 text-[#FF4F00]" aria-hidden="true" />
+                <h3 className="mt-4 text-[17px] font-semibold text-white">{reason.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-white/70">{reason.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ExplainerVideoCard />
 
-      {/* Band 3: Head-to-Head Comparisons (bgNeutral100 #FFFDF9) */}
-      <section className="bg-[#FFFDF9] py-20 lg:py-28">
+      {/* Comparisons */}
+      <section className="bg-white py-16 lg:py-20">
         <div className="container-xl">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-              HEAD-TO-HEAD BENCHMARKS
-            </p>
-            <h2 className="mt-3 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-[#201515] sm:text-[44px]">
-              Side-by-side specs across automation, VPS &amp; outbound.
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-x-10 divide-y divide-[#E4DFD9] border-y border-[#E4DFD9] md:grid-cols-2">
+          <SectionHeading pill="Head to head" title="Popular comparisons" />
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {comparisons.map((item) => (
-              <article key={item.slug} className="group py-7">
-                <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                  <span className="inline-flex items-center gap-2">
-                    <ToolLogoBadge slug={item.toolA.slug} size="sm" />
-                    <span className="text-[#C7BEB7]">vs</span>
-                    <ToolLogoBadge slug={item.toolB.slug} size="sm" />
-                    <span className="ml-1">{item.eyebrow}</span>
-                  </span>
-                  <span>{item.updatedAt}</span>
-                </div>
-                <h3 className="mt-2.5 text-[19px] font-semibold tracking-[-0.015em] text-[#201515]">
-                  <Link
-                    href={`/compare/${item.slug}`}
-                    className="transition-colors hover:text-[#FF4F00]"
-                  >
-                    {item.toolA.name} vs {item.toolB.name}
-                  </Link>
+              <Link
+                key={item.slug}
+                href={`/compare/${item.slug}`}
+                className="group flex flex-col rounded-[14px] border border-[#E4DFD9] bg-[#FFFDF9] p-6 transition-all hover:-translate-y-1 hover:shadow-lg"
+              >
+                <span className="flex items-center gap-2">
+                  <ToolLogoBadge slug={item.toolA.slug} size="md" />
+                  <span className="text-[12px] text-[#6F6663]">vs</span>
+                  <ToolLogoBadge slug={item.toolB.slug} size="md" />
+                </span>
+                <h3 className="mt-4 text-[18px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
+                  {item.toolA.name} vs {item.toolB.name}
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#36302E]">{item.summary}</p>
-                <div className="mt-4">
-                  <Link
-                    href={`/compare/${item.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#FF4F00] hover:text-[#E04500]"
-                  >
-                    <span>Read benchmark &amp; spec table</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </article>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#36302E]">{item.summary}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold text-[#FF4F00]">
+                  Read comparison
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Band 4: Template Wall — Free JSON Blueprints (bgNeutral200 #F7F5F2) */}
-      <section className="border-y border-[#E4DFD9] bg-[#F7F5F2] py-20 lg:py-28">
+      {/* Guides */}
+      <section className="border-t border-[#E4DFD9] bg-[#F7F5F2] py-16 lg:py-20">
         <div className="container-xl">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-                FREE WORKFLOW TEMPLATES
-              </p>
-              <h2 className="mt-3 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-[#201515] sm:text-[44px]">
-                Import-ready JSON blueprints.{' '}
-                <span className="text-[#FF4F00]">Zero lock-in.</span>
-              </h2>
-            </div>
-            <span className="font-mono text-[12px] text-[#6F6663]">02 templates ready</span>
+          <SectionHeading pill="Ranked guides" title="Find the best tool for the job" />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {guides.map((guide, index) => (
+              <Link
+                key={guide.slug}
+                href={`/best/${guide.slug}`}
+                className="group flex flex-col overflow-hidden rounded-[14px] border border-[#E4DFD9] bg-white transition-shadow hover:shadow-lg"
+              >
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={CATEGORIES[[1, 2, 0, 3][index % 4]].image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 300px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6F6663]">
+                    {guide.eyebrow}
+                  </p>
+                  <h3 className="mt-2 text-[16px] font-semibold leading-snug text-[#201515] group-hover:text-[#FF4F00]">
+                    {guide.title}
+                  </h3>
+                </div>
+              </Link>
+            ))}
           </div>
+        </div>
+      </section>
 
+      {/* Templates */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="container-xl">
+          <SectionHeading pill="Free downloads" title="Workflow templates" text="Import the JSON, add your credentials and test." />
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {templates.map((tpl) => (
-              <article
+              <Link
                 key={tpl.slug}
-                className="flex flex-col justify-between rounded-[4px] border border-[#E4DFD9] bg-[#FFFDF9] p-7 transition-colors hover:border-[#201515]"
+                href={`/templates/${tpl.slug}`}
+                className="group rounded-[14px] border border-[#E4DFD9] bg-[#FFFDF9] p-6 transition-shadow hover:shadow-lg"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                    <span className="text-[#201515]">{tpl.platform}</span>
-                    <span>~{tpl.estimatedSetupMinutes} min setup</span>
-                  </div>
-                  <h3 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-[#201515]">
-                    <Link href={`/templates/${tpl.slug}`} className="hover:text-[#FF4F00]">
-                      {tpl.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#36302E]">
-                    {tpl.summary}
-                  </p>
-                </div>
-
-                <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#E4DFD9] pt-4">
-                  <code className="truncate font-mono text-[12px] text-[#6F6663]">
-                    {tpl.fileName}
-                  </code>
-                  <Link
-                    href={`/templates/${tpl.slug}`}
-                    className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-[#FF4F00] hover:text-[#E04500]"
-                  >
-                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Download JSON</span>
-                  </Link>
-                </div>
-              </article>
+                <p className="text-[12px] text-[#6F6663]">
+                  {tpl.platform} &middot; about {tpl.estimatedSetupMinutes} min setup
+                </p>
+                <h3 className="mt-2 text-[18px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
+                  {tpl.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#36302E]">{tpl.summary}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#FF4F00]">
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  Get the template
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Band 5: Ranked Stack Guides & Core Tool Index (bgNeutral100 #FFFDF9) */}
-      <section className="bg-[#FFFDF9] py-20 lg:py-28">
+      {/* FAQ */}
+      <section className="border-t border-[#E4DFD9] bg-[#F7F5F2] py-16 lg:py-20">
         <div className="container-xl">
-          <div className="grid gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-                RANKED STACK GUIDES
-              </p>
-              <h2 className="mt-3 text-[30px] font-medium leading-[1.1] tracking-[-0.03em] text-[#201515] sm:text-[36px]">
-                Best-for infrastructure &amp; agency blueprints
-              </h2>
+          <SectionHeading pill="FAQ" title="Common questions" />
+          <div className="mt-10 grid items-start gap-x-8 lg:grid-cols-2">
+            {HOME_FAQS.map((faq) => (
+              <details key={faq.question} className="group border-b border-[#E4DFD9] py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-[#201515]">
+                  {faq.question}
+                  <span className="text-[22px] leading-none text-[#FF4F00] group-open:rotate-45" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-[14px] leading-relaxed text-[#36302E]">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <div className="mt-7 divide-y divide-[#E4DFD9] border-y border-[#E4DFD9]">
-                {guides.map((guide) => (
-                  <article key={guide.slug} className="py-6">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
-                      {guide.eyebrow}
-                    </p>
-                    <h3 className="mt-2 text-[18px] font-semibold tracking-[-0.015em] text-[#201515]">
-                      <Link
-                        href={`/best/${guide.slug}`}
-                        className="transition-colors hover:text-[#FF4F00]"
-                      >
-                        {guide.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-1.5 text-[14px] leading-relaxed text-[#36302E]">
-                      {guide.quickVerdict}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-                CORE STACK DIRECTORY
-              </p>
-              <h2 className="mt-3 text-[30px] font-medium leading-[1.1] tracking-[-0.03em] text-[#201515] sm:text-[36px]">
-                Top benchmarked tools
-              </h2>
-
-              <div className="mt-7 divide-y divide-[#E4DFD9] overflow-hidden rounded-[4px] border border-[#E4DFD9] bg-white">
-                {CORE_STACK_TOOLS.map((tool) => (
-                  <div
-                    key={tool.slug}
-                    className="flex items-center justify-between gap-4 px-4 py-4"
-                  >
-                    <div className="flex min-w-0 items-start gap-3">
-                      <ToolLogoBadge slug={tool.slug} size="md" />
-                      <div className="min-w-0">
-                        <div className="flex items-baseline gap-2">
-                          <h3 className="text-[15px] font-semibold text-[#201515]">{tool.name}</h3>
-                          <span className="font-mono text-[12px] text-[#6F6663] tabular-nums">
-                            {tool.price}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-[13px] text-[#36302E]">{tool.role}</p>
-                      </div>
-                    </div>
-                    <div className="shrink-0">
-                      <AffiliateButton
-                        toolSlug={tool.slug}
-                        label={tool.cta}
-                        sourcePage="/"
-                        placement={`home_stack_${tool.slug}`}
-                        variant="secondary"
-                        size="sm"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* Closing call to action; -mb-24 closes the gap above the footer */}
+      <section className="-mb-24 bg-[#201515] py-16">
+        <div className="container-xl grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <h2 className="text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-[44px]">
+              Build your automation stack <span className="text-[#FF4F00]">without overpaying.</span>
+            </h2>
+            <p className="mt-4 max-w-md text-[16px] text-white/75">
+              Calculate, compare and download. All free, no signup.
+            </p>
+          </div>
+          <div className="space-y-3">
+            {ACTIONS.map((action, index) => (
+              <Link
+                key={action.href}
+                href={action.href}
+                className={`group flex items-center gap-4 rounded-[12px] p-4 text-white transition-colors ${
+                  index === 0 ? 'bg-[#FF4F00] hover:bg-[#E04500]' : 'border border-white/15 bg-white/5 hover:bg-white/10'
+                }`}
+              >
+                <action.icon className="h-6 w-6 shrink-0" aria-hidden="true" />
+                <span className="flex-1">
+                  <span className="block text-[15px] font-semibold">{action.title}</span>
+                  <span className="block text-[13px] text-white/80">{action.text}</span>
+                </span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

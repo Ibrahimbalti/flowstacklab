@@ -13,6 +13,57 @@ export interface PageContent {
 }
 
 export const PAGE_CONTENT: Record<string, PageContent> = {
+  '/about': {
+    sections: [
+      {
+        heading: 'What you will find on FlowStackLab',
+        points: [
+          'Three cost calculators: n8n vs Make pricing, AI voice agent cost and cold email stack cost.',
+          'Head-to-head comparisons across workflow automation, VPS hosting, cold email and agency CRM.',
+          'Guides that rank options by what each one is best for.',
+          'Free n8n and Make.com workflow templates you can download as JSON.',
+        ],
+      },
+      {
+        heading: 'Who this site is for',
+        paragraphs: [
+          'It is written for people who pay the automation bill or have to explain it: agency owners, freelancers, founders and small operations teams. If you are choosing between a managed service and running your own server, or pricing a project for a client, the calculators give you a starting figure to work from.',
+        ],
+      },
+      {
+        heading: 'Where the numbers come from',
+        paragraphs: [
+          'Calculators and tables are built on published vendor plans and on how each vendor counts usage: runs, operations, tasks, voice minutes, emails or server size. Where a figure rests on an assumption, such as mailbox price or sends per mailbox per day, the assumption is what drives the result, so change the inputs to match your case.',
+          'Vendors change prices and limits without notice. Estimates leave out taxes, currency conversion and some usage fees. Check the official pricing page before you buy, and treat this site as a way to narrow the choice, not as a quote.',
+        ],
+      },
+      {
+        heading: 'What we will not do',
+        points: [
+          'Sell rankings or verdicts to vendors.',
+          'Hide a cheaper option because it pays no commission.',
+          'Sell software, take payments or act as a vendor’s support desk.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How does FlowStackLab make money?',
+        answer:
+          'Some outbound links are affiliate links. If you sign up through one, the site may earn a commission at no extra cost to you. The affiliate disclosure page explains this.',
+      },
+      {
+        question: 'Is FlowStackLab connected to n8n, Make or the other vendors?',
+        answer:
+          'No. It is an independent site. Product names and trademarks belong to their owners.',
+      },
+      {
+        question: 'I found a wrong price. What should I do?',
+        answer:
+          'Please report it through the GitHub profile linked on this page, with the vendor’s current pricing page so it can be checked.',
+      },
+    ],
+  },
   '/calculators': {
     sections: [
       {

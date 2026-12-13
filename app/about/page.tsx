@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
+import { PageContentSections } from '@/components/PageContentSections';
 import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -140,6 +141,8 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+
+      <PageContentSections route="/about" />
     </article>
   );
 }
