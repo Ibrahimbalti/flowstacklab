@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageContentSections } from '@/components/PageContentSections';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CompareHubClient, type CompareHubCard } from '@/components/CompareHubClient';
@@ -77,6 +78,8 @@ export default function CompareHubPage() {
       <div className="mt-10">
         <CompareHubClient cards={cards} />
       </div>
+
+      <PageContentSections route="/compare" />
     </div>
   );
 }

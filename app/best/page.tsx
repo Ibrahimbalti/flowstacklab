@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageContentSections } from '@/components/PageContentSections';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -217,6 +218,8 @@ export default function BestGuidesHubPage() {
           ))}
         </div>
       </section>
+
+      <PageContentSections route="/best" />
     </div>
   );
 }

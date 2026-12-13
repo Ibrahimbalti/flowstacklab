@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageContentSections } from '@/components/PageContentSections';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -339,6 +340,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
         ]}
       />
 
+      <PageContentSections route={sourcePage} />
       <RelatedClusterLinks links={clusterLinks} />
     </article>
   );

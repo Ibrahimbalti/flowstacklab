@@ -5,6 +5,8 @@
 Author: Muhammad Ibrahim (https://flowstacklab.cloud/about)
 Full Knowledge File: https://flowstacklab.cloud/llms-full.txt
 Open CSV Benchmark Dataset: https://flowstacklab.cloud/datasets/flowstacklab-benchmarks-2026.csv
+Calculators Hub: https://flowstacklab.cloud/calculators
+Templates Hub: https://flowstacklab.cloud/templates
 Comparisons Hub: https://flowstacklab.cloud/compare
 Ranked Stack Guides Hub: https://flowstacklab.cloud/best
 Sitemap: https://flowstacklab.cloud/sitemap.xml

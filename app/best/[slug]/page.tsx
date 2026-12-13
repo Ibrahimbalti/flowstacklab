@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageContentSections } from '@/components/PageContentSections';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Check, Minus } from 'lucide-react';
@@ -391,6 +392,7 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
         mentionedTools={guide.picks.map((p) => ({ name: p.name, slug: p.toolSlug }))}
       />
 
+      <PageContentSections route={sourcePage} />
       <RelatedClusterLinks links={clusterLinks} />
     </article>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageContentSections } from '@/components/PageContentSections';
 import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
@@ -244,6 +245,7 @@ export default async function WorkflowTemplatePage({ params }: TemplatePageProps
         mentionedTools={template.requiredTools.map((t) => ({ name: t.name, slug: t.toolSlug }))}
       />
 
+      <PageContentSections route={sourcePage} />
       <RelatedClusterLinks links={clusterLinks} />
     </article>
   );

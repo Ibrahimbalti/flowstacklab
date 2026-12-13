@@ -422,14 +422,14 @@ volumes:
       'Register 3–5 secondary domains closely matching your brand (never send cold email from your root domain).',
       'Configure SPF, DKIM, DMARC, and custom tracking domains for every sending domain.',
       'Connect 2–3 inboxes per domain to Instantly.ai and run automated warmup for 14 full days before launching.',
-      'Cap cold volume at 30–35 emails per inbox per business day and verify every email address before upload.',
+      'Cap cold volume at about 30 emails per inbox per business day and verify every email address before upload.',
       'Wire an "Interested Reply" webhook to Make.com or n8n to alert Slack and create a CRM deal automatically.',
     ],
     faqs: [
       {
         question: 'How long should I warm up new cold email domains?',
         answer:
-          'Plan on a minimum of 14 days of automated warmup in Instantly or Smartlead before sending live prospect sequences, ramping slowly from 10/day to 30–35/day per inbox.',
+          'Plan on a minimum of 14 days of automated warmup in Instantly or Smartlead before sending live prospect sequences, ramping slowly from 10/day to about 30/day per inbox.',
       },
       {
         question: 'Can I personalize cold emails automatically with AI?',

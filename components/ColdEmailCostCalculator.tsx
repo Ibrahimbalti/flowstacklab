@@ -31,10 +31,13 @@ function estimateSmartleadPlan(emailsPerMonth: number): { cost: number; tier: st
   return { cost: 174, tier: 'Custom / Agency (150k+ + client seats)' };
 }
 
+// About 30 emails per inbox per business day, over 22 business days.
+const SENDS_PER_INBOX_MONTH = 30 * 22;
+
 const PRESETS = [
-  { label: 'Founder (10k)', emails: 10_000, inboxes: 6 },
-  { label: 'Growth (50k)', emails: 50_000, inboxes: 20 },
-  { label: 'Agency (150k)', emails: 150_000, inboxes: 45 },
+  { label: 'Founder (10k)', emails: 10_000, inboxes: 16 },
+  { label: 'Growth (50k)', emails: 50_000, inboxes: 76 },
+  { label: 'Agency (150k)', emails: 150_000, inboxes: 228 },
 ];
 
 export function ColdEmailCostCalculator({
@@ -43,7 +46,7 @@ export function ColdEmailCostCalculator({
   sourcePage?: string;
 }) {
   const [monthlyEmails, setMonthlyEmails] = useState<number>(50_000);
-  const [inboxes, setInboxes] = useState<number>(20);
+  const [inboxes, setInboxes] = useState<number>(76);
 
   const domainsNeeded = Math.max(1, Math.ceil(inboxes / 3));
   const inboxInfraCost = Math.round(inboxes * 3.5 + domainsNeeded * 1);
@@ -101,7 +104,7 @@ export function ColdEmailCostCalculator({
   );
   const winner = sorted[0];
   const maxCost = Math.max(sorted[sorted.length - 1].totalMonthlyCost, 1);
-  const recommendedInboxes = Math.max(3, Math.ceil(monthlyEmails / 900));
+  const recommendedInboxes = Math.max(3, Math.ceil(monthlyEmails / SENDS_PER_INBOX_MONTH));
   const dailyPerInbox = Math.round(monthlyEmails / Math.max(1, inboxes) / 22);
 
   return (
@@ -190,7 +193,7 @@ export function ColdEmailCostCalculator({
                   id="sending-inboxes"
                   type="range"
                   min={3}
-                  max={60}
+                  max={310}
                   step={1}
                   value={inboxes}
                   onChange={(e) => setInboxes(Number(e.target.value))}
@@ -199,16 +202,16 @@ export function ColdEmailCostCalculator({
                 <div className="mt-2 flex justify-between font-mono text-[10px] text-[#6F6663]">
                   <span>3</span>
                   <span>Safe target: ~{recommendedInboxes}</span>
-                  <span>60</span>
+                  <span>310</span>
                 </div>
               </div>
 
               <div className="border-t border-[#E4DFD9] pt-4 font-mono text-[12px] text-[#36302E] tabular-nums">
                 Load per inbox:{' '}
-                <strong className={dailyPerInbox > 45 ? 'text-[#FF4F00]' : 'text-[#201515]'}>
+                <strong className={dailyPerInbox > 30 ? 'text-[#FF4F00]' : 'text-[#201515]'}>
                   ~{dailyPerInbox} emails/business day
                 </strong>{' '}
-                (recommended cap: 30–40)
+                (recommended: about 30)
               </div>
             </div>
 

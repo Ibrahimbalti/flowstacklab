@@ -18,36 +18,36 @@ export const TEMPLATE_SHORT_TITLES: Record<string, string> = {
  */
 export const ROUTE_LAST_MODIFIED: Record<string, string> = {
   '/': '2026-12-02T18:30:00Z',
-  '/compare': '2026-12-02T20:15:00Z',
-  '/best': '2026-12-02T20:45:00Z',
-  '/calculators': '2026-12-02T19:30:00Z',
-  '/templates': '2026-12-02T19:45:00Z',
+  '/compare': '2026-12-14T09:00:00Z',
+  '/best': '2026-12-14T09:00:00Z',
+  '/calculators': '2026-12-14T09:00:00Z',
+  '/templates': '2026-12-14T09:00:00Z',
   '/about': '2026-12-02T18:00:00Z',
   '/affiliate-disclosure': '2026-11-18T10:00:00Z',
   '/privacy-policy': '2026-11-18T10:15:00Z',
 
   // Calculators (Pillar tools)
-  '/calculators/n8n-vs-make-pricing': '2026-12-01T14:20:00Z',
-  '/calculators/ai-voice-agent-cost': '2026-11-29T16:45:00Z',
-  '/calculators/cold-email-stack-cost': '2026-11-28T11:30:00Z',
+  '/calculators/n8n-vs-make-pricing': '2026-12-14T09:00:00Z',
+  '/calculators/ai-voice-agent-cost': '2026-12-14T09:00:00Z',
+  '/calculators/cold-email-stack-cost': '2026-12-14T09:00:00Z',
 
   // Comparisons
-  '/compare/n8n-vs-make': '2026-12-01T09:10:00Z',
-  '/compare/n8n-cloud-vs-self-hosted-vps': '2026-11-30T15:00:00Z',
-  '/compare/make-vs-zapier-for-agencies': '2026-11-27T13:40:00Z',
-  '/compare/instantly-vs-smartlead': '2026-11-26T17:20:00Z',
-  '/compare/hostinger-vps-vs-digitalocean-for-n8n': '2026-11-25T12:15:00Z',
-  '/compare/gohighlevel-vs-hubspot-for-agencies': '2026-11-24T14:50:00Z',
+  '/compare/n8n-vs-make': '2026-12-14T09:00:00Z',
+  '/compare/n8n-cloud-vs-self-hosted-vps': '2026-12-14T09:00:00Z',
+  '/compare/make-vs-zapier-for-agencies': '2026-12-14T09:00:00Z',
+  '/compare/instantly-vs-smartlead': '2026-12-14T09:00:00Z',
+  '/compare/hostinger-vps-vs-digitalocean-for-n8n': '2026-12-14T09:00:00Z',
+  '/compare/gohighlevel-vs-hubspot-for-agencies': '2026-12-14T09:00:00Z',
 
   // Guides
-  '/best/vps-to-self-host-n8n': '2026-11-30T10:00:00Z',
-  '/best/ai-voice-apis-for-whatsapp-and-phone-bots': '2026-11-29T09:30:00Z',
-  '/best/automation-stack-for-small-agencies': '2026-11-23T16:00:00Z',
-  '/best/cold-outreach-tools-for-b2b-lead-gen': '2026-11-22T11:45:00Z',
+  '/best/vps-to-self-host-n8n': '2026-12-14T09:00:00Z',
+  '/best/ai-voice-apis-for-whatsapp-and-phone-bots': '2026-12-14T09:00:00Z',
+  '/best/automation-stack-for-small-agencies': '2026-12-14T09:00:00Z',
+  '/best/cold-outreach-tools-for-b2b-lead-gen': '2026-12-14T09:00:00Z',
 
   // Templates
-  '/templates/whatsapp-appointment-reminder-n8n': '2026-11-21T15:30:00Z',
-  '/templates/ai-lead-qualification-make-blueprint': '2026-11-20T13:10:00Z',
+  '/templates/whatsapp-appointment-reminder-n8n': '2026-12-14T09:00:00Z',
+  '/templates/ai-lead-qualification-make-blueprint': '2026-12-14T09:00:00Z',
 };
 
 const ALL_CLUSTER_ITEMS: Record<string, ClusterLinkItem> = {

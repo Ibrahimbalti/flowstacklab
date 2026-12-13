@@ -41,7 +41,7 @@ Precomputed monthly stack table:
 Source page: https://flowstacklab.cloud/calculators/cold-email-stack-cost
 
 Pricing methodology:
-- Safe cold deliverability cap: 30-40 emails per sending inbox per business day (~700-900/mo).
+- Safe cold deliverability cap: about 30 emails per sending inbox per business day (~660/mo).
 - Secondary domain ratio: 2-3 mailboxes per lookalike domain (~$3.50/mailbox/mo + ~$1/mo amortized per domain).
 - Instantly.ai: Growth $37/mo (5k), Hypergrowth $97/mo (100k), Light Speed $358/mo (500k).
 - Smartlead: Basic $39/mo (6k), Pro $94/mo (150k), Agency/Custom $174/mo (150k+).
@@ -49,9 +49,9 @@ Pricing methodology:
 Precomputed monthly stack table:
 | Scenario | Emails/Mo | Inboxes | Domains | Instantly.ai All-In | Smartlead All-In | Lowest Cost per 10k |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Founder Outbound | 10,000 | 6 | 2 | $120/mo | $117/mo | $117.00 / 10k |
-| B2B Growth Team | 50,000 | 20 | 7 | $174/mo | $171/mo | $34.20 / 10k |
-| Lead-Gen Agency | 150,000 | 45 | 15 | $531/mo | $267/mo | $17.80 / 10k |
+| Founder Outbound | 10,000 | 16 | 6 | $159/mo | $156/mo | $156.00 / 10k |
+| B2B Growth Team | 50,000 | 76 | 26 | $389/mo | $386/mo | $77.20 / 10k |
+| Lead-Gen Agency | 150,000 | 228 | 76 | $1,232/mo | $968/mo | $64.53 / 10k |
 
 ## 4. Core Editorial Verdicts
 - n8n vs Make.com (https://flowstacklab.cloud/compare/n8n-vs-make): Choose n8n for workflows averaging 6+ steps, array loops, AI agents, or 10k+ monthly runs; choose Make.com for non-technical ops teams needing 1,800+ turnkey connectors under 20k-40k ops/mo.
