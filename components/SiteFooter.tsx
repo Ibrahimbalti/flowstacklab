@@ -32,7 +32,11 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-[13px] font-semibold text-[#201515]">Calculators</h2>
+            <h2 className="text-[13px] font-semibold text-[#201515]">
+              <Link href="/calculators" className="transition-colors hover:text-[#FF4F00]">
+                Calculators
+              </Link>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-[13px] text-[#36302E]">
               <li>
                 <Link
@@ -78,7 +82,12 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-[13px] font-semibold text-[#201515]">Guides &amp; Templates</h2>
+            <h2 className="text-[13px] font-semibold text-[#201515]">
+              Guides &amp;{' '}
+              <Link href="/templates" className="transition-colors hover:text-[#FF4F00]">
+                Templates
+              </Link>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-[13px] text-[#36302E]">
               {guides.map((guide) => (
                 <li key={guide.slug}>

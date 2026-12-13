@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { ExplainerVideoCard } from '@/components/ExplainerVideoCard';
+import { HeroBenchmarkSlider } from '@/components/HeroBenchmarkSlider';
 import { JsonLd } from '@/components/JsonLd';
 import { StackRecommenderWidget } from '@/components/StackRecommenderWidget';
 import { ToolLogoBadge } from '@/components/ToolLogoBadge';
+import { ToolSlider } from '@/components/ToolSlider';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
@@ -53,30 +55,6 @@ const CALCULATORS = [
     metric: '5k–200k emails/mo',
     image: '/images/cold-email-stack.jpg',
     imageAlt: 'B2B cold email multi-inbox routing and lead qualification diagram',
-  },
-];
-
-const HERO_BENCHMARK_BARS = [
-  {
-    label: 'Self-Hosted n8n (Hostinger KVM 1)',
-    detail: '4 GB RAM NVMe · Unlimited steps & webhooks',
-    cost: '$4.99',
-    widthPct: 5,
-    winner: true,
-  },
-  {
-    label: 'n8n Cloud (Pro 50k)',
-    detail: '25,000 executions · Fully managed workspaces',
-    cost: '$145',
-    widthPct: 66,
-    winner: false,
-  },
-  {
-    label: 'Make.com (Teams 300k)',
-    detail: '250,000 module operations (25k × 10 steps)',
-    cost: '$219',
-    widthPct: 100,
-    winner: false,
   },
 ];
 
@@ -177,6 +155,11 @@ export default function HomePage() {
     <div>
       <JsonLd data={homeJsonLd} />
 
+      {/* Band 0: auto-rotating slider of every website we cover */}
+      <div className="bg-[#FFFDF9]">
+        <ToolSlider />
+      </div>
+
       {/* Band 1: Zapier-Style Hero (bgNeutral100 #FFFDF9) */}
       <section className="bg-[#FFFDF9] pt-12 pb-20 lg:pt-[72px] lg:pb-28">
         <div className="container-xl">
@@ -219,80 +202,23 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Warm Peach-Orange Framed Interactive Stack Matcher + Benchmark Stage */}
+          {/* Warm Peach-Orange Framed Interactive Stack Matcher + Live Benchmark Slider */}
           <div className="mt-14 space-y-6 rounded-[16px] bg-gradient-to-br from-[#FFD6BF] via-[#FFEDE2] to-[#FFC8A8] p-4 sm:p-8 lg:p-10">
             <StackRecommenderWidget />
 
-            <div className="rounded-[12px] border border-[#E4DFD9] bg-white p-6 shadow-xs sm:p-8">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#E4DFD9] pb-5">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
-                    Live Workload Snapshot
-                  </p>
-                  <p className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-[#201515]">
-                    25,000 monthly workflow runs &times; 10 average steps
-                  </p>
-                </div>
-                <span className="rounded-[4px] bg-[#FFF3ED] px-3 py-1 font-mono text-[12px] font-semibold text-[#FF4F00]">
-                  97.7% lower cost self-hosted
-                </span>
-              </div>
+            <HeroBenchmarkSlider />
 
-              <div className="mt-6 space-y-5">
-                {HERO_BENCHMARK_BARS.map((bar) => (
-                  <div key={bar.label}>
-                    <div className="flex items-baseline justify-between gap-3 text-[14px]">
-                      <span
-                        className={
-                          bar.winner
-                            ? 'font-semibold text-[#201515]'
-                            : 'font-normal text-[#36302E]'
-                        }
-                      >
-                        {bar.label}
-                      </span>
-                      <span
-                        className={`font-mono text-[16px] font-semibold tabular-nums ${
-                          bar.winner ? 'text-[#FF4F00]' : 'text-[#201515]'
-                        }`}
-                      >
-                        {bar.cost}
-                        <span className="text-[12px] font-normal text-[#6F6663]">/mo</span>
-                      </span>
-                    </div>
-                    <div className="mt-2 h-3 w-full overflow-hidden rounded-[2px] bg-[#F7F5F2]">
-                      <div
-                        style={{ width: `${bar.widthPct}%` }}
-                        className={`h-full rounded-[2px] ${
-                          bar.winner ? 'bg-[#FF4F00]' : 'bg-[#201515]'
-                        }`}
-                      />
-                    </div>
-                    <p className="mt-1 text-[12px] text-[#6F6663]">{bar.detail}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4DFD9] pt-5">
-                <Link
-                  href="/calculators/n8n-vs-make-pricing"
-                  className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#FF4F00] hover:text-[#E04500]"
-                >
-                  <span>Customize sliders for your exact volume</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-                <AffiliateButton
-                  toolSlug="hostinger"
-                  label="Check Hostinger KVM VPS"
-                  sourcePage="/"
-                  placement="home_hero_benchmark_hostinger"
-                  variant="secondary"
-                  size="sm"
+            <div className="flex flex-wrap items-center justify-between gap-4 px-1">
+              <Link
+                href="/calculators/n8n-vs-make-pricing"
+                className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#201515] hover:text-[#E04500]"
+              >
+                <span>Open the full calculator with all pricing tiers</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
                 />
-              </div>
+              </Link>
             </div>
           </div>
         </div>

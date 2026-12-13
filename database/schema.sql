@@ -73,7 +73,10 @@ CREATE TRIGGER trg_conversions_updated_at
   FOR EACH ROW
   EXECUTE FUNCTION set_updated_at();
 
--- Seed starter tools (replace placeholder URLs with your approved partner links)
+-- Seed starter tools. These point to each vendor's real official site so every
+-- /go/[slug] click lands on the correct destination. Swap in your approved
+-- affiliate tracking links (via the /admin/clicks editor) once accepted into
+-- each partner program — those edits are preserved across deploys (see below).
 INSERT INTO tools (
   slug,
   name,
@@ -86,19 +89,39 @@ INSERT INTO tools (
   is_active
 )
 VALUES
-  ('n8n', 'n8n Cloud', 'automation', 'partnerstack', 'https://n8n.io/?ref=replace-with-approved-link', 'ps_partner_key', '30% recurring (12 months)', 20.00, TRUE),
-  ('make', 'Make.com', 'automation', 'direct', 'https://www.make.com/en/register?pc=replace-with-approved-link', 'subid', '35% commission', 9.00, TRUE),
-  ('elevenlabs', 'ElevenLabs', 'ai-voice', 'partnerstack', 'https://elevenlabs.io/?from=replace-with-approved-link', 'ps_partner_key', 'Up to 22% recurring (12 months)', 5.00, TRUE),
-  ('hostinger', 'Hostinger VPS', 'vps', 'direct', 'https://www.hostinger.com/vps-hosting?ref=replace-with-approved-link', 'subid', '40%+ per eligible sale', 4.99, TRUE),
-  ('digitalocean', 'DigitalOcean', 'vps', 'impact', 'https://www.digitalocean.com/?refcode=replace-with-approved-link', 'subid', '10% recurring (12 months)', 6.00, TRUE),
-  ('instantly', 'Instantly.ai', 'outreach', 'partnerstack', 'https://instantly.ai/?via=replace-with-approved-link', 'ps_partner_key', '20%-35% recurring', 37.00, TRUE),
-  ('gohighlevel', 'GoHighLevel', 'crm', 'direct', 'https://www.gohighlevel.com/?fp_ref=replace-with-approved-link', 'subid', '40% recurring', 97.00, TRUE),
-  ('smartlead', 'Smartlead', 'outreach', 'direct', 'https://www.smartlead.ai/?via=replace-with-approved-link', 'subid', '15%-20% recurring', 39.00, TRUE),
+  ('n8n', 'n8n Cloud', 'automation', 'partnerstack', 'https://n8n.io/', 'ps_partner_key', '30% recurring (12 months)', 20.00, TRUE),
+  ('make', 'Make.com', 'automation', 'direct', 'https://www.make.com/', 'subid', '35% commission', 9.00, TRUE),
+  ('elevenlabs', 'ElevenLabs', 'ai-voice', 'partnerstack', 'https://elevenlabs.io/', 'ps_partner_key', 'Up to 22% recurring (12 months)', 5.00, TRUE),
+  ('hostinger', 'Hostinger VPS', 'vps', 'direct', 'https://www.hostinger.com/vps-hosting', 'subid', '40%+ per eligible sale', 4.99, TRUE),
+  ('digitalocean', 'DigitalOcean', 'vps', 'impact', 'https://www.digitalocean.com/', 'subid', '10% recurring (12 months)', 6.00, TRUE),
+  ('instantly', 'Instantly.ai', 'outreach', 'partnerstack', 'https://instantly.ai/', 'ps_partner_key', '20%-35% recurring', 37.00, TRUE),
+  ('gohighlevel', 'GoHighLevel', 'crm', 'direct', 'https://www.gohighlevel.com/', 'subid', '40% recurring', 97.00, TRUE),
+  ('smartlead', 'Smartlead', 'outreach', 'direct', 'https://www.smartlead.ai/', 'subid', '15%-20% recurring', 39.00, TRUE),
   ('zapier', 'Zapier', 'automation', 'direct', 'https://zapier.com/', 'subid', 'Reference link', 29.99, TRUE),
-  ('hubspot', 'HubSpot CRM', 'crm', 'impact', 'https://www.hubspot.com/?ref=replace-with-approved-link', 'subid', '30% recurring (12 months)', 0.00, TRUE)
+  ('hubspot', 'HubSpot CRM', 'crm', 'impact', 'https://www.hubspot.com/', 'subid', '30% recurring (12 months)', 0.00, TRUE)
 ON CONFLICT (slug) DO UPDATE SET
   name = EXCLUDED.name,
   category = EXCLUDED.category,
   affiliate_network = EXCLUDED.affiliate_network,
   commission_summary = EXCLUDED.commission_summary,
   starting_price_usd = EXCLUDED.starting_price_usd;
+
+-- One-time repair: upgrade any row still holding a legacy placeholder URL to the
+-- real destination above. The `LIKE '%replace-with-approved-link%'` guard means
+-- real affiliate links entered later via /admin/clicks are NEVER overwritten.
+UPDATE tools AS t
+SET affiliate_url = v.url
+FROM (
+  VALUES
+    ('n8n', 'https://n8n.io/'),
+    ('make', 'https://www.make.com/'),
+    ('elevenlabs', 'https://elevenlabs.io/'),
+    ('hostinger', 'https://www.hostinger.com/vps-hosting'),
+    ('digitalocean', 'https://www.digitalocean.com/'),
+    ('instantly', 'https://instantly.ai/'),
+    ('gohighlevel', 'https://www.gohighlevel.com/'),
+    ('smartlead', 'https://www.smartlead.ai/'),
+    ('hubspot', 'https://www.hubspot.com/')
+) AS v(slug, url)
+WHERE t.slug = v.slug
+  AND t.affiliate_url LIKE '%replace-with-approved-link%';
