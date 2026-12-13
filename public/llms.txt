@@ -31,7 +31,7 @@ Sitemap: https://flowstacklab.cloud/sitemap.xml
 - [Best Cold Outreach Tools for B2B Lead Gen](https://flowstacklab.cloud/best/cold-outreach-tools-for-b2b-lead-gen): Instantly.ai, Smartlead, Make.com, and GoHighLevel pipeline blueprint.
 
 ## Free Downloadable JSON Workflow Templates
-- [WhatsApp Appointment Reminder n8n JSON](https://flowstacklab.cloud/templates/whatsapp-appointment-reminder-n8n): Hourly 24-hour booking reminder calling Meta WhatsApp Business Cloud API.
+- [WhatsApp Appointment Reminder n8n JSON](https://flowstacklab.cloud/templates/whatsapp-appointment-reminder-n8n): Hourly 24-hour booking reminder calling Meta WhatsApp Business Cloud API, remembering sent reminders so they are not repeated.
 - [AI Lead Qualification Make.com Blueprint JSON](https://flowstacklab.cloud/templates/ai-lead-qualification-make-blueprint): Webhook -> OpenAI JSON ICP scorer -> conditional router to Instantly.ai or HubSpot.
 
 ## Editorial & Transparency

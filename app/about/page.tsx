@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { Band, HeroAnswer, PageHero } from '@/components/PageParts';
+import { comparisons } from '@/data/comparisons';
+import { guides } from '@/data/guides';
+import { templates } from '@/data/templates';
 import { JsonLd } from '@/components/JsonLd';
 import { PageContentSections } from '@/components/PageContentSections';
 import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
@@ -16,6 +19,17 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const siteUrl = getSiteUrl();
+  const stats = [
+    { value: 3, label: 'Cost calculators', href: '/calculators' },
+    { value: comparisons.length, label: 'Comparisons', href: '/compare' },
+    { value: guides.length, label: 'Stack guides', href: '/best' },
+    { value: templates.length, label: 'Free templates', href: '/templates' },
+  ];
+  const initials = SITE_AUTHOR.name
+    .split(' ')
+    .map((part) => part[0])
+    .join('');
+
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -40,109 +54,137 @@ export default function AboutPage() {
   ];
 
   return (
-    <article className="container-xl py-12 lg:py-16">
+    <article>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ label: 'About & Methodology', href: '/about' }]} />
-
-      <header className="max-w-4xl">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#6F6663]">
-          ABOUT {SITE_NAME.toUpperCase()}
-        </p>
-        <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[52px]">
-          Built by engineers tired of{' '}
-          <span className="text-[#FF4F00]">hidden SaaS automation markups.</span>
-        </h1>
-        <p className="mt-4 max-w-[660px] text-[18px] leading-[28px] text-[#36302E]">
+      <PageHero
+        crumbs={[{ label: 'About & Methodology', href: '/about' }]}
+        pill={`About ${SITE_NAME}`}
+        title={
+          <>
+            Built by engineers tired of{' '}
+            <span className="text-[#FF4F00]">hidden SaaS automation markups.</span>
+          </>
+        }
+        links={[]}
+        disclosure={false}
+      >
+        <HeroAnswer>
           {SITE_NAME} is an independent technical publication and interactive calculator hub
           focused on the real unit economics of AI automation stacks—n8n, Make.com, ElevenLabs,
           Instantly.ai, GoHighLevel, and self-hosted Linux VPS infrastructure.
-        </p>
-      </header>
+        </HeroAnswer>
+      </PageHero>
 
-      <hr className="mt-8 border-t border-[#201515]" />
-
-      {/* Author Bio Card */}
-      <section className="mt-10 rounded-[4px] border border-[#E4DFD9] bg-white p-6 sm:p-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6F6663]">
-          Author &amp; Lead Reviewer
-        </p>
-        <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h2 className="text-[22px] font-semibold text-[#201515]">{SITE_AUTHOR.name}</h2>
-            <p className="mt-0.5 font-mono text-[12px] text-[#FF4F00]">{SITE_AUTHOR.role}</p>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#36302E]">
-              {SITE_AUTHOR.bio} Every calculator formula, Docker Compose config, and downloadable
-              n8n/Make JSON workflow published on {SITE_NAME} is authored and verified directly on
-              real Ubuntu VPS and PostgreSQL environments before publication.
-            </p>
-          </div>
-          <a
-            href={SITE_AUTHOR.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[4px] border border-[#201515] bg-transparent px-4 text-[13px] font-medium text-[#201515] transition-colors hover:bg-[#F7F5F2]"
-          >
-            GitHub Profile
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      {/* Methodology */}
-      <section className="mt-10 grid gap-6 md:grid-cols-2">
-        <div className="rounded-[4px] border border-[#E4DFD9] bg-white p-6">
-          <h2 className="text-[18px] font-semibold text-[#201515]">
-            How We Benchmark Pricing &amp; Limits
-          </h2>
-          <ul className="mt-4 space-y-3 text-[14px] text-[#36302E]">
-            {[
-              'We model real billing units (Make operations vs n8n executions vs flat VPS RAM/vCPU) rather than headline starter prices.',
-              'We include hidden infrastructure costs—such as secondary cold-email domains, reseller mailboxes, and VPS swap/RAM sizing.',
-              'All workflow blueprints are exported as valid JSON files tested for clean import into n8n and Make.com.',
-            ].map((point) => (
-              <li key={point} className="flex items-start gap-2.5">
-                <Check
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
-                  aria-hidden="true"
-                />
-                <span>{point}</span>
+      <div className="container-xl py-12 lg:py-16">
+        <div className="mx-auto max-w-6xl space-y-6">
+          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {stats.map((stat) => (
+              <li key={stat.href}>
+                <Link
+                  href={stat.href}
+                  className="block rounded-[16px] border border-[#E4DFD9] bg-white p-6 text-center transition-colors hover:border-[#FF4F00]"
+                >
+                  <span className="block font-mono text-[40px] font-semibold text-[#FF4F00] tabular-nums">
+                    {stat.value}
+                  </span>
+                  <span className="mt-1 block text-[14px] font-medium text-[#201515]">
+                    {stat.label}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
 
-        <div className="rounded-[4px] border border-[#E4DFD9] bg-[#F7F5F2] p-6">
-          <h2 className="text-[18px] font-semibold text-[#201515]">
-            Editorial Independence &amp; Disclosure
-          </h2>
-          <p className="mt-3 text-[14px] leading-relaxed text-[#36302E]">
-            {SITE_NAME} is reader-supported via partner referral programs. Outbound partner links
-            are routed through <code className="font-mono text-[12px]">/go/</code> and explicitly
-            tagged with{' '}
-            <code className="font-mono text-[12px]">rel=&quot;sponsored nofollow&quot;</code>.
-          </p>
-          <p className="mt-3 text-[14px] leading-relaxed text-[#36302E]">
-            Referral commissions never alter calculator math or hide lower-cost self-hosted
-            options. Read our full{' '}
-            <Link
-              href="/affiliate-disclosure"
-              className="text-[#FF4F00] underline underline-offset-4 hover:text-[#E04500]"
-            >
-              FTC Affiliate Disclosure
-            </Link>{' '}
-            and{' '}
-            <Link
-              href="/privacy-policy"
-              className="text-[#FF4F00] underline underline-offset-4 hover:text-[#E04500]"
-            >
-              Privacy Policy
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+          {/* Author */}
+          <section className="rounded-[16px] bg-[#201515] p-6 sm:p-10">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+              <span
+                aria-hidden="true"
+                className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#FF4F00] font-mono text-[26px] font-semibold text-white"
+              >
+                {initials}
+              </span>
+              <div className="flex-1">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#FF8A4C]">
+                  Author &amp; lead reviewer
+                </p>
+                <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.025em] text-white">
+                  {SITE_AUTHOR.name}
+                </h2>
+                <p className="mt-1 text-[14px] text-white/60">{SITE_AUTHOR.role}</p>
+                <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-white/80">
+                  {SITE_AUTHOR.bio} The calculator formulas and downloadable n8n and Make.com
+                  workflow files on {SITE_NAME} are written and published by {SITE_AUTHOR.name}.
+                </p>
+                <a
+                  href={SITE_AUTHOR.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex h-11 items-center gap-1.5 rounded-[4px] bg-white px-5 text-[14px] font-medium text-[#201515] transition-colors hover:bg-[#FFEDE2]"
+                >
+                  GitHub Profile
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </section>
 
-      <PageContentSections route="/about" />
+          {/* Methodology */}
+          <div className="grid gap-6 md:grid-cols-2">
+            <section className="rounded-[16px] border border-[#E4DFD9] bg-white p-6 sm:p-8">
+              <h2 className="text-[20px] font-semibold text-[#201515]">
+                How We Benchmark Pricing &amp; Limits
+              </h2>
+              <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-[#36302E]">
+                {[
+                  'We model real billing units (Make operations vs n8n executions vs flat VPS RAM/vCPU) rather than headline starter prices.',
+                  'We include hidden infrastructure costs—such as secondary cold-email domains, reseller mailboxes, and VPS swap/RAM sizing.',
+                  'Workflow blueprints are published as readable JSON, so you can inspect every step before importing it.',
+                ].map((point) => (
+                  <li key={point} className="flex items-start gap-2.5">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#FF4F00]" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="rounded-[16px] border border-[#FFD6BF] bg-[#FFF4EC] p-6 sm:p-8">
+              <h2 className="text-[20px] font-semibold text-[#201515]">
+                Editorial Independence &amp; Disclosure
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-[#36302E]">
+                {SITE_NAME} is reader-supported via partner referral programs. Outbound partner
+                links are routed through <code className="font-mono text-[13px]">/go/</code> and
+                explicitly tagged with{' '}
+                <code className="font-mono text-[13px]">rel=&quot;sponsored nofollow&quot;</code>.
+              </p>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#36302E]">
+                Referral commissions never alter calculator math or hide lower-cost self-hosted
+                options. Read our full{' '}
+                <Link
+                  href="/affiliate-disclosure"
+                  className="text-[#FF4F00] underline underline-offset-4 hover:text-[#E04500]"
+                >
+                  FTC Affiliate Disclosure
+                </Link>{' '}
+                and{' '}
+                <Link
+                  href="/privacy-policy"
+                  className="text-[#FF4F00] underline underline-offset-4 hover:text-[#E04500]"
+                >
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <Band tone="sand">
+        <PageContentSections route="/about" variant="cards" />
+      </Band>
     </article>
   );
 }

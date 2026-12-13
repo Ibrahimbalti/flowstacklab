@@ -21,10 +21,11 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
         heading: 'What you will find on FlowStackLab',
         points: [
           'Three cost calculators: n8n vs Make pricing, AI voice agent cost and cold email stack cost.',
-          'Head-to-head comparisons across workflow automation, VPS hosting, cold email and agency CRM.',
-          'Guides that rank options by what each one is best for.',
-          'Free n8n and Make.com workflow templates you can download as JSON.',
+          'Head-to-head comparisons: workflow automation, VPS hosting, cold email and agency CRM.',
+          'Ranked stack guides: options ordered by what each one is best for.',
+          'Free workflow templates: n8n and Make.com files you can download as JSON.',
         ],
+        pointLinks: ['/calculators', '/compare', '/best', '/templates'],
       },
       {
         heading: 'Who this site is for',

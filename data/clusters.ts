@@ -23,8 +23,8 @@ export const ROUTE_LAST_MODIFIED: Record<string, string> = {
   '/calculators': '2026-12-14T09:00:00Z',
   '/templates': '2026-12-14T09:00:00Z',
   '/about': '2026-12-14T09:00:00Z',
-  '/affiliate-disclosure': '2026-11-18T10:00:00Z',
-  '/privacy-policy': '2026-11-18T10:15:00Z',
+  '/affiliate-disclosure': '2026-12-14T09:00:00Z',
+  '/privacy-policy': '2026-12-14T09:00:00Z',
 
   // Calculators (Pillar tools)
   '/calculators/n8n-vs-make-pricing': '2026-12-14T09:00:00Z',
