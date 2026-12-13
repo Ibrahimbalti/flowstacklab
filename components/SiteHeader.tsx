@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { SITE_NAME } from '@/lib/site';
+import { Logo } from '@/components/Logo';
 
 const navLinks = [
   { href: '/calculators', label: 'Calculators' },
@@ -26,17 +26,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-[#E4DFD9] bg-[#FFFDF9]/95 backdrop-blur-xs">
       <div className="container-xl flex h-14 items-center justify-between gap-4">
         <div className="flex items-center gap-7">
-          <Link
-            href="/"
-            className="inline-flex items-baseline gap-0.5 text-[#201515] transition-opacity hover:opacity-80"
-          >
-            <span
-              className="inline-block h-[3px] w-3 bg-[#FF4F00]"
-              aria-hidden="true"
-            />
-            <span className="text-[19px] font-bold tracking-[-0.04em]">
-              {SITE_NAME.toLowerCase()}
-            </span>
+          <Link href="/" className="inline-flex shrink-0 items-center transition-opacity hover:opacity-80">
+            <Logo className="h-7" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">

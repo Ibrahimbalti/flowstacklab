@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Logo } from '@/components/Logo';
 import { GUIDE_SHORT_TITLES, TEMPLATE_SHORT_TITLES } from '@/data/clusters';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
@@ -13,17 +14,8 @@ export function SiteFooter() {
       <div className="container-xl py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="sm:col-span-2 lg:col-span-1">
-            <Link
-              href="/"
-              className="inline-flex items-baseline gap-0.5 text-[#201515]"
-            >
-              <span
-                className="inline-block h-[3px] w-2.5 bg-[#FF4F00]"
-                aria-hidden="true"
-              />
-              <span className="text-[18px] font-bold tracking-[-0.04em]">
-                {SITE_NAME.toLowerCase()}
-              </span>
+            <Link href="/" className="inline-flex shrink-0 items-center transition-opacity hover:opacity-80">
+              <Logo className="h-7" />
             </Link>
             <p className="mt-4 text-[13px] leading-relaxed text-[#6F6663]">
               Independent pricing calculators, head-to-head workflow benchmarks, and free JSON

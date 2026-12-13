@@ -111,7 +111,7 @@ export default function HomePage() {
       '@type': 'Organization',
       name: SITE_NAME,
       url: siteUrl,
-      logo: `${siteUrl}/opengraph-image`,
+      logo: `${siteUrl}/images/flowstacklab-logo.png`,
       founder: {
         '@type': 'Person',
         name: SITE_AUTHOR.name,
@@ -145,7 +145,7 @@ export default function HomePage() {
         name: SITE_NAME,
         logo: {
           '@type': 'ImageObject',
-          url: `${siteUrl}/opengraph-image`,
+          url: `${siteUrl}/images/flowstacklab-logo.png`,
         },
       },
     },
