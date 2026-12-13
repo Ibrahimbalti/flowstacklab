@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DM_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -11,6 +12,21 @@ import {
 } from '@/lib/site';
 
 const siteUrl = getSiteUrl();
+
+// Self-hosted via next/font (no render-blocking Google <link>, no layout shift).
+// Exposes the CSS variables consumed by @theme in globals.css.
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-zap-sans',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-zap-mono',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,20 +44,14 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: `${SITE_TAGLINE} | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
-      },
-    ],
+    // og:image is supplied by the file-convention opengraph-image routes
+    // (root site-wide, overridden per-slug under /compare, /best, /templates).
   },
   twitter: {
     card: 'summary_large_image',
     title: `${SITE_TAGLINE} | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
-    images: ['/opengraph-image'],
+    // No explicit twitter:image → X/Twitter falls back to each page's og:image.
   },
 };
 
@@ -51,16 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${dmSans.variable} ${ibmPlexMono.variable}`}>
       <body className="min-h-screen bg-[#FFFDF9] font-sans text-[#201515] antialiased selection:bg-[#FFE4D6] selection:text-[#201515]">
         <div className="flex min-h-screen flex-col">
           <SiteHeader />

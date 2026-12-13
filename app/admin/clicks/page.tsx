@@ -109,14 +109,24 @@ export default async function AdminClicksPage() {
           t.affiliate_url,
           t.subid_param,
           t.is_active,
-          COUNT(DISTINCT c.id) AS click_count,
-          COUNT(DISTINCT conv.id) AS conversion_count,
-          COALESCE(SUM(CASE WHEN conv.status <> 'reversed' THEN conv.commission_usd ELSE 0 END), 0) AS commission_usd
+          COALESCE(cl.click_count, 0) AS click_count,
+          COALESCE(cv.conversion_count, 0) AS conversion_count,
+          COALESCE(cv.commission_usd, 0) AS commission_usd
         FROM tools t
-        LEFT JOIN affiliate_clicks c ON c.tool_slug = t.slug
-        LEFT JOIN affiliate_conversions conv ON conv.tool_slug = t.slug
-        GROUP BY t.slug, t.name, t.affiliate_network, t.affiliate_url, t.subid_param, t.is_active
-        ORDER BY click_count DESC, t.slug ASC
+        LEFT JOIN (
+          SELECT tool_slug, COUNT(*) AS click_count
+          FROM affiliate_clicks
+          GROUP BY tool_slug
+        ) cl ON cl.tool_slug = t.slug
+        LEFT JOIN (
+          SELECT
+            tool_slug,
+            COUNT(*) AS conversion_count,
+            SUM(CASE WHEN status <> 'reversed' THEN commission_usd ELSE 0 END) AS commission_usd
+          FROM affiliate_conversions
+          GROUP BY tool_slug
+        ) cv ON cv.tool_slug = t.slug
+        ORDER BY COALESCE(cl.click_count, 0) DESC, t.slug ASC
       `),
       db.query<SourcePageRow>(`
         SELECT
