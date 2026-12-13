@@ -136,12 +136,27 @@ function CardSections({ content, fullWidth }: { content: PageContent; fullWidth:
   );
 }
 
+const HUB_LABELS: Record<string, string> = {
+  '/calculators': 'Open calculators',
+  '/compare': 'See comparisons',
+  '/best': 'Read guides',
+  '/templates': 'View templates',
+};
+
+function linkLabel(href: string) {
+  if (HUB_LABELS[href]) return HUB_LABELS[href];
+  if (href.startsWith('/calculators')) return 'Open calculator';
+  if (href.startsWith('/templates')) return 'View template';
+  return 'Read guide';
+}
+
 /** A point written as "Title: detail" gets the title on its own line. */
 function PointCard({ point, number, href }: { point: string; number: number; href?: string }) {
   const split = point.indexOf(': ');
   const title = split > 0 ? point.slice(0, split) : null;
   const rest = split > 0 ? point.slice(split + 2) : point;
-  const text = rest.charAt(0).toUpperCase() + rest.slice(1);
+  // "n8n" is a product name and stays lower case.
+  const text = rest.startsWith('n8n') ? rest : rest.charAt(0).toUpperCase() + rest.slice(1);
 
   const body = (
     <>
@@ -162,11 +177,7 @@ function PointCard({ point, number, href }: { point: string; number: number; hre
         <Link href={href} className={`group ${box} transition-colors hover:border-[#FF4F00]`}>
           {body}
           <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold text-[#FF4F00]">
-            {href.startsWith('/calculators')
-              ? 'Open calculator'
-              : href.startsWith('/templates')
-                ? 'View template'
-                : 'Read guide'}
+            {linkLabel(href)}
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"

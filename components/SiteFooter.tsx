@@ -126,16 +126,6 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/sitemap.xml" className="transition-colors hover:text-[#FF4F00]">
-                  XML Sitemap
-                </Link>
-              </li>
-              <li>
-                <a href="/llms.txt" className="transition-colors hover:text-[#FF4F00]">
-                  LLM Index (llms.txt)
-                </a>
-              </li>
-              <li>
                 <a
                   href="/datasets/flowstacklab-benchmarks-2026.csv"
                   download
