@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageContentSections } from '@/components/PageContentSections';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
@@ -367,6 +368,7 @@ export default function N8nVsMakeCalculatorPage() {
         </div>
       </section>
 
+      <PageContentSections route={SOURCE_PAGE} />
       <RelatedClusterLinks links={getClusterLinksForRoute(SOURCE_PAGE)} />
     </div>
   );

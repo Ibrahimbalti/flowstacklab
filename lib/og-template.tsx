@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { OG_LOGO_SRC } from '@/lib/og-logo';
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = 'image/png';
@@ -32,12 +33,8 @@ export function OgTemplate({ eyebrow, title, footerItems, accent }: OgTemplatePr
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
-          <div style={{ width: '18px', height: '5px', backgroundColor: '#FF4F00' }} />
-          <div style={{ display: 'flex', fontSize: '30px', fontWeight: 700, letterSpacing: '-0.04em' }}>
-            flowstacklab
-          </div>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={OG_LOGO_SRC} width={242} height={50} alt="" />
         <div
           style={{
             display: 'flex',

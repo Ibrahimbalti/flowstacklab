@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { OG_LOGO_SRC } from '@/lib/og-logo';
 
 export const alt = 'FlowStackLab — n8n vs Make.com Pricing Calculators & AI Automation Benchmarks';
 export const size = { width: 1200, height: 630 };
@@ -21,12 +22,8 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
-            <div style={{ width: '18px', height: '5px', backgroundColor: '#FF4F00' }} />
-            <div style={{ fontSize: '30px', fontWeight: 700, letterSpacing: '-0.04em' }}>
-              flowstacklab
-            </div>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={OG_LOGO_SRC} width={242} height={50} alt="" />
           <div
             style={{
               fontSize: '18px',

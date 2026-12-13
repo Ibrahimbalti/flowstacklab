@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageContentSections } from '@/components/PageContentSections';
 import Link from 'next/link';
 import { Download } from 'lucide-react';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
@@ -92,6 +93,8 @@ export default function TemplatesHubPage() {
           </article>
         ))}
       </div>
+
+      <PageContentSections route="/templates" />
     </div>
   );
 }

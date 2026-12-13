@@ -474,7 +474,7 @@ export const comparisons: ComparisonEntry[] = [
       {
         heading: '1. Deliverability Depends More on Inbox Hygiene Than Sequencer',
         paragraphs: [
-          'Both Instantly and Smartlead support custom tracking domains, SPF/DKIM/DMARC verification, plain-text sending, and automatic mailbox rotation. In real-world inbox placement tests, sending volume discipline (30–40 cold emails per inbox/day) and verified lead lists matter far more than switching sequencers.',
+          'Both Instantly and Smartlead support custom tracking domains, SPF/DKIM/DMARC verification, plain-text sending, and automatic mailbox rotation. In real-world inbox placement tests, sending volume discipline (about 30 cold emails per inbox/day) and verified lead lists matter far more than switching sequencers.',
           'Where Instantly wins day-to-day is operator velocity: setting up secondary domains, tagging positive replies in Unibox, and firing webhooks to your AI lead qualification workflow takes half the clicks.',
         ],
       },
@@ -494,7 +494,7 @@ export const comparisons: ComparisonEntry[] = [
       {
         question: 'How many domains and inboxes do I need for 50,000 emails/month?',
         answer:
-          'To stay safely around 30–35 emails per inbox per business day, budget for roughly 55–65 inboxes across 18–22 secondary domains—or run our Cold Email Stack Cost Calculator to model exact costs.',
+          'To stay safely around 30 emails per inbox per business day, budget for roughly 76 inboxes across 26 secondary domains—or run our Cold Email Stack Cost Calculator to model exact costs.',
       },
     ],
     relatedCalculator: {

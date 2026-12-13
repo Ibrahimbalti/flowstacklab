@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageContentSections } from '@/components/PageContentSections';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { AffiliateDisclosureBanner } from '@/components/AffiliateDisclosureBanner';
@@ -27,29 +28,29 @@ const OUTBOUND_BENCHMARK_TABLE = [
   {
     scenario: 'Founder Outbound',
     emails: '10,000',
-    inboxes: '6 (2 domains)',
-    infra: '$23/mo',
-    instantlyTotal: '$120/mo',
-    smartleadTotal: '$117/mo',
-    per10k: '$117.00 / 10k',
+    inboxes: '16 (6 domains)',
+    infra: '$62/mo',
+    instantlyTotal: '$159/mo',
+    smartleadTotal: '$156/mo',
+    per10k: '$156.00 / 10k',
   },
   {
     scenario: 'B2B Growth Team',
     emails: '50,000',
-    inboxes: '20 (7 domains)',
-    infra: '$77/mo',
-    instantlyTotal: '$174/mo',
-    smartleadTotal: '$171/mo',
-    per10k: '$34.20 / 10k',
+    inboxes: '76 (26 domains)',
+    infra: '$292/mo',
+    instantlyTotal: '$389/mo',
+    smartleadTotal: '$386/mo',
+    per10k: '$77.20 / 10k',
   },
   {
     scenario: 'Lead-Gen Agency',
     emails: '150,000',
-    inboxes: '45 (15 domains)',
-    infra: '$173/mo',
-    instantlyTotal: '$531/mo',
-    smartleadTotal: '$267/mo',
-    per10k: '$17.80 / 10k',
+    inboxes: '228 (76 domains)',
+    infra: '$874/mo',
+    instantlyTotal: '$1,232/mo',
+    smartleadTotal: '$968/mo',
+    per10k: '$64.53 / 10k',
   },
 ];
 
@@ -57,7 +58,7 @@ const COLD_EMAIL_FAQS = [
   {
     question: 'How many sending inboxes should I connect for 50,000 cold emails per month?',
     answer:
-      'To stay inside safe deliverability limits (30–40 cold emails per inbox per business day), budget roughly 55–65 inboxes distributed across 18–22 secondary domains.',
+      'To stay inside safe deliverability limits (about 30 cold emails per inbox per business day), budget roughly 76 inboxes across 26 secondary domains.',
   },
   {
     question: 'Do Instantly.ai and Smartlead charge extra per connected email account?',
@@ -141,8 +142,8 @@ export default function ColdEmailCostCalculatorPage() {
           Cold Email Stack Cost Calculator
         </h1>
         <p className="aeo-direct-answer mt-4 max-w-[680px] text-[18px] leading-[28px] text-[#36302E]">
-          At 50,000 cold emails/month across 20 warmed-up mailboxes, an all-in outbound stack
-          averages <strong className="font-semibold text-[#FF4F00]">$171–$174/mo ($34.20 per 10k)</strong>{' '}
+          At 50,000 cold emails/month across 76 warmed-up mailboxes, an all-in outbound stack
+          averages <strong className="font-semibold text-[#FF4F00]">$386–$389/mo ($77.20 per 10k)</strong>{' '}
           across <strong className="font-semibold text-[#201515]">Smartlead</strong> and{' '}
           <strong className="font-semibold text-[#201515]">Instantly.ai</strong> including
           secondary domains and mailboxes.
@@ -222,7 +223,7 @@ export default function ColdEmailCostCalculatorPage() {
           <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-[#36302E]">
             <li>
               <strong className="text-[#201515]">Safe Daily Cap:</strong> Keep cold outreach to
-              30–40 emails per inbox per business day (~700–900/month) alongside automated warmup.
+              about 30 emails per inbox per business day (~660/month) alongside automated warmup.
             </li>
             <li>
               <strong className="text-[#201515]">Secondary Domains:</strong> Limit to 2–3 inboxes
@@ -289,6 +290,7 @@ export default function ColdEmailCostCalculatorPage() {
         </div>
       </section>
 
+      <PageContentSections route={SOURCE_PAGE} />
       <RelatedClusterLinks links={getClusterLinksForRoute(SOURCE_PAGE)} />
     </div>
   );

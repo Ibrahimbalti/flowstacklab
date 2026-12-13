@@ -93,7 +93,7 @@ const STACK_PRESETS: StackPreset[] = [
     queryExample: 'Send 50,000 B2B cold emails/month and qualify hot replies automatically with AI',
     keywords: ['email', 'cold', 'outreach', 'b2b', 'lead', 'instantly', 'smartlead', 'inbox', 'outbound', 'qualify'],
     stackTitle: 'Instantly.ai + Make.com AI Lead Qualifier',
-    estimatedCost: '~$174/mo all-in ($34.80/10k)',
+    estimatedCost: '~$389/mo all-in (~$78/10k)',
     savingsBadge: 'Unlimited warmed-up inboxes',
     whyItWins:
       'Instantly includes unlimited mailboxes and Unibox reply speed; wiring positive replies to our free Make.com GPT JSON scorer routes hot prospects straight into your CRM.',
