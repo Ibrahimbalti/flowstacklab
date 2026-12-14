@@ -41,11 +41,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
-    url: siteUrl,
     title: `${SITE_TAGLINE} | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
-    // og:image is supplied by the file-convention opengraph-image routes
-    // (root site-wide, overridden per-slug under /compare, /best, /templates).
+    // No static `url`: each page sets its own via pageMetadata() so og:url
+    // matches that page's canonical, not the homepage.
+    // og:image is supplied by the file-convention opengraph-image routes.
   },
   twitter: {
     card: 'summary_large_image',
@@ -62,7 +62,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${dmSans.variable} ${ibmPlexMono.variable}`}>
-      <body className="min-h-screen bg-[#FFFDF9] font-sans text-[#201515] antialiased selection:bg-[#FFE4D6] selection:text-[#201515]">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#FFFDF9] font-sans text-[#201515] antialiased selection:bg-[#FFE4D6] selection:text-[#201515]"
+      >
         <div className="flex min-h-screen flex-col">
           <SiteHeader />
           <main className="flex-1">{children}</main>

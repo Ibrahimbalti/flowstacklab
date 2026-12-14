@@ -25,7 +25,7 @@ export function SiteFooter() {
 
           <div>
             <h2 className="text-[13px] font-semibold text-[#201515]">
-              <Link href="/calculators" className="transition-colors hover:text-[#FF4F00]">
+              <Link href="/calculators" prefetch={false} className="transition-colors hover:text-[#B83900]">
                 Calculators
               </Link>
             </h2>
@@ -33,7 +33,8 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/calculators/n8n-vs-make-pricing"
-                  className="transition-colors hover:text-[#FF4F00]"
+                  prefetch={false}
+                  className="transition-colors hover:text-[#B83900]"
                 >
                   n8n vs Make.com Pricing
                 </Link>
@@ -41,7 +42,8 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/calculators/ai-voice-agent-cost"
-                  className="transition-colors hover:text-[#FF4F00]"
+                  prefetch={false}
+                  className="transition-colors hover:text-[#B83900]"
                 >
                   AI Voice Agent Cost
                 </Link>
@@ -49,7 +51,8 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/calculators/cold-email-stack-cost"
-                  className="transition-colors hover:text-[#FF4F00]"
+                  prefetch={false}
+                  className="transition-colors hover:text-[#B83900]"
                 >
                   Cold Email Stack Cost
                 </Link>
@@ -64,7 +67,7 @@ export function SiteFooter() {
                 <li key={item.slug}>
                   <Link
                     href={`/compare/${item.slug}`}
-                    className="transition-colors hover:text-[#FF4F00]"
+                    className="transition-colors hover:text-[#B83900]"
                   >
                     {item.toolA.name} vs {item.toolB.name}
                   </Link>
@@ -76,7 +79,7 @@ export function SiteFooter() {
           <div>
             <h2 className="text-[13px] font-semibold text-[#201515]">
               Guides &amp;{' '}
-              <Link href="/templates" className="transition-colors hover:text-[#FF4F00]">
+              <Link href="/templates" prefetch={false} className="transition-colors hover:text-[#B83900]">
                 Templates
               </Link>
             </h2>
@@ -85,7 +88,7 @@ export function SiteFooter() {
                 <li key={guide.slug}>
                   <Link
                     href={`/best/${guide.slug}`}
-                    className="transition-colors hover:text-[#FF4F00]"
+                    className="transition-colors hover:text-[#B83900]"
                   >
                     {GUIDE_SHORT_TITLES[guide.slug] || guide.title}
                   </Link>
@@ -95,7 +98,7 @@ export function SiteFooter() {
                 <li key={tpl.slug}>
                   <Link
                     href={`/templates/${tpl.slug}`}
-                    className="transition-colors hover:text-[#FF4F00]"
+                    className="transition-colors hover:text-[#B83900]"
                   >
                     {TEMPLATE_SHORT_TITLES[tpl.slug] || tpl.title}
                   </Link>
@@ -108,20 +111,26 @@ export function SiteFooter() {
             <h2 className="text-[13px] font-semibold text-[#201515]">Company &amp; Policy</h2>
             <ul className="mt-4 space-y-2.5 text-[13px] text-[#36302E]">
               <li>
-                <Link href="/about" className="transition-colors hover:text-[#FF4F00]">
+                <Link href="/about" prefetch={false} className="transition-colors hover:text-[#B83900]">
                   About &amp; Methodology
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" prefetch={false} className="transition-colors hover:text-[#B83900]">
+                  Contact
                 </Link>
               </li>
               <li>
                 <Link
                   href="/affiliate-disclosure"
-                  className="transition-colors hover:text-[#FF4F00]"
+                  prefetch={false}
+                  className="transition-colors hover:text-[#B83900]"
                 >
                   FTC Affiliate Disclosure
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" className="transition-colors hover:text-[#FF4F00]">
+                <Link href="/privacy-policy" prefetch={false} className="transition-colors hover:text-[#B83900]">
                   Privacy Policy
                 </Link>
               </li>
@@ -129,7 +138,7 @@ export function SiteFooter() {
                 <a
                   href="/datasets/flowstacklab-benchmarks-2026.csv"
                   download
-                  className="transition-colors hover:text-[#FF4F00]"
+                  className="transition-colors hover:text-[#B83900]"
                 >
                   Open Benchmark CSV
                 </a>
@@ -147,7 +156,8 @@ export function SiteFooter() {
             you.{' '}
             <Link
               href="/affiliate-disclosure"
-              className="text-[#201515] underline decoration-[#C7BEB7] underline-offset-4 transition-colors hover:text-[#FF4F00]"
+              prefetch={false}
+              className="text-[#201515] underline decoration-[#C7BEB7] underline-offset-4 transition-colors hover:text-[#B83900]"
             >
               Affiliate Disclosure
             </Link>

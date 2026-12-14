@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { Band, HeroAnswer, PageHero } from '@/components/PageParts';
+import { getPageLastModified } from '@/lib/last-modified';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
@@ -9,13 +11,10 @@ import { JsonLd } from '@/components/JsonLd';
 import { PageContentSections } from '@/components/PageContentSections';
 import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/about', {
   title: 'About FlowStackLab & Editorial Methodology',
   description: `Meet ${SITE_AUTHOR.name}, the engineer behind ${SITE_NAME}, and learn how we test, model, and benchmark AI workflow and self-hosted automation stacks.`,
-  alternates: {
-    canonical: '/about',
-  },
-};
+});
 
 export default function AboutPage() {
   const siteUrl = getSiteUrl();
@@ -25,6 +24,8 @@ export default function AboutPage() {
     { value: guides.length, label: 'Stack guides', href: '/best' },
     { value: templates.length, label: 'Free templates', href: '/templates' },
   ];
+  const lastVerified = new Date(getPageLastModified('/calculators/n8n-vs-make-pricing'))
+    .toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
   const initials = SITE_AUTHOR.name
     .split(' ')
     .map((part) => part[0])
@@ -62,7 +63,7 @@ export default function AboutPage() {
         title={
           <>
             Built by engineers tired of{' '}
-            <span className="text-[#FF4F00]">hidden SaaS automation markups.</span>
+            <span className="text-[#B83900]">hidden SaaS automation markups.</span>
           </>
         }
         links={[]}
@@ -84,7 +85,7 @@ export default function AboutPage() {
                   href={stat.href}
                   className="block rounded-[16px] border border-[#E4DFD9] bg-white p-6 text-center transition-colors hover:border-[#FF4F00]"
                 >
-                  <span className="block font-mono text-[40px] font-semibold text-[#FF4F00] tabular-nums">
+                  <span className="block font-mono text-[40px] font-semibold text-[#B83900] tabular-nums">
                     {stat.value}
                   </span>
                   <span className="mt-1 block text-[14px] font-medium text-[#201515]">
@@ -112,6 +113,20 @@ export default function AboutPage() {
                   {SITE_AUTHOR.name}
                 </h2>
                 <p className="mt-1 text-[14px] text-white/60">{SITE_AUTHOR.role}</p>
+                <ul className="mt-3 flex flex-wrap gap-2 text-[12px] text-white/75">
+                  <li className="rounded-full border border-white/20 px-2.5 py-0.5">
+                    8+ years production Node.js &amp; PostgreSQL
+                  </li>
+                  <li className="rounded-full border border-white/20 px-2.5 py-0.5">
+                    Ships self-hosted n8n stacks
+                  </li>
+                  <li className="rounded-full border border-white/20 px-2.5 py-0.5">
+                    Make.com &amp; Zapier scenarios in production
+                  </li>
+                </ul>
+                <p className="mt-4 text-[13px] text-white/60">
+                  Prices last verified: {lastVerified}
+                </p>
                 <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-white/80">
                   {SITE_AUTHOR.bio} The calculator formulas and downloadable n8n and Make.com
                   workflow files on {SITE_NAME} are written and published by {SITE_AUTHOR.name}.
@@ -142,7 +157,7 @@ export default function AboutPage() {
                   'Workflow blueprints are published as readable JSON, so you can inspect every step before importing it.',
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#FF4F00]" aria-hidden="true" />
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#B83900]" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -164,14 +179,14 @@ export default function AboutPage() {
                 options. Read our full{' '}
                 <Link
                   href="/affiliate-disclosure"
-                  className="text-[#FF4F00] underline underline-offset-4 hover:text-[#E04500]"
+                  className="text-[#B83900] underline underline-offset-4 hover:text-[#E04500]"
                 >
                   FTC Affiliate Disclosure
                 </Link>{' '}
                 and{' '}
                 <Link
                   href="/privacy-policy"
-                  className="text-[#FF4F00] underline underline-offset-4 hover:text-[#E04500]"
+                  className="text-[#B83900] underline underline-offset-4 hover:text-[#E04500]"
                 >
                   Privacy Policy
                 </Link>

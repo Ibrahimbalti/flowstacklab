@@ -33,7 +33,7 @@ export function ExplainerVideoCard({
       <div className="container-xl">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#FF4F00]">
+            <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#B83900]">
               VIDEO OVERVIEW &middot; {durationLabel.toUpperCase()}
             </p>
             <h2 className="mt-3 text-[30px] font-medium leading-[1.1] tracking-[-0.03em] text-[#201515] sm:text-[38px]">

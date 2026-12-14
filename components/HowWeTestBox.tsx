@@ -18,7 +18,7 @@ export function HowWeTestBox({ focusArea }: { focusArea: string }) {
         placement.{' '}
         <Link
           href="/about"
-          className="font-medium text-[#FF4F00] underline decoration-[#FFD2BD] underline-offset-4 hover:text-[#E04500]"
+          className="font-medium text-[#B83900] underline decoration-[#FFD2BD] underline-offset-4 hover:text-[#E04500]"
         >
           Read our full methodology
         </Link>

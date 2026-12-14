@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import { AuthorByline } from '@/components/AuthorByline';
 import { AutomationCostCalculator } from '@/components/AutomationCostCalculator';
@@ -23,14 +24,11 @@ import {
 } from '@/components/PageParts';
 import { SectionHeading } from '@/components/SectionHeading';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/calculators/n8n-vs-make-pricing', {
   title: 'n8n vs Make.com Pricing Calculator (Cloud vs Self-Hosted VPS)',
   description:
     'Calculate your true monthly automation cost across Make.com operations, n8n Cloud executions, and self-hosted n8n on a Hostinger KVM VPS.',
-  alternates: {
-    canonical: '/calculators/n8n-vs-make-pricing',
-  },
-};
+});
 
 const SOURCE_PAGE = '/calculators/n8n-vs-make-pricing';
 
@@ -166,10 +164,10 @@ export default function N8nVsMakeCalculatorPage() {
         <HeroAnswer>
           At 25,000 ten-step workflows per month,{' '}
           <strong className="font-semibold text-[#201515]">Self-Hosted n8n on Hostinger KVM 1</strong>{' '}
-          costs <strong className="font-semibold text-[#FF4F00]">$4.99/mo</strong> versus{' '}
+          costs <strong className="font-semibold text-[#B83900]">$4.99/mo</strong> versus{' '}
           <strong className="font-semibold text-[#201515]">$145/mo on n8n Cloud</strong> and{' '}
           <strong className="font-semibold text-[#201515]">$219/mo on Make.com</strong> (250,000
-          operations)—saving up to $2,568/year.
+          operations) — $2,568/year less than Make.com at the same workload.
         </HeroAnswer>
         <div className="[&>div]:justify-center">
           <AuthorByline updatedAt="December 2026" category="Workflow Cost Calculator" />
@@ -211,7 +209,7 @@ export default function N8nVsMakeCalculatorPage() {
       <section className="mt-14 rounded-[12px] border border-[#E4DFD9] bg-[#F7F5F2] p-6 sm:p-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FF4F00]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#B83900]">
               VIDEO BRIEFING &middot; 8 MIN
             </p>
             <h2 className="mt-2 text-[24px] font-medium leading-[1.15] tracking-[-0.025em] text-[#201515]">

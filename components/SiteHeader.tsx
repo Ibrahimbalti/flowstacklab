@@ -74,7 +74,7 @@ export function SiteHeader() {
             key={item.href}
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
-            className={`relative shrink-0 py-2 transition-colors hover:text-[#FF4F00] ${
+            className={`relative shrink-0 py-2 transition-colors hover:text-[#B83900] ${
               isActive(item.href) ? `font-semibold ${activeMobileBar}` : ''
             }`}
           >
@@ -84,7 +84,7 @@ export function SiteHeader() {
         <Link
           href="/about"
           aria-current={isActive('/about') ? 'page' : undefined}
-          className={`relative shrink-0 py-2 transition-colors hover:text-[#FF4F00] ${
+          className={`relative shrink-0 py-2 transition-colors hover:text-[#B83900] ${
             isActive('/about') ? `font-semibold ${activeMobileBar}` : ''
           }`}
         >

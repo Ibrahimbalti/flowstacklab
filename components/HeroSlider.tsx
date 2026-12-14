@@ -15,6 +15,7 @@ const SLIDES = [
     accent: 'for AI workflow stacks.',
     text: 'See what your runs and steps cost on n8n Cloud, Make.com and a self-hosted server.',
     image: '/images/hero-automation-stack.jpg',
+    imageAlt: 'Workflow automation diagram with linked nodes, servers and charts.',
     primary: { href: '/calculators/n8n-vs-make-pricing', label: 'Open the calculator' },
     secondary: { href: '/compare/n8n-vs-make', label: 'Read the comparison' },
   },
@@ -24,6 +25,7 @@ const SLIDES = [
     accent: 'low-cost VPS.',
     text: 'Choose a server size, compare hosts and follow the setup steps.',
     image: '/images/guide-vps-hosting.jpg',
+    imageAlt: 'Illustration of a Linux VPS with Docker containers running n8n.',
     primary: { href: '/best/vps-to-self-host-n8n', label: 'See the VPS guide' },
     secondary: { href: '/compare/hostinger-vps-vs-digitalocean-for-n8n', label: 'Compare hosts' },
   },
@@ -33,6 +35,7 @@ const SLIDES = [
     accent: 'before you build it.',
     text: 'Estimate voice minutes and automation costs for phone and WhatsApp bots.',
     image: '/images/voice-ai-stack.jpg',
+    imageAlt: 'AI voice agent waveform routed to a phone and a WhatsApp message.',
     primary: { href: '/calculators/ai-voice-agent-cost', label: 'Estimate voice cost' },
     secondary: { href: '/best/ai-voice-apis-for-whatsapp-and-phone-bots', label: 'Voice API guide' },
   },
@@ -42,6 +45,7 @@ const SLIDES = [
     accent: 'cost per 10,000.',
     text: 'Add up the sending tool, mailboxes and domains for your monthly volume.',
     image: '/images/cold-email-stack.jpg',
+    imageAlt: 'Cold email sending inboxes routed to qualified B2B leads.',
     primary: { href: '/calculators/cold-email-stack-cost', label: 'Calculate outreach cost' },
     secondary: { href: '/compare/instantly-vs-smartlead', label: 'Instantly vs Smartlead' },
   },
@@ -117,10 +121,11 @@ export function HeroSlider() {
             >
               <Image
                 src={slide.image}
-                alt=""
+                alt={slide.imageAlt}
                 fill
-                loading={index === 0 ? 'eager' : 'lazy'}
-                fetchPriority={index === 0 ? 'high' : 'auto'}
+                /* priority preloads the LCP image via <link rel="preload">. */
+                priority={index === 0}
+                loading={index === 0 ? undefined : 'lazy'}
                 sizes="100vw"
                 className="object-cover"
               />
@@ -133,7 +138,7 @@ export function HeroSlider() {
                 </p>
                 <Heading className="mt-4 max-w-4xl text-[40px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[60px] lg:text-[72px]">
                   {slide.title}
-                  <span className="block text-[#FF4F00]">{slide.accent}</span>
+                  <span className="block text-[#B83900]">{slide.accent}</span>
                 </Heading>
                 <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/80">{slide.text}</p>
 
@@ -159,7 +164,7 @@ export function HeroSlider() {
                       key={chip}
                       className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[12px] text-white/90"
                     >
-                      <Check className="h-3.5 w-3.5 text-[#FF4F00]" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5 text-[#B83900]" aria-hidden="true" />
                       {chip}
                     </li>
                   ))}

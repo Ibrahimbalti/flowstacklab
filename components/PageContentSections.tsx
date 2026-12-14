@@ -33,7 +33,7 @@ export function PageContentSections({
             </p>
           ))}
           {section.points ? (
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-[1.7] text-[#36302E] marker:text-[#FF4F00]">
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-[1.7] text-[#36302E] marker:text-[#B83900]">
               {section.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
@@ -176,7 +176,7 @@ function PointCard({ point, number, href }: { point: string; number: number; hre
       {href ? (
         <Link href={href} className={`group ${box} transition-colors hover:border-[#FF4F00]`}>
           {body}
-          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold text-[#FF4F00]">
+          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold text-[#B83900]">
             {linkLabel(href)}
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"

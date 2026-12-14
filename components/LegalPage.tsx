@@ -63,7 +63,7 @@ export function LegalPage({
                 <ol className="mt-3 space-y-2 text-[14px]">
                   {sections.map((section, i) => (
                     <li key={section.id}>
-                      <a href={`#${section.id}`} className="text-[#36302E] hover:text-[#FF4F00]">
+                      <a href={`#${section.id}`} className="text-[#36302E] hover:text-[#B83900]">
                         {i + 1}. {section.title}
                       </a>
                     </li>
@@ -87,7 +87,7 @@ export function LegalPage({
                       {section.title}
                     </h2>
                   </div>
-                  <div className="mt-4 space-y-3 text-[15px] leading-[1.7] text-[#36302E] [&_a]:font-medium [&_a]:text-[#FF4F00] [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded [&_code]:bg-[#F7F5F2] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px] [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:marker:text-[#FF4F00]">
+                  <div className="mt-4 space-y-3 text-[15px] leading-[1.7] text-[#36302E] [&_a]:font-medium [&_a]:text-[#B83900] [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded [&_code]:bg-[#F7F5F2] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px] [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:marker:text-[#B83900]">
                     {section.body}
                   </div>
                 </section>

@@ -99,6 +99,7 @@ export function AutomationCostCalculator({
   const winner = plans.reduce((low, p) => (p.monthlyCost < low.monthlyCost ? p : low));
   const highest = Math.max(...plans.map((p) => p.monthlyCost));
   const annualSavings = Math.round((highest - winner.monthlyCost) * 12);
+  const against = plans.find((p) => p.monthlyCost === highest)!.name;
 
   return (
     <CalculatorWorkspace
@@ -143,7 +144,7 @@ export function AutomationCostCalculator({
           runs/mo
         </>
       }
-      badge={`Save $${annualSavings.toLocaleString()} a year`}
+      badge={`Save $${annualSavings.toLocaleString()}/yr vs ${against}`}
       winnerId={winner.id}
       winnerLabel="Lowest cost"
       summary={

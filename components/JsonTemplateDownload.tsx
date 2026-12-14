@@ -59,7 +59,7 @@ export function JsonTemplateDownload({
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#FF4F00]" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-[#B83900]" aria-hidden="true" />
                 <span>Copied</span>
               </>
             ) : (

@@ -36,14 +36,14 @@ export function RelatedClusterLinks({
               <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6F6663]">
                 {item.kind}
               </p>
-              <h3 className="mt-2 text-[16px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
+              <h3 className="mt-2 text-[16px] font-semibold text-[#201515] group-hover:text-[#B83900]">
                 {item.label}
               </h3>
               <p className="mt-1.5 text-[14px] leading-relaxed text-[#36302E]">
                 {item.description}
               </p>
             </div>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#FF4F00]">
+            <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#B83900]">
               <span>Explore</span>
               <ArrowRight
                 className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"

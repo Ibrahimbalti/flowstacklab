@@ -53,7 +53,7 @@ export function ComparisonTable({
                     {toolA.name}
                   </span>
                   {toolA.badge ? (
-                    <span className="rounded-[4px] bg-[#FFF3ED] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#FF4F00]">
+                    <span className="rounded-[4px] bg-[#FFF3ED] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#B83900]">
                       {toolA.badge}
                     </span>
                   ) : null}
@@ -101,7 +101,7 @@ export function ComparisonTable({
                   <div className="flex items-start gap-2">
                     {row.winner === 'A' ? (
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#B83900]"
                         aria-label="Category winner"
                       />
                     ) : null}
@@ -118,7 +118,7 @@ export function ComparisonTable({
                   <div className="flex items-start gap-2">
                     {row.winner === 'B' ? (
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#B83900]"
                         aria-label="Category winner"
                       />
                     ) : null}

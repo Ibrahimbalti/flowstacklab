@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import { notFound } from 'next/navigation';
 import { Download } from 'lucide-react';
@@ -38,13 +39,10 @@ export async function generateMetadata({ params }: TemplatePageProps): Promise<M
     return { title: 'Template Not Found' };
   }
 
-  return {
+  return pageMetadata(`/templates/${template.slug}`, {
     title: template.metaTitle,
     description: template.metaDescription,
-    alternates: {
-      canonical: `/templates/${template.slug}`,
-    },
-  };
+  });
 }
 
 export default async function WorkflowTemplatePage({ params }: TemplatePageProps) {

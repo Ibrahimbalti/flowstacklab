@@ -35,6 +35,7 @@ export function HeroBenchmarkSlider() {
   const highest = Math.max(...options.map((o) => o.plan.cost));
   const savingsPct = Math.round(((highest - lowest) / highest) * 100);
   const yearlySaving = Math.round((highest - lowest) * 12);
+  const against = options.find((o) => o.plan.cost === highest)!.name;
 
   const sliders = [
     { label: 'Monthly workflow runs', value: runs, set: setRuns, min: 1_000, max: 500_000, step: 1_000 },
@@ -97,7 +98,7 @@ export function HeroBenchmarkSlider() {
           <h3 className="text-[18px] font-semibold text-[#201515]">Estimated monthly cost</h3>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3ED] px-3 py-1 text-[13px] font-semibold text-[#B83900] tabular-nums">
             <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-            Save {savingsPct}% (${yearlySaving.toLocaleString()} a year)
+            Save {savingsPct}% (${yearlySaving.toLocaleString()}/yr) vs {against}
           </span>
         </div>
 
@@ -119,7 +120,7 @@ export function HeroBenchmarkSlider() {
                 <p className="text-[14px] font-semibold text-[#201515]">{option.name}</p>
                 <p
                   className={`mt-3 font-mono text-[28px] font-semibold tabular-nums ${
-                    winner ? 'text-[#FF4F00]' : 'text-[#201515]'
+                    winner ? 'text-[#B83900]' : 'text-[#201515]'
                   }`}
                 >
                   {formatUsd(option.plan.cost)}

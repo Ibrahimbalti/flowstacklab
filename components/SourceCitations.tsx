@@ -33,7 +33,7 @@ export function SourceCitations({
               href={src.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#201515] underline decoration-[#C7BEB7] underline-offset-4 transition-colors hover:text-[#FF4F00] hover:decoration-[#FF4F00]"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#201515] underline decoration-[#C7BEB7] underline-offset-4 transition-colors hover:text-[#B83900] hover:decoration-[#FF4F00]"
             >
               <span>{src.label}</span>
               <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
