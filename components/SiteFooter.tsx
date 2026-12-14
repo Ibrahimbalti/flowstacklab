@@ -135,6 +135,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/terms" prefetch={false} className="transition-colors hover:text-[#B83900]">
+                  Terms of Use
+                </Link>
+              </li>
+              <li>
                 <a
                   href="/datasets/flowstacklab-benchmarks-2026.csv"
                   download

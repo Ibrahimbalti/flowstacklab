@@ -4,6 +4,7 @@ import { PageHero } from '@/components/PageParts';
 const LEGAL_LINKS = [
   { href: '/affiliate-disclosure', label: 'Affiliate disclosure' },
   { href: '/privacy-policy', label: 'Privacy policy' },
+  { href: '/terms', label: 'Terms of use' },
 ];
 
 export interface LegalSection {

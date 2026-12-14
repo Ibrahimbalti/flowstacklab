@@ -76,6 +76,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.4,
     },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date(getPageLastModified('/terms')),
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: new Date(getPageLastModified('/contact')),
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
   ];
 
   const calculatorRoutes: MetadataRoute.Sitemap = CALCULATOR_SLUGS.map((slug) => {

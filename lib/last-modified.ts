@@ -16,6 +16,7 @@ const SOURCE_FILES: Record<string, string[]> = {
   '/about': ['app/about/page.tsx', 'data/page-content.ts'],
   '/affiliate-disclosure': ['app/affiliate-disclosure/page.tsx'],
   '/privacy-policy': ['app/privacy-policy/page.tsx'],
+  '/terms': ['app/terms/page.tsx'],
   '/contact': ['app/contact/page.tsx'],
 };
 

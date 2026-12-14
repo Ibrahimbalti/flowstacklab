@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import { pageMetadata } from '@/lib/metadata';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,7 +20,15 @@ import { HeroSlider } from '@/components/HeroSlider';
 import { JsonLd } from '@/components/JsonLd';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ToolLogoBadge } from '@/components/ToolLogoBadge';
-import { WorkloadTabs } from '@/components/WorkloadTabs';
+
+// Below-the-fold client component; loaded in a separate chunk so its JS
+// (HeroBenchmarkSlider + StackRecommenderWidget) doesn't block hero paint.
+const WorkloadTabs = dynamic(
+  () => import('@/components/WorkloadTabs').then((m) => m.WorkloadTabs),
+  {
+    loading: () => <div className="min-h-[520px]" aria-hidden="true" />,
+  }
+);
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
