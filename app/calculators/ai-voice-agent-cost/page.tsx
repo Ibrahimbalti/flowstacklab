@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import { AuthorByline } from '@/components/AuthorByline';
 import { JsonLd } from '@/components/JsonLd';
@@ -19,14 +20,11 @@ import {
 } from '@/components/PageParts';
 import { SectionHeading } from '@/components/SectionHeading';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/calculators/ai-voice-agent-cost', {
   title: 'AI Voice Agent Cost Calculator (ElevenLabs + n8n vs Make.com)',
   description:
     'Estimate monthly costs for AI phone and WhatsApp voice bots using ElevenLabs minutes paired with self-hosted n8n, n8n Cloud, or Make.com.',
-  alternates: {
-    canonical: '/calculators/ai-voice-agent-cost',
-  },
-};
+});
 
 const SOURCE_PAGE = '/calculators/ai-voice-agent-cost';
 
@@ -144,7 +142,7 @@ export default function VoiceAgentCostCalculatorPage() {
         <HeroAnswer>
           At 1,500 monthly voice minutes and 15,000 webhook tasks,{' '}
           <strong className="font-semibold text-[#201515]">ElevenLabs + Self-Hosted n8n</strong>{' '}
-          averages <strong className="font-semibold text-[#FF4F00]">$334.99/mo ($0.22/min)</strong>{' '}
+          averages <strong className="font-semibold text-[#B83900]">$334.99/mo ($0.22/min)</strong>{' '}
           compared to <strong className="font-semibold text-[#201515]">$449/mo on Make.com</strong>{' '}
           and <strong className="font-semibold text-[#201515]">$475/mo on n8n Cloud</strong>.
         </HeroAnswer>

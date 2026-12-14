@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,14 +8,11 @@ import { JsonLd } from '@/components/JsonLd';
 import { getSiteUrl, SITE_NAME } from '@/lib/site';
 import { Band, PageHero, HeroAnswer } from '@/components/PageParts';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/calculators', {
   title: 'Interactive AI Automation Cost Calculators (n8n, Voice, Cold Email)',
   description:
     'Free interactive calculators that model your real monthly bill across n8n Cloud vs Make.com vs self-hosted VPS, ElevenLabs voice agents, and B2B cold email stacks.',
-  alternates: {
-    canonical: '/calculators',
-  },
-};
+});
 
 interface CalculatorCard {
   index: string;
@@ -126,14 +124,14 @@ export default function CalculatorsHubPage() {
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#FF4F00]">
+                <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#B83900]">
                   {calc.title}
                 </h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-[#36302E]">{calc.summary}</p>
                 <ul className="mt-4 mb-6 space-y-2 text-[14px] text-[#36302E]">
                   {calc.points.map((point) => (
                     <li key={point} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B83900]" aria-hidden="true" />
                       <span>{point}</span>
                     </li>
                   ))}

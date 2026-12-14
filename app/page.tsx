@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -25,19 +26,36 @@ import { templates } from '@/data/templates';
 import { TOOL_PROFILES } from '@/data/tools';
 import { getSiteUrl, SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/', {
   title: 'n8n vs Make.com Pricing Calculator & AI Automation Benchmarks',
   description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: '/',
-  },
-};
+});
 
 const CATEGORIES = [
-  { label: 'Workflow automation', href: '/compare/n8n-vs-make', image: '/images/hero-automation-stack.jpg' },
-  { label: 'VPS hosting', href: '/best/vps-to-self-host-n8n', image: '/images/guide-vps-hosting.jpg' },
-  { label: 'AI voice agents', href: '/calculators/ai-voice-agent-cost', image: '/images/voice-ai-stack.jpg' },
-  { label: 'Cold email & CRM', href: '/best/cold-outreach-tools-for-b2b-lead-gen', image: '/images/cold-email-stack.jpg' },
+  {
+    label: 'Workflow automation',
+    href: '/compare/n8n-vs-make',
+    image: '/images/hero-automation-stack.jpg',
+    imageAlt: 'n8n and Make.com workflow nodes side by side.',
+  },
+  {
+    label: 'VPS hosting',
+    href: '/best/vps-to-self-host-n8n',
+    image: '/images/guide-vps-hosting.jpg',
+    imageAlt: 'A Linux VPS running a Docker-hosted n8n stack.',
+  },
+  {
+    label: 'AI voice agents',
+    href: '/calculators/ai-voice-agent-cost',
+    image: '/images/voice-ai-stack.jpg',
+    imageAlt: 'Voice AI waveform connected to a phone and chat interface.',
+  },
+  {
+    label: 'Cold email & CRM',
+    href: '/best/cold-outreach-tools-for-b2b-lead-gen',
+    image: '/images/cold-email-stack.jpg',
+    imageAlt: 'Cold email inboxes routed through warmup and into a CRM.',
+  },
 ];
 
 const CALCULATORS = [
@@ -188,7 +206,7 @@ export default function HomePage() {
               >
                 <Image
                   src={category.image}
-                  alt=""
+                  alt={category.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 50vw, 300px"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -222,7 +240,7 @@ export default function HomePage() {
                 </div>
                 <p className="mt-4 text-[13px] leading-relaxed text-[#36302E]">{tool.tagline}</p>
                 <div className="mt-auto pt-4">
-                  <p className="font-mono text-[20px] font-semibold text-[#FF4F00]">{tool.price}</p>
+                  <p className="font-mono text-[20px] font-semibold text-[#B83900]">{tool.price}</p>
                   <p className="mb-3 text-[11px] text-[#6F6663]">{tool.priceNote}</p>
                   <AffiliateButton
                     toolSlug={tool.slug}
@@ -235,7 +253,7 @@ export default function HomePage() {
                   {tool.compareHref ? (
                     <Link
                       href={tool.compareHref}
-                      className="mt-2 block text-center text-[12px] font-medium text-[#201515] hover:text-[#FF4F00]"
+                      className="mt-2 block text-center text-[12px] font-medium text-[#201515] hover:text-[#B83900]"
                     >
                       Compare
                     </Link>
@@ -302,7 +320,7 @@ export default function HomePage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {REASONS.map((reason) => (
               <div key={reason.title} className="rounded-[14px] border border-white/10 bg-white/5 p-6">
-                <reason.icon className="h-7 w-7 text-[#FF4F00]" aria-hidden="true" />
+                <reason.icon className="h-7 w-7 text-[#B83900]" aria-hidden="true" />
                 <h3 className="mt-4 text-[17px] font-semibold text-white">{reason.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-white/70">{reason.text}</p>
               </div>
@@ -329,11 +347,11 @@ export default function HomePage() {
                   <span className="text-[12px] text-[#6F6663]">vs</span>
                   <ToolLogoBadge slug={item.toolB.slug} size="md" />
                 </span>
-                <h3 className="mt-4 text-[18px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
+                <h3 className="mt-4 text-[18px] font-semibold text-[#201515] group-hover:text-[#B83900]">
                   {item.toolA.name} vs {item.toolB.name}
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#36302E]">{item.summary}</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold text-[#FF4F00]">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold text-[#B83900]">
                   Read comparison
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
@@ -367,7 +385,7 @@ export default function HomePage() {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6F6663]">
                     {guide.eyebrow}
                   </p>
-                  <h3 className="mt-2 text-[16px] font-semibold leading-snug text-[#201515] group-hover:text-[#FF4F00]">
+                  <h3 className="mt-2 text-[16px] font-semibold leading-snug text-[#201515] group-hover:text-[#B83900]">
                     {guide.title}
                   </h3>
                 </div>
@@ -391,11 +409,11 @@ export default function HomePage() {
                 <p className="text-[12px] text-[#6F6663]">
                   {tpl.platform} &middot; about {tpl.estimatedSetupMinutes} min setup
                 </p>
-                <h3 className="mt-2 text-[18px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
+                <h3 className="mt-2 text-[18px] font-semibold text-[#201515] group-hover:text-[#B83900]">
                   {tpl.title}
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#36302E]">{tpl.summary}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#FF4F00]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#B83900]">
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   Get the template
                 </span>
@@ -414,7 +432,7 @@ export default function HomePage() {
               <details key={faq.question} className="group border-b border-[#E4DFD9] py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-[#201515]">
                   {faq.question}
-                  <span className="text-[22px] leading-none text-[#FF4F00] group-open:rotate-45" aria-hidden="true">
+                  <span className="text-[22px] leading-none text-[#B83900] group-open:rotate-45" aria-hidden="true">
                     +
                   </span>
                 </summary>
@@ -430,7 +448,7 @@ export default function HomePage() {
         <div className="container-xl grid items-center gap-10 lg:grid-cols-2">
           <div>
             <h2 className="text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-[44px]">
-              Build your automation stack <span className="text-[#FF4F00]">without overpaying.</span>
+              Build your automation stack <span className="text-[#B83900]">without overpaying.</span>
             </h2>
             <p className="mt-4 max-w-md text-[16px] text-white/75">
               Calculate, compare and download. All free, no signup.

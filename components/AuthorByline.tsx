@@ -19,7 +19,7 @@ export function AuthorByline({
         <Link
           href="/about"
           rel="author"
-          className="font-medium text-[#201515] underline decoration-[#C7BEB7] underline-offset-4 transition-colors hover:text-[#FF4F00] hover:decoration-[#FF4F00]"
+          className="font-medium text-[#201515] underline decoration-[#C7BEB7] underline-offset-4 transition-colors hover:text-[#B83900] hover:decoration-[#FF4F00]"
         >
           {SITE_AUTHOR.name}
         </Link>

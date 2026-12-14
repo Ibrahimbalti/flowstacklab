@@ -160,7 +160,7 @@ export function CalculatorWorkspace({
                     </div>
                     <p
                       className={`shrink-0 font-mono text-[26px] font-semibold tabular-nums ${
-                        winner ? 'text-[#FF4F00]' : 'text-[#201515]'
+                        winner ? 'text-[#B83900]' : 'text-[#201515]'
                       }`}
                     >
                       {option.price}
@@ -230,7 +230,7 @@ export function CalculatorWorkspace({
               <ul className="mt-5 mb-6 space-y-2.5 text-[14px] text-[#36302E]">
                 {option.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B83900]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

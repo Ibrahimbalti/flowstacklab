@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getRouteLastModified } from '@/data/clusters';
+import { getPageLastModified } from '@/lib/last-modified';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
-      lastModified: new Date(getRouteLastModified('/')),
+      lastModified: new Date(getPageLastModified('/')),
       changeFrequency: 'weekly',
       priority: 1,
       images: [
@@ -31,48 +31,48 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/compare`,
-      lastModified: new Date(getRouteLastModified('/compare')),
+      lastModified: new Date(getPageLastModified('/compare')),
       changeFrequency: 'weekly',
       priority: 0.92,
       images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/best`,
-      lastModified: new Date(getRouteLastModified('/best')),
+      lastModified: new Date(getPageLastModified('/best')),
       changeFrequency: 'weekly',
       priority: 0.9,
       images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/calculators`,
-      lastModified: new Date(getRouteLastModified('/calculators')),
+      lastModified: new Date(getPageLastModified('/calculators')),
       changeFrequency: 'weekly',
       priority: 0.92,
       images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/templates`,
-      lastModified: new Date(getRouteLastModified('/templates')),
+      lastModified: new Date(getPageLastModified('/templates')),
       changeFrequency: 'weekly',
       priority: 0.85,
       images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(getRouteLastModified('/about')),
+      lastModified: new Date(getPageLastModified('/about')),
       changeFrequency: 'monthly',
       priority: 0.6,
       images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/affiliate-disclosure`,
-      lastModified: new Date(getRouteLastModified('/affiliate-disclosure')),
+      lastModified: new Date(getPageLastModified('/affiliate-disclosure')),
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(getRouteLastModified('/privacy-policy')),
+      lastModified: new Date(getPageLastModified('/privacy-policy')),
       changeFrequency: 'monthly',
       priority: 0.4,
     },
@@ -82,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = `/calculators/${slug}`;
     return {
       url: `${baseUrl}${path}`,
-      lastModified: new Date(getRouteLastModified(path)),
+      lastModified: new Date(getPageLastModified(path)),
       changeFrequency: 'weekly',
       priority: 0.95,
       images: [ogImageUrl],
@@ -93,7 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = `/compare/${entry.slug}`;
     return {
       url: `${baseUrl}${path}`,
-      lastModified: new Date(getRouteLastModified(path)),
+      lastModified: new Date(getPageLastModified(path)),
       changeFrequency: 'weekly',
       priority: 0.9,
       images: [ogImageUrl],
@@ -104,7 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = `/best/${guide.slug}`;
     return {
       url: `${baseUrl}${path}`,
-      lastModified: new Date(getRouteLastModified(path)),
+      lastModified: new Date(getPageLastModified(path)),
       changeFrequency: 'weekly',
       priority: 0.85,
       images: [ogImageUrl],
@@ -115,7 +115,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = `/templates/${template.slug}`;
     return {
       url: `${baseUrl}${path}`,
-      lastModified: new Date(getRouteLastModified(path)),
+      lastModified: new Date(getPageLastModified(path)),
       changeFrequency: 'weekly',
       priority: 0.85,
       images: [ogImageUrl],

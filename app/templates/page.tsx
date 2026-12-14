@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import Link from 'next/link';
 import { ArrowDown, Clock, Download } from 'lucide-react';
@@ -10,14 +11,11 @@ import { TEMPLATE_SHORT_TITLES } from '@/data/clusters';
 import { templates } from '@/data/templates';
 import { getSiteUrl, SITE_NAME } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/templates', {
   title: 'Free n8n & Make.com JSON Workflow Templates (Import-Ready)',
   description:
     'Download free, import-ready n8n and Make.com JSON workflow blueprints — WhatsApp appointment reminders and AI lead qualification — with setup steps and zero lock-in.',
-  alternates: {
-    canonical: '/templates',
-  },
-};
+});
 
 export default function TemplatesHubPage() {
   const siteUrl = getSiteUrl();
@@ -87,7 +85,7 @@ export default function TemplatesHubPage() {
                   About {tpl.estimatedSetupMinutes} minutes to set up
                 </p>
                 <h2 className="mt-3 text-[22px] font-semibold leading-snug tracking-[-0.02em] text-[#201515]">
-                  <Link href={`/templates/${tpl.slug}`} className="hover:text-[#FF4F00]">
+                  <Link href={`/templates/${tpl.slug}`} className="hover:text-[#B83900]">
                     {tpl.title}
                   </Link>
                 </h2>

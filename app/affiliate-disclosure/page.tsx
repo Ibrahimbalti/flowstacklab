@@ -1,16 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import { LegalPage } from '@/components/LegalPage';
 import { TOOL_PROFILES } from '@/data/tools';
 import { SITE_NAME } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/affiliate-disclosure', {
   title: 'Affiliate Disclosure',
   description: `FTC affiliate relationship disclosure and editorial independence policy for ${SITE_NAME}.`,
-  alternates: {
-    canonical: '/affiliate-disclosure',
-  },
-};
+});
 
 export default function AffiliateDisclosurePage() {
   const toolNames = TOOL_PROFILES.map((tool) => tool.name).join(', ');

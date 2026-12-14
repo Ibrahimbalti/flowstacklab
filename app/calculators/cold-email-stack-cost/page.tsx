@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import { AuthorByline } from '@/components/AuthorByline';
 import { ColdEmailCostCalculator } from '@/components/ColdEmailCostCalculator';
@@ -19,14 +20,11 @@ import {
 } from '@/components/PageParts';
 import { SectionHeading } from '@/components/SectionHeading';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/calculators/cold-email-stack-cost', {
   title: 'Cold Email Stack Cost Calculator (Instantly.ai vs Smartlead)',
   description:
     'Calculate your cost per 10,000 B2B cold outreach emails across Instantly.ai vs Smartlead plus secondary domains and sending inboxes.',
-  alternates: {
-    canonical: '/calculators/cold-email-stack-cost',
-  },
-};
+});
 
 const SOURCE_PAGE = '/calculators/cold-email-stack-cost';
 
@@ -143,7 +141,7 @@ export default function ColdEmailCostCalculatorPage() {
       >
         <HeroAnswer>
           At 50,000 cold emails/month across 76 warmed-up mailboxes, an all-in outbound stack
-          averages <strong className="font-semibold text-[#FF4F00]">$386–$389/mo ($77.20 per 10k)</strong>{' '}
+          averages <strong className="font-semibold text-[#B83900]">$386–$389/mo ($77.20 per 10k)</strong>{' '}
           across <strong className="font-semibold text-[#201515]">Smartlead</strong> and{' '}
           <strong className="font-semibold text-[#201515]">Instantly.ai</strong> including
           secondary domains and mailboxes.

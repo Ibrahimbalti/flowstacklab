@@ -264,7 +264,7 @@ export function CompareHubClient({ cards }: { cards: CompareHubCard[] }) {
               <p className="mt-4 text-center">
                 <Link
                   href={matchingDeepPage}
-                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#FF4F00] hover:text-[#E04500]"
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#B83900] hover:text-[#E04500]"
                 >
                   Read the full benchmark
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -314,11 +314,11 @@ export function CompareHubClient({ cards }: { cards: CompareHubCard[] }) {
               <p className="mt-4 text-[12px] text-[#6F6663]">
                 {card.category} &middot; Updated {card.updatedAt}
               </p>
-              <h3 className="mt-2 text-[18px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#FF4F00]">
+              <h3 className="mt-2 text-[18px] font-semibold tracking-[-0.02em] text-[#201515] group-hover:text-[#B83900]">
                 {card.pairLabel}
               </h3>
               <p className="mt-2 mb-5 text-[14px] leading-relaxed text-[#36302E]">{card.summary}</p>
-              <span className="mt-auto inline-flex items-center gap-1.5 border-t border-[#E4DFD9] pt-4 text-[13px] font-semibold text-[#FF4F00]">
+              <span className="mt-auto inline-flex items-center gap-1.5 border-t border-[#E4DFD9] pt-4 text-[13px] font-semibold text-[#B83900]">
                 Read full spec table &amp; verdict
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"

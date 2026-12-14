@@ -44,7 +44,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
               ) : (
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-[#FF4F00]"
+                  className="transition-colors hover:text-[#B83900]"
                 >
                   {item.label}
                 </Link>

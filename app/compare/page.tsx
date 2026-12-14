@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import { Band, HeroAnswer, PageHero } from '@/components/PageParts';
 import { CompareHubClient, type CompareHubCard } from '@/components/CompareHubClient';
@@ -6,14 +7,11 @@ import { JsonLd } from '@/components/JsonLd';
 import { comparisons } from '@/data/comparisons';
 import { getSiteUrl, SITE_NAME } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/compare', {
   title: 'Compare AI Workflow, VPS, Cold Email & CRM Tools Side by Side',
   description:
     'Interactive 2-tool stack picker and head-to-head pricing benchmarks across n8n, Make.com, Zapier, Hostinger VPS, DigitalOcean, Instantly.ai, Smartlead, and GoHighLevel.',
-  alternates: {
-    canonical: '/compare',
-  },
-};
+});
 
 function mapComparisonCategory(slug: string): string {
   if (slug.includes('vps') || slug.includes('digitalocean')) return 'VPS Hosting';
@@ -65,7 +63,7 @@ export default function CompareHubPage() {
         title={
           <>
             Compare AI automation &amp; agency stacks{' '}
-            <span className="text-[#FF4F00]">side by side.</span>
+            <span className="text-[#B83900]">side by side.</span>
           </>
         }
         links={[]}

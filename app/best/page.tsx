@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -14,14 +15,11 @@ import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
 import { getSiteUrl, SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata('/best', {
   title: 'Best AI Automation Stacks, VPS Hosts & Voice APIs (2026 Guides)',
   description:
     'Hands-on ranked guides covering the best VPS to self-host n8n, AI voice APIs for WhatsApp & phone bots, under-$50 agency stacks, and B2B cold outreach tools.',
-  alternates: {
-    canonical: '/best',
-  },
-};
+});
 
 export default function BestGuidesHubPage() {
   const siteUrl = getSiteUrl();
@@ -81,11 +79,11 @@ export default function BestGuidesHubPage() {
       {/* Zapier Blog Pattern 1: 2-Column Featured Spotlight */}
       <section className="grid items-center gap-10 border-b border-[#201515] pb-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#FF4F00]">
+          <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#B83900]">
             {featured.eyebrow}
           </p>
           <h1 className="mt-3 text-[36px] font-medium leading-[1.06] tracking-[-0.035em] text-[#201515] sm:text-[50px]">
-            <Link href={`/best/${featured.slug}`} className="hover:text-[#FF4F00]">
+            <Link href={`/best/${featured.slug}`} className="hover:text-[#B83900]">
               {featured.title}
             </Link>
           </h1>
@@ -133,7 +131,7 @@ export default function BestGuidesHubPage() {
                       <ToolLogoBadge slug={pick.toolSlug} size="sm" />
                       <span>{pick.name}</span>
                     </span>
-                    <span className="font-mono text-[11px] text-[#FF4F00]">{pick.badge}</span>
+                    <span className="font-mono text-[11px] text-[#B83900]">{pick.badge}</span>
                   </li>
                 ))}
               </ol>
@@ -151,13 +149,13 @@ export default function BestGuidesHubPage() {
           {guides.map((guide) => (
             <article key={guide.slug} className="group flex flex-col justify-between">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#FF4F00]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B83900]">
                   {guide.eyebrow}
                 </p>
                 <h2 className="mt-2 text-[17px] font-semibold leading-snug tracking-[-0.015em] text-[#201515]">
                   <Link
                     href={`/best/${guide.slug}`}
-                    className="transition-colors hover:text-[#FF4F00]"
+                    className="transition-colors hover:text-[#B83900]"
                   >
                     {GUIDE_SHORT_TITLES[guide.slug] || guide.title}
                   </Link>
@@ -203,10 +201,10 @@ export default function BestGuidesHubPage() {
               className="group flex flex-col justify-between rounded-[4px] border border-[#E4DFD9] bg-white p-6 transition-colors hover:border-[#201515]"
             >
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#FF4F00]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B83900]">
                   {card.category}
                 </p>
-                <h3 className="mt-2.5 text-[18px] font-semibold tracking-[-0.015em] text-[#201515] group-hover:text-[#FF4F00]">
+                <h3 className="mt-2.5 text-[18px] font-semibold tracking-[-0.015em] text-[#201515] group-hover:text-[#B83900]">
                   {card.title}
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#36302E]">{card.excerpt}</p>

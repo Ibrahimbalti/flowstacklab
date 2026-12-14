@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -37,13 +38,10 @@ export async function generateMetadata({ params }: ComparePageProps): Promise<Me
     return { title: 'Comparison Not Found' };
   }
 
-  return {
+  return pageMetadata(`/compare/${entry.slug}`, {
     title: entry.metaTitle,
     description: entry.metaDescription,
-    alternates: {
-      canonical: `/compare/${entry.slug}`,
-    },
-  };
+  });
 }
 
 export default async function ComparePage({ params }: ComparePageProps) {
@@ -243,7 +241,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
                 <ul className="mt-5 mb-6 space-y-3 text-[15px] text-[#36302E]">
                   {points.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#FF4F00]" aria-hidden="true" />
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#B83900]" aria-hidden="true" />
                       <span>{point}</span>
                     </li>
                   ))}

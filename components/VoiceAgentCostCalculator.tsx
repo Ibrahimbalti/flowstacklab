@@ -150,6 +150,7 @@ export function VoiceAgentCostCalculator({
   const highest = Math.max(...options.map((o) => o.totalCost));
   const costPerMinute = winner.totalCost / Math.max(1, monthlyMinutes);
   const annualSavings = Math.round((highest - winner.totalCost) * 12);
+  const against = options.find((o) => o.totalCost === highest)!.name;
 
   return (
     <CalculatorWorkspace
@@ -194,7 +195,7 @@ export function VoiceAgentCostCalculator({
           Telephony, speech-to-text and LLM fees are not included.
         </>
       }
-      badge={`Save $${annualSavings.toLocaleString()} a year`}
+      badge={`Save $${annualSavings.toLocaleString()}/yr vs ${against}`}
       winnerId={winner.id}
       winnerLabel="Best margin"
       summary={

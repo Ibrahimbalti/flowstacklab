@@ -152,7 +152,7 @@ export function BenchmarkTable({
                   <td
                     key={columns[i + 1]}
                     className={`px-4 py-4 text-right font-mono ${
-                      i + 1 === highlight ? 'font-semibold text-[#FF4F00]' : 'text-[#36302E]'
+                      i + 1 === highlight ? 'font-semibold text-[#B83900]' : 'text-[#36302E]'
                     }`}
                   >
                     {cell}
@@ -181,12 +181,12 @@ export function ResourceLinks({
           className="group flex items-center justify-between gap-3 rounded-[10px] border border-[#E4DFD9] p-4 transition-colors hover:border-[#FF4F00]"
         >
           <div>
-            <p className="text-[14px] font-semibold text-[#201515] group-hover:text-[#FF4F00]">
+            <p className="text-[14px] font-semibold text-[#201515] group-hover:text-[#B83900]">
               {link.title}
             </p>
             <p className="mt-0.5 text-[12px] text-[#6F6663]">{link.text}</p>
           </div>
-          <ArrowRight className="h-4 w-4 shrink-0 text-[#6F6663] group-hover:text-[#FF4F00]" />
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#6F6663] group-hover:text-[#B83900]" />
         </Link>
       ))}
     </div>
@@ -206,7 +206,7 @@ export function FaqList({ faqs }: { faqs: { question: string; answer: string }[]
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
             <h3 className="text-[16px] font-semibold text-[#201515]">{faq.question}</h3>
             <Plus
-              className="h-4 w-4 shrink-0 text-[#FF4F00] transition-transform group-open:rotate-45"
+              className="h-4 w-4 shrink-0 text-[#B83900] transition-transform group-open:rotate-45"
               aria-hidden="true"
             />
           </summary>

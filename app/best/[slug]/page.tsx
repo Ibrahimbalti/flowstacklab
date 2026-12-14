@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { PageContentSections } from '@/components/PageContentSections';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -39,13 +40,10 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
     return { title: 'Guide Not Found' };
   }
 
-  return {
+  return pageMetadata(`/best/${guide.slug}`, {
     title: guide.metaTitle,
     description: guide.metaDescription,
-    alternates: {
-      canonical: `/best/${guide.slug}`,
-    },
-  };
+  });
 }
 
 export default async function BestGuidePage({ params }: GuidePageProps) {
@@ -180,7 +178,7 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
       </div>
 
       <section className="mt-8 rounded-[4px] border border-[#E4DFD9] border-l-4 border-l-[#FF4F00] bg-white p-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FF4F00]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#B83900]">
           Quick Verdict
         </p>
         <p className="aeo-direct-answer mt-1.5 text-[15px] leading-relaxed text-[#36302E]">
@@ -202,7 +200,7 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
               <span className="font-mono text-[11px] text-[#6F6663]">0{pick.rank}</span>
               <a
                 href={`#pick-${pick.rank}`}
-                className="font-semibold text-[#FF4F00] underline decoration-[#FFD2BD] underline-offset-4 hover:text-[#E04500]"
+                className="font-semibold text-[#B83900] underline decoration-[#FFD2BD] underline-offset-4 hover:text-[#E04500]"
               >
                 {pick.name}
               </a>
@@ -233,7 +231,7 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
                 {guide.picks.map((pick) => (
                   <tr key={pick.name} className="hover:bg-[#FFFDF9]">
                     <th scope="row" className="px-4 py-3.5 align-top font-semibold text-[#201515]">
-                      <a href={`#pick-${pick.rank}`} className="hover:text-[#FF4F00]">
+                      <a href={`#pick-${pick.rank}`} className="hover:text-[#B83900]">
                         {pick.name}
                       </a>
                     </th>
@@ -278,7 +276,7 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
                   <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[#201515]">
                     {pick.name}
                   </h3>
-                  <span className="rounded-[4px] bg-[#FFF3ED] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#FF4F00]">
+                  <span className="rounded-[4px] bg-[#FFF3ED] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#B83900]">
                     {pick.badge}
                   </span>
                 </div>
@@ -304,14 +302,14 @@ export default async function BestGuidePage({ params }: GuidePageProps) {
 
             <div className="mt-5 grid gap-5 border-t border-[#E4DFD9] pt-5 md:grid-cols-2">
               <div>
-                <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#FF4F00]">
+                <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#B83900]">
                   Strengths
                 </h4>
                 <ul className="mt-2.5 space-y-2 text-[14px] text-[#36302E]">
                   {pick.pros.map((pro) => (
                     <li key={pro} className="flex items-start gap-2">
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F00]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#B83900]"
                         aria-hidden="true"
                       />
                       <span>{pro}</span>

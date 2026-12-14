@@ -26,14 +26,14 @@ export function AuthorBioCard({ mentionedTools = [] }: AuthorBioCardProps) {
                 Written &amp; Benchmarked By
               </p>
               <h2 className="mt-0.5 text-[17px] font-semibold text-[#201515]">
-                <Link href="/about" className="hover:text-[#FF4F00]">
+                <Link href="/about" className="hover:text-[#B83900]">
                   {SITE_AUTHOR.name}
                 </Link>
               </h2>
             </div>
             <Link
               href="/about"
-              className="font-mono text-[11px] font-medium text-[#FF4F00] hover:text-[#E04500]"
+              className="font-mono text-[11px] font-medium text-[#B83900] hover:text-[#E04500]"
             >
               Methodology &amp; bio &rarr;
             </Link>
@@ -56,7 +56,7 @@ export function AuthorBioCard({ mentionedTools = [] }: AuthorBioCardProps) {
                   href={`/go/${encodeURIComponent(tool.slug)}?from=author_bio&pos=mentioned_tag`}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer"
-                  className="rounded-full border border-[#E4DFD9] bg-[#F7F5F2] px-2.5 py-0.5 text-[12px] font-medium text-[#201515] transition-colors hover:border-[#201515] hover:text-[#FF4F00]"
+                  className="rounded-full border border-[#E4DFD9] bg-[#F7F5F2] px-2.5 py-0.5 text-[12px] font-medium text-[#201515] transition-colors hover:border-[#201515] hover:text-[#B83900]"
                 >
                   {tool.name}
                 </a>

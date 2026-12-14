@@ -23,7 +23,7 @@ export function WorkloadTabs() {
             aria-pressed={active === tab.id}
             onClick={() => setActive(tab.id)}
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-[14px] font-semibold transition-colors ${
-              active === tab.id ? 'bg-[#201515] text-white' : 'text-[#36302E] hover:text-[#FF4F00]'
+              active === tab.id ? 'bg-[#201515] text-white' : 'text-[#36302E] hover:text-[#B83900]'
             }`}
           >
             <tab.icon className="h-4 w-4" aria-hidden="true" />
