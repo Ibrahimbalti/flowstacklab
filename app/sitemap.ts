@@ -14,7 +14,6 @@ const CALCULATOR_SLUGS = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const ogImageUrl = `${baseUrl}/opengraph-image`;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -23,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
       images: [
-        ogImageUrl,
         `${baseUrl}/images/hero-automation-stack.jpg`,
         `${baseUrl}/images/guide-vps-hosting.jpg`,
         `${baseUrl}/images/voice-ai-stack.jpg`,
@@ -35,42 +33,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(getPageLastModified('/compare')),
       changeFrequency: 'weekly',
       priority: 0.92,
-      images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/best`,
       lastModified: new Date(getPageLastModified('/best')),
       changeFrequency: 'weekly',
       priority: 0.9,
-      images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/calculators`,
       lastModified: new Date(getPageLastModified('/calculators')),
       changeFrequency: 'weekly',
       priority: 0.92,
-      images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/templates`,
       lastModified: new Date(getPageLastModified('/templates')),
       changeFrequency: 'weekly',
       priority: 0.85,
-      images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/blog`,
       lastModified: new Date(getPageLastModified('/blog')),
       changeFrequency: 'weekly',
       priority: 0.88,
-      images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/about`,
       lastModified: new Date(getPageLastModified('/about')),
       changeFrequency: 'monthly',
       priority: 0.6,
-      images: [ogImageUrl],
     },
     {
       url: `${baseUrl}/affiliate-disclosure`,
@@ -105,7 +97,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(getPageLastModified(path)),
       changeFrequency: 'weekly',
       priority: 0.95,
-      images: [ogImageUrl],
     };
   });
 
@@ -116,7 +107,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(getPageLastModified(path)),
       changeFrequency: 'weekly',
       priority: 0.9,
-      images: [ogImageUrl],
     };
   });
 
@@ -127,7 +117,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(getPageLastModified(path)),
       changeFrequency: 'weekly',
       priority: 0.85,
-      images: [ogImageUrl],
     };
   });
 
@@ -138,7 +127,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(getPageLastModified(path)),
       changeFrequency: 'weekly',
       priority: 0.85,
-      images: [ogImageUrl],
     };
   });
 
@@ -149,7 +137,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(post.updatedAt),
       changeFrequency: 'monthly',
       priority: 0.8,
-      images: [ogImageUrl],
     };
   });
 
