@@ -13,6 +13,7 @@ const SOURCE_FILES: Record<string, string[]> = {
   '/compare': ['app/compare/page.tsx', 'data/comparisons.ts', 'data/page-content.ts'],
   '/best': ['app/best/page.tsx', 'data/guides.ts', 'data/page-content.ts'],
   '/templates': ['app/templates/page.tsx', 'data/templates.ts', 'data/page-content.ts'],
+  '/blog': ['app/blog/page.tsx', 'data/blog.ts'],
   '/about': ['app/about/page.tsx', 'data/page-content.ts'],
   '/affiliate-disclosure': ['app/affiliate-disclosure/page.tsx'],
   '/privacy-policy': ['app/privacy-policy/page.tsx'],
@@ -28,6 +29,7 @@ function sourcesFor(route: string): string[] {
   if (route.startsWith('/compare/')) return ['data/comparisons.ts', 'app/compare/[slug]/page.tsx'];
   if (route.startsWith('/best/')) return ['data/guides.ts', 'app/best/[slug]/page.tsx'];
   if (route.startsWith('/templates/')) return ['data/templates.ts', 'app/templates/[slug]/page.tsx'];
+  if (route.startsWith('/blog/')) return ['data/blog.ts', 'app/blog/[slug]/page.tsx'];
   return [];
 }
 

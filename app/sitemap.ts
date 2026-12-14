@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getPageLastModified } from '@/lib/last-modified';
+import { posts } from '@/data/blog';
 import { comparisons } from '@/data/comparisons';
 import { guides } from '@/data/guides';
 import { templates } from '@/data/templates';
@@ -55,6 +56,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(getPageLastModified('/templates')),
       changeFrequency: 'weekly',
       priority: 0.85,
+      images: [ogImageUrl],
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: new Date(getPageLastModified('/blog')),
+      changeFrequency: 'weekly',
+      priority: 0.88,
       images: [ogImageUrl],
     },
     {
@@ -134,11 +142,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => {
+    const path = `/blog/${post.slug}`;
+    return {
+      url: `${baseUrl}${path}`,
+      lastModified: new Date(post.updatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      images: [ogImageUrl],
+    };
+  });
+
   return [
     ...staticRoutes,
     ...calculatorRoutes,
     ...comparisonRoutes,
     ...guideRoutes,
     ...templateRoutes,
+    ...blogRoutes,
   ];
 }

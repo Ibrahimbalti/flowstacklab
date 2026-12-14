@@ -9,6 +9,7 @@ const navLinks = [
   { href: '/compare', label: 'Comparisons' },
   { href: '/best', label: 'Stack Guides' },
   { href: '/templates', label: 'Templates' },
+  { href: '/blog', label: 'Blog' },
 ];
 
 // Orange bar under the item for the section you are in.

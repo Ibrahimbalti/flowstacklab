@@ -116,6 +116,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" prefetch={false} className="transition-colors hover:text-[#B83900]">
+                  Blog
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" prefetch={false} className="transition-colors hover:text-[#B83900]">
                   Contact
                 </Link>

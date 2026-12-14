@@ -34,7 +34,22 @@ Sitemap: https://flowstacklab.cloud/sitemap.xml
 - [WhatsApp Appointment Reminder n8n JSON](https://flowstacklab.cloud/templates/whatsapp-appointment-reminder-n8n): Hourly 24-hour booking reminder calling Meta WhatsApp Business Cloud API, remembering sent reminders so they are not repeated.
 - [AI Lead Qualification Make.com Blueprint JSON](https://flowstacklab.cloud/templates/ai-lead-qualification-make-blueprint): Webhook -> OpenAI JSON ICP scorer -> conditional router to Instantly.ai or HubSpot.
 
+## Blog (long-form articles)
+- [Blog Index](https://flowstacklab.cloud/blog): Honest write-ups on n8n, Make.com, AI voice agents, cold email and self-hosted automation stacks.
+- [n8n Self-Hosted vs Cloud Cost 2026](https://flowstacklab.cloud/blog/n8n-self-hosted-vs-cloud-cost-2026)
+- [Make vs Zapier vs n8n honest comparison](https://flowstacklab.cloud/blog/make-vs-zapier-vs-n8n-honest-comparison)
+- [Build your first AI agent in n8n](https://flowstacklab.cloud/blog/build-first-ai-agent-in-n8n)
+- [WhatsApp Business API with n8n](https://flowstacklab.cloud/blog/whatsapp-business-api-with-n8n)
+- [AI voice agent use cases for small business](https://flowstacklab.cloud/blog/ai-voice-agent-use-cases-small-business)
+- [Cold email deliverability: why inboxes reject](https://flowstacklab.cloud/blog/cold-email-deliverability-why-inboxes-reject)
+- [Hostinger vs DigitalOcean for n8n 90-day test](https://flowstacklab.cloud/blog/hostinger-vs-digitalocean-for-n8n-90-day-test)
+- [ElevenLabs vs Vapi voice AI](https://flowstacklab.cloud/blog/elevenlabs-vs-vapi-voice-ai)
+- [n8n error handling patterns](https://flowstacklab.cloud/blog/n8n-error-handling-patterns)
+- [Smartlead vs Instantly 2026](https://flowstacklab.cloud/blog/smartlead-vs-instantly-2026)
+
 ## Editorial & Transparency
 - [About & Benchmark Methodology](https://flowstacklab.cloud/about)
 - [FTC Affiliate Disclosure](https://flowstacklab.cloud/affiliate-disclosure)
+- [Terms of Use](https://flowstacklab.cloud/terms)
+- [Contact](https://flowstacklab.cloud/contact)
 - [Privacy Policy](https://flowstacklab.cloud/privacy-policy)
