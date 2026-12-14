@@ -36,8 +36,21 @@ import { TOOL_PROFILES } from '@/data/tools';
 import { getSiteUrl, SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata('/', {
-  title: 'n8n vs Make.com Pricing Calculator & AI Automation Benchmarks',
-  description: SITE_DESCRIPTION,
+  title: 'AI Automation Pricing Calculators — n8n, Voice, Cold Email',
+  description:
+    'Price your automation stack before you subscribe. Interactive n8n vs Make.com, AI voice agent and cold email cost calculators, honest comparisons, and free workflow templates.',
+  openGraph: {
+    // Brand-first for social previews (WhatsApp, Facebook, LinkedIn, X, Instagram).
+    // The browser tab keeps the SEO-optimised title above.
+    title: 'FlowStackLab — Pricing calculators & honest benchmarks for AI automation stacks',
+    description:
+      'FlowStackLab is an independent publication with free calculators, head-to-head comparisons and workflow templates for n8n, Make.com, AI voice agents, VPS hosting and cold email stacks.',
+  },
+  twitter: {
+    title: 'FlowStackLab — Pricing calculators for AI automation stacks',
+    description:
+      'Independent calculators and benchmarks for n8n, Make.com, AI voice agents, VPS hosting and cold email.',
+  },
 });
 
 const CATEGORIES = [

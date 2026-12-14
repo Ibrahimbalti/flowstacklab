@@ -38,7 +38,7 @@ export const comparisons: ComparisonEntry[] = [
   {
     slug: 'n8n-vs-make',
     title: 'n8n vs Make.com (2026): Pricing, Limits & AI Workflow Benchmark',
-    metaTitle: 'n8n vs Make.com: Pricing, Execution Limits & Agency Benchmark',
+    metaTitle: 'n8n vs Make.com (2026): Features, Limits & Workflow Comparison',
     metaDescription:
       'Compare n8n and Make.com across per-execution vs per-operation pricing, AI agent nodes, webhooks, and self-hosting economics.',
     eyebrow: 'Automation Platform Comparison',
@@ -620,7 +620,7 @@ export const comparisons: ComparisonEntry[] = [
   {
     slug: 'gohighlevel-vs-hubspot-for-agencies',
     title: 'GoHighLevel vs HubSpot for Agencies (2026): White-Label CRM & Pricing',
-    metaTitle: 'GoHighLevel vs HubSpot for Agencies: Cost & Automation Comparison',
+    metaTitle: 'GoHighLevel vs HubSpot: Pricing & CRM for Agencies',
     metaDescription:
       'Compare GoHighLevel and HubSpot for marketing and AI automation agencies. Flat-rate unlimited sub-accounts vs per-seat & contact-tier CRM pricing.',
     eyebrow: 'Agency CRM & Automation Comparison',

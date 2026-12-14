@@ -1,7 +1,7 @@
 export const SITE_NAME = 'FlowStackLab';
-export const SITE_TAGLINE = 'n8n vs Make.com Pricing Calculator & AI Automation Benchmarks';
+export const SITE_TAGLINE = 'Independent pricing calculators and benchmarks for AI automation stacks';
 export const SITE_DESCRIPTION =
-  'Interactive n8n vs Make.com pricing calculators, AI voice agent cost models, VPS self-hosting benchmarks, and free downloadable n8n & Make JSON templates.';
+  'FlowStackLab is an independent publication with free calculators, head-to-head comparisons and workflow templates for n8n, Make.com, AI voice agents, VPS hosting and cold email stacks.';
 
 export const SITE_AUTHOR = {
   name: 'Muhammad Ibrahim',

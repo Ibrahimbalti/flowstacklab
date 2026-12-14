@@ -146,7 +146,7 @@ volumes:
   {
     slug: 'ai-voice-apis-for-whatsapp-and-phone-bots',
     title: 'Best AI Voice APIs for WhatsApp & Phone Bots in 2026 (Latency & Pricing)',
-    metaTitle: 'Best AI Voice APIs for WhatsApp & Phone Bots (ElevenLabs & Stack)',
+    metaTitle: 'Best AI Voice APIs for WhatsApp & Phone Bots (2026)',
     metaDescription:
       'Ranked AI voice synthesis and orchestration stack for natural, low-latency WhatsApp voice notes and real-time AI phone receptionists.',
     eyebrow: 'Voice AI Stack Guide',

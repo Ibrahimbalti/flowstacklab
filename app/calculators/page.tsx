@@ -9,7 +9,7 @@ import { getSiteUrl, SITE_NAME } from '@/lib/site';
 import { Band, PageHero, HeroAnswer } from '@/components/PageParts';
 
 export const metadata: Metadata = pageMetadata('/calculators', {
-  title: 'Interactive AI Automation Cost Calculators (n8n, Voice, Cold Email)',
+  title: 'AI Automation Cost Calculators for n8n, Voice & Cold Email',
   description:
     'Free interactive calculators that model your real monthly bill across n8n Cloud vs Make.com vs self-hosted VPS, ElevenLabs voice agents, and B2B cold email stacks.',
 });

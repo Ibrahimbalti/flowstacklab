@@ -11,9 +11,9 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 const SLIDES = [
   {
     eyebrow: 'Workflow automation',
-    title: 'n8n vs Make.com pricing',
-    accent: 'for AI workflow stacks.',
-    text: 'See what your runs and steps cost on n8n Cloud, Make.com and a self-hosted server.',
+    title: 'Price your AI automation stack',
+    accent: 'before you subscribe.',
+    text: 'Compare n8n Cloud, Make.com and self-hosted n8n side by side for your real workload.',
     image: '/images/hero-automation-stack.jpg',
     imageAlt: 'Workflow automation diagram with linked nodes, servers and charts.',
     primary: { href: '/calculators/n8n-vs-make-pricing', label: 'Open the calculator' },

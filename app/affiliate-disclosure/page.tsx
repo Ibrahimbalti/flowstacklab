@@ -7,7 +7,7 @@ import { SITE_NAME } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata('/affiliate-disclosure', {
   title: 'Affiliate Disclosure',
-  description: `FTC affiliate relationship disclosure and editorial independence policy for ${SITE_NAME}.`,
+  description: `FTC-compliant affiliate disclosure for ${SITE_NAME}: how partner links work, which vendors we may earn from, and the editorial independence rules behind every ranking on the site.`,
 });
 
 export default function AffiliateDisclosurePage() {

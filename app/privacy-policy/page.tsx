@@ -6,7 +6,7 @@ import { SITE_NAME } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata('/privacy-policy', {
   title: 'Privacy Policy',
-  description: `Privacy Policy detailing analytics, outbound affiliate click logging, and data practices on ${SITE_NAME}.`,
+  description: `Privacy policy for ${SITE_NAME}: what analytics cookies we set, how outbound affiliate clicks are logged, what data we keep and for how long, and how to request its deletion.`,
 });
 
 export default function PrivacyPolicyPage() {
