@@ -87,10 +87,26 @@ export default function PrivacyPolicyPage() {
           id: 'logs-and-retention',
           title: 'Analytics and log retention',
           body: (
-            <p>
-              Server access logs and outbound click records are used to measure site performance,
-              diagnose broken links and reconcile partner referrals.
-            </p>
+            <>
+              <p>
+                We use Google Analytics 4 to understand which pages are visited and how the site is
+                used. It sets cookies in your browser and sends Google details such as the pages you
+                view, the referring site, your device and browser type and your approximate
+                location. See{' '}
+                <a href="https://policies.google.com/technologies/partner-sites">
+                  how Google uses this data
+                </a>
+                . You can opt out with the{' '}
+                <a href="https://tools.google.com/dlpage/gaoptout">
+                  Google Analytics opt-out add-on
+                </a>{' '}
+                or by blocking cookies in your browser.
+              </p>
+              <p>
+                Server access logs and outbound click records are used to measure site performance,
+                diagnose broken links and reconcile partner referrals.
+              </p>
+            </>
           ),
         },
         {

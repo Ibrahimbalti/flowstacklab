@@ -10,6 +10,11 @@ export const SITE_AUTHOR = {
   githubUrl: 'https://github.com/Ibrahimbalti',
 };
 
+// GA4 Measurement IDs are public (they ship in the page HTML), so a committed
+// fallback is safe. NEXT_PUBLIC_* values are inlined at build time.
+export const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-1ECDDM3CJV';
+
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL || 'https://flowstacklab.cloud';
   return raw.replace(/\/+$/, '');

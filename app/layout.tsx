@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { DM_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import {
+  GA_MEASUREMENT_ID,
   getSiteUrl,
   SITE_AUTHOR,
   SITE_DESCRIPTION,
@@ -72,6 +74,8 @@ export default function RootLayout({
           <SiteFooter />
         </div>
       </body>
+      {/* Loads after hydration; skipped in `next dev` so local visits aren't counted. */}
+      {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />}
     </html>
   );
 }
